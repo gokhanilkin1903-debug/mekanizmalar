@@ -1,0 +1,76 @@
+name: YouTube yayını
+
+on:
+  schedule:
+    # GitHub saatleri UTC'dir. Türkiye = UTC+3.
+    - cron: "7 16 * * *"   # Türkçe kanal: her gün 19:07 (Türkiye)
+    - cron: "7 23 * * *"   # İngilizce kanal: her gün 02:07 (Türkiye) ≈ 18:07-19:07 (New York)
+  workflow_dispatch:
+    inputs:
+      dil:
+        description: "Hangi kanal"
+        type: choice
+        options: [tr, en]
+        default: tr
+      gizlilik:
+        description: "Görünürlük (deneme için private)"
+        type: choice
+        options: [private, unlisted, public]
+        default: private
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-yayin
+  cancel-in-progress: false
+
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Bağımlılıkları kur
+        run: pip install -r yayin/requirements.txt
+
+      - name: Kanalı seç
+        id: sec
+        env:
+          OLAY: ${{ github.event_name }}
+          PLAN_SAATI: ${{ github.event.schedule }}
+          GIRIS_DIL: ${{ inputs.dil }}
+          GIRIS_GIZLILIK: ${{ inputs.gizlilik }}
+        run: |
+          if [ "$OLAY" = "workflow_dispatch" ]; then
+            echo "dil=$GIRIS_DIL" >> "$GITHUB_OUTPUT"
+            echo "gizlilik=$GIRIS_GIZLILIK" >> "$GITHUB_OUTPUT"
+          elif [ "$PLAN_SAATI" = "7 16 * * *" ]; then
+            echo "dil=tr" >> "$GITHUB_OUTPUT"; echo "gizlilik=public" >> "$GITHUB_OUTPUT"
+          else
+            echo "dil=en" >> "$GITHUB_OUTPUT"; echo "gizlilik=public" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sıradaki videoyu yükle
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_TR: ${{ secrets.YT_REFRESH_TOKEN_TR }}
+          YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
+          YAYIN_DURDUR: ${{ vars.YAYIN_DURDUR }}
+        run: python yayin/yukle.py --dil "${{ steps.sec.outputs.dil }}" --gizlilik "${{ steps.sec.outputs.gizlilik }}"
+
+      - name: Yayın kaydını depoya yaz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add yayin/durum.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Yayın kaydı: ${{ steps.sec.outputs.dil }} kanalı"
+          git pull --rebase --quiet
+          git push

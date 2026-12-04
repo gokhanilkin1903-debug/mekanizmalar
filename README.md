@@ -11,6 +11,7 @@ Makine mekanizmalarını 30 saniyede anlatan dikey (1080×1920) 3B animasyon ser
 | `seslendirme/` | Seslendirme metinleri (TR/EN) ve ses üretme/karıştırma betikleri |
 | `paylasim/` | Her bölüm için hazır sosyal medya açıklamaları ve etiketler |
 | `sayfalar/` | İzleme ve indirme sayfalarının HTML'i |
+| `yayin/` | YouTube'a günlük otomatik yayın sistemi; kurulum için `yayin/KURULUM.md` |
 
 ## Bölümler
 
