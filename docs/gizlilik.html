@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mekanizmalar Gizlilik Politikası</title>
+<style>
+  :root { --bg: #0e1726; --fg: #e8eef8; --muted: #b6c3d8; --accent: #ffc94d; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin-top: 28px; }
+  p, li { color: var(--muted); }
+  a { color: var(--accent); }
+  .en { margin-top: 40px; padding-top: 24px; border-top: 1px solid #24334f; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gizlilik Politikası</h1>
+  <p>Son güncelleme: 5 Aralık 2026</p>
+
+  <h2>Uygulama ne yapar?</h2>
+  <p>"Mekanizmalar Yükleyici", Mekanizmalar animasyon serisinin videolarını kanal sahibinin kendi YouTube kanallarına yükleyen kişisel bir araçtır. Başka kullanıcılara sunulmaz.</p>
+
+  <h2>Hangi verileri kullanır?</h2>
+  <ul>
+    <li>Kanal sahibinin verdiği YouTube yükleme izni (OAuth yenileme anahtarı). Yalnızca <code>youtube.upload</code> izni istenir.</li>
+    <li>Yüklenen videoların kimlikleri ve yükleme tarihleri, yayın sırasını takip etmek için.</li>
+  </ul>
+  <p>Uygulama başka hiçbir kişisel veri toplamaz, izleyici bilgisi okumaz, reklam veya analiz amacıyla veri kullanmaz ve verileri üçüncü taraflarla paylaşmaz.</p>
+
+  <h2>Veriler nerede saklanır?</h2>
+  <p>İzin anahtarları GitHub'ın şifreli "Secrets" alanında saklanır ve yalnızca otomatik yükleme sırasında kullanılır. Yükleme kayıtları kaynak kod deposundaki <code>yayin/durum.json</code> dosyasında tutulur.</p>
+
+  <h2>YouTube API Hizmetleri</h2>
+  <p>Bu uygulama YouTube API Hizmetlerini kullanır. Uygulamayı kullanarak <a href="https://www.youtube.com/t/terms">YouTube Hizmet Şartları</a>'nı kabul etmiş olursunuz. Google'ın verileri nasıl işlediği için <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>'na bakın.</p>
+
+  <h2>İzni geri almak</h2>
+  <p>Verilen izni istediğiniz zaman <a href="https://myaccount.google.com/permissions">Google hesabı güvenlik ayarlarından</a> kaldırabilirsiniz. İzin kaldırılınca uygulama yükleme yapamaz.</p>
+
+  <h2>İletişim</h2>
+  <p>Sorular için: <a href="https://github.com/gokhanilkin1903-debug/mekanizmalar/issues">GitHub üzerinden bildirim açın</a>.</p>
+
+  <div class="en" id="en">
+    <h1>Privacy Policy</h1>
+    <p>Last updated: December 5, 2026</p>
+    <h2>What the app does</h2>
+    <p>"Mekanizmalar Yükleyici" (Mechanisms Uploader) is a personal tool that uploads the videos of the Mekanizmalar animation series to the channel owner's own YouTube channels. It is not offered to other users.</p>
+    <h2>Data used</h2>
+    <ul>
+      <li>The YouTube upload permission granted by the channel owner (an OAuth refresh token). Only the <code>youtube.upload</code> scope is requested.</li>
+      <li>IDs and upload dates of uploaded videos, to track the publishing order.</li>
+    </ul>
+    <p>The app collects no other personal data, reads no viewer information, uses no data for advertising or analytics, and shares no data with third parties.</p>
+    <h2>Storage</h2>
+    <p>Tokens are stored in GitHub's encrypted Secrets and used only during automated uploads. Upload records are kept in <code>yayin/durum.json</code> in the source repository.</p>
+    <h2>YouTube API Services</h2>
+    <p>This app uses YouTube API Services. By using it you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> for how Google handles data.</p>
+    <h2>Revoking access</h2>
+    <p>You can revoke access at any time in your <a href="https://myaccount.google.com/permissions">Google Account security settings</a>.</p>
+    <h2>Contact</h2>
+    <p><a href="https://github.com/gokhanilkin1903-debug/mekanizmalar/issues">Open an issue on GitHub</a>.</p>
+  </div>
+</main>
+</body>
+</html>
