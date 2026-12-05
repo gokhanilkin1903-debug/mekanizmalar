@@ -43,6 +43,7 @@ ADLAR = {
     "30": ("Ackermann direksiyon", "Ackermann steering"),
     "31": ("Rulman", "a ball bearing"),
     "32": ("4 zamanlı motor", "a four-stroke engine"),
+    "33": ("Silindir kilit", "a pin tumbler lock"),
 }
 
 ORTAK = {
