@@ -9,3 +9,4 @@ prev/
 seslendirme/ep*_*.json
 seslendirme/ep*_*/
 seslendirme/log_*.txt
+seslendirme/log*.txt

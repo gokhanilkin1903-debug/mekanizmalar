@@ -97,6 +97,7 @@ canvas{display:block;}
 `;
 
 export async function start(EP) {
+  if (EP.tl) Object.assign(TL, EP.tl);
   const Q = new URLSearchParams(location.search);
   const L = Q.get('lang') || 'tr', MODE = Q.get('mode') || '3d';
   const T = { ...COMMON[L], ...(EP.text[L] || EP.text.tr) };
@@ -199,7 +200,7 @@ export async function start(EP) {
   if (MODE !== '3d') {
     O.badge = el(`${T.badge} #${EP.id}`, 'badge');
     O.title = el(`<h1>${T.hook}</h1><p>${T.hookSub}</p>`, 'title');
-    for (const k of ['c1', 'c2a', 'c2b', 'c3a', 'c3b']) O[k] = el(T[k], 'cap');
+    O.caps = (EP.caps || ['c1', 'c2a', 'c2b', 'c3a', 'c3b'].map(k => ({ k, t: TL[k] }))).map(c => ({ ...c, div: el(T[c.k], c.cls || 'cap') }));
     O.slow = el(T.slow, 'tag');
     O.ratio = el(`<div class="big">${T.fbig}</div><div class="sub">${T.fsub}</div>`, 'ratio');
     if (EP.counters) O.cnt = el(EP.counters.map((c, i) => `<div style="--c:${c.c}"><small>${c.label[L]}</small><span id="k${i}">0</span></div>`).join(''), 'cnt');
@@ -212,8 +213,8 @@ export async function start(EP) {
   const set = (d, op, dy = 0, pre = '') => { d.style.opacity = op; d.style.transform = pre + `translateY(${(1 - op) * dy}px)`; };
   function updateOverlay(t, k) {
     set(O.title, fade(t, ...TL.hook), 40);
-    set(O.c1, fade(t, ...TL.c1), 30); set(O.c2a, fade(t, ...TL.c2a), 30); set(O.c2b, fade(t, ...TL.c2b), 30);
-    set(O.slow, fade(t, ...TL.slow), 0, 'translateX(-50%) '); set(O.c3a, fade(t, ...TL.c3a), 30); set(O.c3b, fade(t, ...TL.c3b), 30);
+    O.caps.forEach(c => set(c.div, fade(t, ...c.t), 30));
+    set(O.slow, fade(t, ...TL.slow), 0, 'translateX(-50%) ');
     set(O.ratio, fade(t, ...TL.fact), -30);
     if (O.cnt) { set(O.cnt, fade(t, TL.fact[0] + 0.2, TL.fact[1]), 30); EP.counters.forEach((c, i) => { document.getElementById('k' + i).textContent = c.fn(t, L, k); }); }
     set(O.uses, fade(t, TL.uses[0], TL.uses[1] + 2), 40);
@@ -250,5 +251,5 @@ export async function start(EP) {
     if (MODE === '3d') { update3D(t, k); renderer.render(scene, camera); } else updateOverlay(t, k);
     return true;
   };
-  window.DUR = DUR; window.READY = true;
+  window.DUR = EP.dur || DUR; window.READY = true;
 }
