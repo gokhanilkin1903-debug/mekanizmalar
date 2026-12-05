@@ -1,0 +1,11 @@
+*.log
+.env
+__pycache__/
+cikti/
+full/
+logs/
+node_modules/
+prev/
+seslendirme/ep*_*.json
+seslendirme/ep*_*/
+seslendirme/log_*.txt
