@@ -63,6 +63,7 @@ ADLAR = {
     "50": ("Asansör güvenlik freni", "an elevator safety brake"),
     "51": ("Konserve açacağı", "a can opener"),
     "52": ("Manuel şanzıman", "a manual gearbox"),
+    "53": ("Daktilo", "a typewriter"),
 }
 
 ORTAK = {

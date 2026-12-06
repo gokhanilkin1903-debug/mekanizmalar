@@ -423,6 +423,27 @@ T = {
          "In first gear, torque rises two point four times.",
          "In cars, motorcycles and trucks.",
          "Follow for more mechanisms!"]},
+ "53": {
+  "tr": ["Daktilo harfi kâğıda nasıl basar?",
+         "Tuşlar, tuş kolları, harf kolları, mürekkep şeridi, merdane ve şaryo.",
+         "Tuş kolu fırlatır, şaryo bir adım kayar.",
+         "Bir: tuşa basınca tuş kolu ince bir teli çeker.",
+         "İki: harf kolu yay çizerek merdaneye doğru fırlar.",
+         "Üç: harf şeride vurur ve mürekkep kâğıda geçer.",
+         "Dört: eşapman şaryoyu tam bir harf kaydırır.",
+         "Q W E R T Y dizilimi bin sekiz yüz yetmiş üçte yaygınlaştı.",
+         "Bugünkü klavyeler bu dizilimi hâlâ kullanıyor.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does a typewriter print a letter?",
+         "Keys, key levers, typebars, an ink ribbon, the platen and the carriage.",
+         "The key flings the bar, and the carriage steps over.",
+         "One: press a key, and the key lever pulls a thin wire.",
+         "Two: the typebar swings up in an arc toward the platen.",
+         "Three: it strikes the ribbon, and ink lands on the paper.",
+         "Four: the escapement moves the carriage exactly one letter.",
+         "The QWERTY layout spread in eighteen seventy-three.",
+         "Today's keyboards still use that layout.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
