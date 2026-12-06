@@ -486,6 +486,27 @@ T = {
          "A Swiss watchmaker built the first one in seventeen ninety-six.",
          "In music boxes, barrel organs and wind-up toys.",
          "Follow for more mechanisms!"]},
+ "56": {
+  "tr": ["Zımba teli kâğıdın arkasında nasıl bükülür?",
+         "Kafa, bıçak, zımba telleri, itici yay, örs ve menteşe.",
+         "Bıçak teli iter, örs bacakları büker.",
+         "Bir: kafaya basınca hazne kâğıdın üstüne iner.",
+         "İki: bıçak öndeki teli iter, bacaklar kâğıdı deler.",
+         "Üç: örsteki oluklar bacakları içe doğru kıvırır.",
+         "Dört: bırakınca yay, sıradaki teli öne iter.",
+         "Örsü çevirirsen bacaklar dışa bükülür, kolay sökülür.",
+         "Ofislerde, döşemecilikte, karton kutularda.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does a staple get bent behind the paper?",
+         "A head, a driver blade, a staple strip, a feed spring, an anvil and a hinge.",
+         "The blade pushes; the anvil bends.",
+         "One: press the head, and the magazine meets the paper.",
+         "Two: the blade drives the front staple through the paper.",
+         "Three: the grooves in the anvil curl the legs inward.",
+         "Four: let go, and the spring feeds the next staple.",
+         "Turn the anvil, and the legs bend outward for easy removal.",
+         "In offices, upholstery and carton sealing.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:

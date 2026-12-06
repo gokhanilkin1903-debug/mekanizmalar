@@ -66,6 +66,7 @@ ADLAR = {
     "53": ("Daktilo", "a typewriter"),
     "54": ("Kanatlı tirbuşon", "a winged corkscrew"),
     "55": ("Müzik kutusu", "a music box"),
+    "56": ("Zımba", "a stapler"),
 }
 
 ORTAK = {
