@@ -465,6 +465,27 @@ T = {
          "The long wings multiply your push about five times.",
          "The same rack and pinion steers your car.",
          "Follow for more mechanisms!"]},
+ "55": {
+  "tr": ["Müzik kutusu pilsiz nasıl şarkı çalar?",
+         "Zemberek, kurma kolu, dişliler, pimli silindir, çelik tarak ve pervane.",
+         "Her pim, bir dişi çeker ve bırakır.",
+         "Bir: kolu çevirince zemberek kurulur ve enerji depolar.",
+         "İki: yay, dişliler üzerinden silindiri döndürür.",
+         "Üç: pim dişi kaldırır, bırakınca diş titreşip öter.",
+         "Dört: küçük pervane havayı iter ve hızı sabit tutar.",
+         "İlk müzik kutusunu bin yedi yüz doksan altıda İsviçreli bir saatçi yaptı.",
+         "Müzik kutularında, latarnalarda, kurmalı oyuncaklarda.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does a music box play a tune with no batteries?",
+         "A mainspring, a winding key, gears, a pinned drum, a steel comb and a fan.",
+         "Each pin lifts one tooth and lets it go.",
+         "One: turn the key, and the mainspring stores energy.",
+         "Two: through the gears, the spring turns the drum.",
+         "Three: a pin lifts a tooth; released, it rings.",
+         "Four: a tiny fan pushes air and keeps the tempo steady.",
+         "A Swiss watchmaker built the first one in seventeen ninety-six.",
+         "In music boxes, barrel organs and wind-up toys.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:

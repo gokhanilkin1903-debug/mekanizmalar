@@ -1,7 +1,7 @@
 """Bölüm ses efektlerini olay listesinden sentezler.
 
 Kullanım: python3 sfx.py olaylar.json cikti.wav
-Olay türleri: tick (kısa metal tık), clunk (tok mekanik vuruş), thump (patlama), whoosh (hava akışı, 'len' sn), hum (motor uğultusu, 'len' sn)
+Olay türleri: tick (kısa metal tık), clunk (tok mekanik vuruş), thump (patlama), whoosh (hava akışı, 'len' sn), hum (motor uğultusu, 'len' sn), note (müzik kutusu notası, 'f' Hz)
 """
 import json, math, random, struct, sys, wave
 
@@ -55,6 +55,10 @@ def hum(a, length, f=90):
     return [a * (0.5 * math.sin(TAU * f * j / SR) + 0.25 * math.sin(TAU * 2 * f * j / SR)) * min(1, j / (0.3 * SR), (n - j) / (0.3 * SR)) for j in range(n)]
 
 
+def note(a, f):
+    return [a * (math.sin(TAU * f * j / SR) + 0.35 * math.sin(TAU * 2.76 * f * j / SR) * math.exp(-(j / SR) * 6)) * math.exp(-(j / SR) * 2.2) * min(1, j / 40) for j in range(int(1.6 * SR))]
+
+
 for e in spec["events"]:
     n0, a = int(e["t"] * SR), e.get("a", 0.6)
     k = e["type"]
@@ -62,6 +66,7 @@ for e in spec["events"]:
     elif k == "clunk": add(n0, clunk(a))
     elif k == "thump": add(n0, thump(a))
     elif k == "whoosh": add(n0, whoosh(a, e.get("len", 1.0)))
+    elif k == "note": add(n0, note(a, e.get("f", 880)))
     elif k == "hum": add(n0, hum(a, e.get("len", 1.0), e.get("f", 90)))
 
 peak = max([abs(v) for v in buf] + [1e-9])
