@@ -66,7 +66,7 @@ export default {
   overlay(t, k, ctx) {
     const o = fade(t, 19.4, 33.0, 0.5); if (o < 0.01) return '';
     const [x, y] = ctx.project([-1.8, 3.4, 0.4]), v = Math.round(10 + 90 * clamp(k.p / 1.0) * (k.p > CONTACT ? 1 : 0.35));
-    return `<g opacity="${o}"><rect x="${x - 110}" y="${y - 40}" width="220" height="72" rx="36" fill="rgba(10,18,34,.85)" stroke="#7b5fd6" stroke-width="3"/><text x="${x}" y="${y + 9}" fill="#fff" font-size="32" font-weight="800" text-anchor="middle">${ctx.L === 'tr' ? 'Basınç' : 'Pressure'} %${v}</text></g>`;
+    return `<g opacity="${o}"><rect x="${x - 110}" y="${y - 40}" width="220" height="72" rx="36" fill="rgba(10,18,34,.85)" stroke="#7b5fd6" stroke-width="3"/><text x="${x}" y="${y + 9}" fill="#fff" font-size="32" font-weight="800" text-anchor="middle">${ctx.L === 'tr' ? 'Basınç %' + v : 'Pressure ' + v + '%'}</text></g>`;
   },
   sfxEvents() {
     const ev = []; let prev = kinAt(0);

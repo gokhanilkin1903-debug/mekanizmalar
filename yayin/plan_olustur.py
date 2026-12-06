@@ -47,6 +47,8 @@ ADLAR = {
     "34": ("Disk fren", "a disc brake"),
     "35": ("Dişli pompa", "a gear pump"),
     "36": ("Turbo şarj", "a turbocharger"),
+    "37": ("Debriyaj", "a clutch"),
+    "38": ("Buhar makinesi", "a steam engine"),
 }
 
 ORTAK = {
