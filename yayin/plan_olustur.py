@@ -54,6 +54,7 @@ ADLAR = {
     "41": ("Palanga", "a block and tackle"),
     "42": ("Fermuar", "a zipper"),
     "43": ("Tıklamalı kalem", "a click pen"),
+    "44": ("Rezervuar", "a toilet cistern"),
 }
 
 ORTAK = {

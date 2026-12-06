@@ -234,6 +234,27 @@ T = {
          "Four long and four short channels: short, long, forever.",
          "From pens to push-to-open cabinets.",
          "Follow for more mechanisms!"]},
+ "44": {
+  "tr": ["Rezervuar, her sifondan sonra kendini nasıl doldurur?",
+         "Sifon kolu, klape, şamandıra, dolum vanası ve taşma borusu.",
+         "Sır şu: şamandıra musluğu kendisi kapatır.",
+         "Bir: kola basınca zincir, alttaki klapeyi kaldırır.",
+         "İki: su hızla boşalır, depo boşalınca klape kapanır.",
+         "Üç: su seviyesiyle şamandıra düşer ve dolum vanası açılır.",
+         "Dört: su yükseldikçe şamandıra kalkar ve vanayı kapatır.",
+         "Modern rezervuarlar tam sifonda yaklaşık altı litre kullanır.",
+         "Rezervuarlardan karbüratörlere, aynı şamandıra fikri.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does a toilet cistern refill itself after every flush?",
+         "A flush lever, a flapper, a float, a fill valve and an overflow tube.",
+         "The trick: the float shuts the tap by itself.",
+         "One: press the lever, and the chain lifts the flapper.",
+         "Two: the water rushes out, then the flapper drops shut.",
+         "Three: the float falls with the water and opens the fill valve.",
+         "Four: as the water rises, the float lifts and shuts the valve.",
+         "Modern cisterns use about six litres for a full flush.",
+         "From cisterns to carburettors, the same float idea.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
