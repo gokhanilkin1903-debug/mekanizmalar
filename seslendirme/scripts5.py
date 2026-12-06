@@ -213,6 +213,27 @@ T = {
          "Gideon Sundback developed the modern zipper in nineteen thirteen.",
          "From jackets to tents, billions are made every year.",
          "Follow for more mechanisms!"]},
+ "43": {
+  "tr": ["Tükenmez kalemin ucu nasıl içeride ve dışarıda kilitlenir?",
+         "Basma düğmesi, dönen halka, gövde kanalları, yay ve mürekkep tüpü.",
+         "Sır şu: her tıklamada halka kırk beş derece döner.",
+         "Bir: düğmeye basınca halka kanallardan aşağı itilir.",
+         "İki: testere dişlerinin eğimli yüzeyleri halkayı çevirir.",
+         "Üç: bırakınca halka kısa yuvaya oturur, uç dışarıda kalır.",
+         "Dört: tekrar basınca halka uzun kanala kayar, uç içeri girer.",
+         "Dört uzun, dört kısa kanal: bir kısa, bir uzun, sonsuza kadar.",
+         "Kalemlerden bas-aç dolap kapaklarına kadar.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does a click pen lock its tip in and out?",
+         "A push button, a rotator, barrel channels, a spring and an ink cartridge.",
+         "The trick: every click turns the rotator forty-five degrees.",
+         "One: press the button, and the rotator is pushed out of the channels.",
+         "Two: the sloped sawteeth turn the rotator.",
+         "Three: let go, it rests in a short notch, and the tip stays out.",
+         "Four: click again, it slides up a long channel, and the tip goes in.",
+         "Four long and four short channels: short, long, forever.",
+         "From pens to push-to-open cabinets.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
