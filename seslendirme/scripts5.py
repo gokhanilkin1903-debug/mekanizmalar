@@ -318,6 +318,27 @@ T = {
          "Each turn moves the screw just two millimeters, so the force is tiny.",
          "From spare-tyre jacks to scissor lift platforms.",
          "Follow for more mechanisms!"]},
+ "48": {
+  "tr": ["Vantilatör kafasını sağa sola nasıl çevirir?",
+         "Motor, kanatlar, sonsuz vida, dişli çark, krank ve bağlantı kolu.",
+         "Sır, motorun arkasındaki küçük dişli kutusunda.",
+         "Bir: motor hızla döner, mil hem kanatları hem vidayı çevirir.",
+         "İki: sonsuz vida, çarkı çok yavaş döndürür.",
+         "Üç: krank döner, sabit kol kafayı sağa sola çeker.",
+         "Dört: düğmeyi çekince kavrama ayrılır, kafa durur.",
+         "Dakikada bin iki yüz devir, birkaç salınıma iner.",
+         "Masa, ayaklı ve duvar vantilatörlerinde.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does a fan swing its head left and right?",
+         "A motor, blades, a worm, a worm wheel, a crank and a link arm.",
+         "The secret is a tiny gearbox behind the motor.",
+         "One: the motor spins fast, driving the blades and the worm.",
+         "Two: the worm turns the wheel very slowly.",
+         "Three: the crank turns, and a fixed link swings the head.",
+         "Four: pull the knob, the clutch lets go, and the head stops.",
+         "Twelve hundred turns a minute become just a few swings.",
+         "In desk fans, pedestal fans and wall fans.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
