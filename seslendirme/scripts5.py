@@ -717,6 +717,27 @@ T = {
          "Every turn of the spring spins the wheels four times.",
          "In toy cars, wind-up toys and kitchen timers.",
          "Follow for more mechanisms!"]},
+"67": {
+  "tr": ["Mekanik baskül kilonu nasıl gösterir?",
+         "Tabla, kaldıraç, yay, kremayer, pinyon ve kadran.",
+         "Ağırlık bir yayı gerer; gerilme kadranı çevirir.",
+         "Bir: tablaya çık; tabla kaldıraca bastırır.",
+         "İki: kaldıracın ucu üç kat fazla iner.",
+         "Üç: yayın kuvveti ağırlığı dengeleyince durur.",
+         "Dört: kremayer pinyonu çevirir, kadran kiloyu gösterir.",
+         "Yayın uzaması yükle orantılıdır: Hooke yasası.",
+         "Banyo tartılarında, bagaj kantarlarında ve dinamometrelerde.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does a mechanical scale show your weight?",
+         "A platform, a lever, a spring, a rack, a pinion and a dial.",
+         "Weight stretches a spring; the stretch turns the dial.",
+         "One: step on; the platform presses the lever.",
+         "Two: the lever's tip moves three times farther.",
+         "Three: it stops when the spring's pull matches your weight.",
+         "Four: the rack turns the pinion; the dial shows the kilos.",
+         "The stretch is proportional to the load: Hooke's law.",
+         "In bathroom scales, luggage scales and spring balances.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
