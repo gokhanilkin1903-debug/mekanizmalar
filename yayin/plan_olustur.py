@@ -69,6 +69,7 @@ ADLAR = {
     "56": ("Zımba", "a stapler"),
     "57": ("Arka aktarıcı", "a bike derailleur"),
     "58": ("El tulumbası", "a hand water pump"),
+    "59": ("Şifreli kilit", "a combination lock"),
 }
 
 ORTAK = {

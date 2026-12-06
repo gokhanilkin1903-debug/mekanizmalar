@@ -549,6 +549,27 @@ T = {
          "A suction pump can only lift water about ten meters.",
          "In village wells, gardens and boats.",
          "Follow for more mechanisms!"]},
+"59": {
+  "tr": ["Şifreli kilit doğru sayıları nasıl anlar?",
+         "Kadran, tahrik kamı, şifre diskleri, pimler, kilit dili ve kanca.",
+         "Her diskte bir çentik var; hepsi hizalanmalı.",
+         "Bir: kadranı üç tur çevir; arka disk ilk sayıda durur.",
+         "İki: ters yöne dön; orta disk ikinci sayıya gelir.",
+         "Üç: yeniden çevir; öndeki disk de hizalanır.",
+         "Dört: kilit dili çentiklere düşer, kanca fırlar.",
+         "Kırk sayılı kadranda altmış dört bin olasılık var.",
+         "Asma kilitlerde, kasalarda, dolaplarda ve bavullarda.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does a combination lock know the right numbers?",
+         "A dial, a drive cam, code wheels, pins, a fence and a shackle.",
+         "Each wheel has a notch; all of them must line up.",
+         "One: spin three turns; the back wheel stops at number one.",
+         "Two: reverse; the middle wheel reaches number two.",
+         "Three: turn back; the front wheel lines up too.",
+         "Four: the fence drops into the notches; the shackle pops.",
+         "A forty-number dial gives sixty-four thousand combinations.",
+         "In padlocks, safes, lockers and luggage.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
