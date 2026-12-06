@@ -570,6 +570,27 @@ T = {
          "A forty-number dial gives sixty-four thousand combinations.",
          "In padlocks, safes, lockers and luggage.",
          "Follow for more mechanisms!"]},
+"60": {
+  "tr": ["Metronom tempoyu nasıl tutar?",
+         "Sarkaç, kayar ağırlık, alt ağırlık, çapa, eşapman çarkı ve zemberek.",
+         "Ters çevrilmiş bir sarkaç gibi salınır.",
+         "Bir: zembereği kur; yay çarkı döndürmeye çalışır.",
+         "İki: her salınımda çark çapayı iter ve tik sesi çıkar.",
+         "Üç: ağırlığı yukarı kaydır; salınım yavaşlar.",
+         "Dört: aşağı kaydır; tempo hızlanır.",
+         "Metronomun patentini bin sekiz yüz on beşte Johann Maelzel aldı.",
+         "Müzik derslerinde, piyano ve davul çalışmalarında.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does a metronome keep time?",
+         "A pendulum, a sliding weight, a bob, an anchor, an escape wheel and a spring.",
+         "It swings like an upside-down pendulum.",
+         "One: wind the spring; it tries to turn the wheel.",
+         "Two: each swing, the wheel kicks the anchor, and it ticks.",
+         "Three: slide the weight up, and the swing slows.",
+         "Four: slide it down, and the tempo speeds up.",
+         "Johann Maelzel patented the metronome in 1815.",
+         "In music lessons, piano and drum practice.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
