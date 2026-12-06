@@ -507,6 +507,27 @@ T = {
          "Turn the anvil, and the legs bend outward for easy removal.",
          "In offices, upholstery and carton sealing.",
          "Follow for more mechanisms!"]},
+ "57": {
+  "tr": ["Bisiklet vitesi değişince arkada ne olur?",
+         "Vites dişlileri, zincir, paralelkenar, makara kafesi, vites teli ve yay.",
+         "Tel çeker, yay geri iter.",
+         "Bir: vites koluna basınca tel paralelkenarı çeker.",
+         "İki: kafes içe kayar, makaralar zinciri yönlendirir.",
+         "Üç: zincir büyük dişliye tırmanır; pedal hafifler.",
+         "Dört: teli bırakınca yay kafesi küçük dişliye çeker.",
+         "Zincirli aktarma, pedal gücünün yüzde doksan sekizini iletir.",
+         "Yol, dağ ve şehir bisikletlerinde.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["What happens at the back when a bike changes gear?",
+         "Sprockets, a chain, a parallelogram, a pulley cage, a cable and a spring.",
+         "The cable pulls; the spring pulls back.",
+         "One: push the shifter, and the cable pulls the parallelogram.",
+         "Two: the cage slides inward, and the pulleys steer the chain.",
+         "Three: the chain climbs; pedaling gets easier.",
+         "Four: release the cable, and the spring pulls the cage back.",
+         "A chain drive passes about ninety-eight percent of your power.",
+         "On road, mountain and city bikes.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
