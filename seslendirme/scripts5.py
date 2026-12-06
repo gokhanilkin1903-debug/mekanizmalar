@@ -360,6 +360,27 @@ T = {
          "Each drum slows the next one by exactly ten times.",
          "In old cars, and in water and gas meters.",
          "Follow for more mechanisms!"]},
+ "50": {
+  "tr": ["Asansörün halatı koparsa ne olur?",
+         "Halat, yaprak yay, iki mandal, dişli raylar, kabin ve makara.",
+         "Halat gergin oldukça mandallar içeride kalır.",
+         "Bir: halat kabini çeker, yayı bükük tutar.",
+         "İki: halat koptu! Yay bir anda düzleşir.",
+         "Üç: mandallar dışa açılır ve raydaki dişe oturur.",
+         "Dört: kabin birkaç santim düşer ve güvenle durur.",
+         "Otis bin sekiz yüz elli dörtte halatı herkesin önünde kestirdi.",
+         "Modern asansör frenlerinin atası.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["What happens if an elevator rope snaps?",
+         "A rope, a leaf spring, two pawls, toothed rails, the car and a sheave.",
+         "While the rope is taut, the pawls stay tucked in.",
+         "One: the rope lifts the car and keeps the spring bent.",
+         "Two: the rope snaps! The spring flattens at once.",
+         "Three: the pawls swing out and land on a rail tooth.",
+         "Four: the car drops a few inches and stops safely.",
+         "In eighteen fifty-four, Otis had the rope cut in public.",
+         "The ancestor of every modern elevator brake.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
