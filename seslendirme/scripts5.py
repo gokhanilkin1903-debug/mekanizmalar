@@ -528,6 +528,27 @@ T = {
          "A chain drive passes about ninety-eight percent of your power.",
          "On road, mountain and city bikes.",
          "Follow for more mechanisms!"]},
+ "58": {
+  "tr": ["Kuyu tulumbası suyu yerin altından nasıl çeker?",
+         "Kol, piston, piston vanası, dip vanası, emme borusu ve oluk.",
+         "İki vana da suyu sadece yukarı bırakır.",
+         "Bir: kolu bastırınca piston yukarı çekilir.",
+         "İki: dip vanası açılır, hava basıncı suyu borudan yukarı iter.",
+         "Üç: kolu kaldırınca su, piston vanasından üste geçer.",
+         "Dört: her kalkışta üstteki su oluktan dökülür.",
+         "Emme pompası suyu en fazla on metre yukarı çekebilir.",
+         "Köy çeşmelerinde, bahçelerde ve teknelerde.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does a hand pump pull water up from a well?",
+         "A handle, a piston, a piston valve, a foot valve, a suction pipe and a spout.",
+         "Both valves only let water go up.",
+         "One: push the handle down, and the piston is pulled up.",
+         "Two: the foot valve opens; air pressure pushes water up the pipe.",
+         "Three: lift the handle, and water slips through the piston valve.",
+         "Four: every upstroke pours the water above out of the spout.",
+         "A suction pump can only lift water about ten meters.",
+         "In village wells, gardens and boats.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
