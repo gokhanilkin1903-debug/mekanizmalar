@@ -339,6 +339,27 @@ T = {
          "Twelve hundred turns a minute become just a few swings.",
          "In desk fans, pedestal fans and wall fans.",
          "Follow for more mechanisms!"]},
+ "49": {
+  "tr": ["Eski kilometre sayaçları elektronik olmadan nasıl sayardı?",
+         "Giriş kolu, rakamlı tamburlar, elde dişleri ve ara dişliler.",
+         "Her tambur, sağındakinden on kat yavaş döner.",
+         "Bir: birler tamburu döner, her tık bir rakam ilerletir.",
+         "İki: dokuzdan sıfıra geçerken elde dişleri ara dişliyi iter.",
+         "Üç: doksan dokuzdan yüze; eldeler zincirleme ilerler.",
+         "Dört: diğer zamanlarda ara dişli tamburları kilitli tutar.",
+         "Her tambur bir sonrakini tam on kat yavaşlatır.",
+         "Eski arabalarda, su ve gaz sayaçlarında.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How did old odometers count without any electronics?",
+         "An input crank, numbered drums, carry teeth and transfer pinions.",
+         "Each drum turns ten times slower than the one to its right.",
+         "One: the ones drum turns, each click adds one digit.",
+         "Two: going from nine to zero, carry teeth kick the pinion.",
+         "Three: ninety-nine becomes a hundred, carries ripple along.",
+         "Four: the rest of the time, pinions keep the drums locked.",
+         "Each drum slows the next one by exactly ten times.",
+         "In old cars, and in water and gas meters.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
