@@ -612,6 +612,27 @@ T = {
          "The spring tape measure was patented in 1868.",
          "On building sites, in workshops, tailoring and at home.",
          "Follow for more mechanisms!"]},
+"62": {
+  "tr": ["Arşimet vidası suyu yukarı nasıl taşır?",
+         "Helis kanat, boru, mil, krank kolu, su cepleri ve üst oluk.",
+         "Eğik bir boruda dönen tek bir vida.",
+         "Bir: alt uç suya dalar; her turda bir cep su alır.",
+         "İki: kolu çevirince kanatlar cepleri yukarı iter.",
+         "Üç: su hep dipte kalır, ama cep yukarı tırmanır.",
+         "Dört: tepeye gelen her cep oluğa dökülür.",
+         "Bu buluş iki bin iki yüz yıldan daha eski.",
+         "Sulamada, atık su tesislerinde ve tahıl helezonlarında.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does an Archimedes screw lift water?",
+         "A helical blade, a tube, a shaft, a crank, water pockets and a trough.",
+         "Just one screw turning inside a tilted tube.",
+         "One: the low end dips in; each turn scoops a pocket.",
+         "Two: turn the crank, and the blades push the pockets up.",
+         "Three: the water stays low, yet the pocket climbs.",
+         "Four: every pocket that reaches the top spills out.",
+         "This invention is over two thousand two hundred years old.",
+         "In irrigation, wastewater plants and grain augers.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:

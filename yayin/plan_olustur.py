@@ -72,6 +72,7 @@ ADLAR = {
     "59": ("Şifreli kilit", "a combination lock"),
     "60": ("Metronom", "a metronome"),
     "61": ("Şerit metre", "a tape measure"),
+    "62": ("Arşimet vidası", "an Archimedes screw"),
 }
 
 ORTAK = {
