@@ -297,6 +297,27 @@ T = {
          "Eight ribs, eight stretchers, all moved by a single runner.",
          "From umbrellas to deployable space antennas.",
          "Follow for more mechanisms!"]},
+ "47": {
+  "tr": ["Bagajdaki küçük kriko koca arabayı nasıl kaldırır?",
+         "Bir kol, vidalı mil, somun mafsalı, dört makas kolu ve tabla.",
+         "Sır şu: vida, dönme hareketini kaldırmaya çevirir.",
+         "Bir: kolu çevirirsin, vidalı mil kendi ekseninde döner.",
+         "İki: somun vida boyunca kayar ve iki yan birbirine yaklaşır.",
+         "Üç: daralan dörtgen boyca uzar ve araba yükselir.",
+         "Dört: kolu bıraksan bile diş sürtünmesi yükü tutar.",
+         "Her tur vidayı sadece iki milimetre ilerletir; kuvvet çok küçülür.",
+         "Stepne krikolarından makaslı platformlara kadar.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does the small jack in your trunk lift a whole car?",
+         "A crank, a lead screw, a nut joint, four scissor arms and a saddle.",
+         "The trick: the screw turns rotation into lift.",
+         "One: you turn the crank, and the lead screw spins.",
+         "Two: the nut travels along the screw, pulling the sides together.",
+         "Three: the narrower rhombus grows taller, and the car rises.",
+         "Four: even if you let go, thread friction holds the load.",
+         "Each turn moves the screw just two millimeters, so the force is tiny.",
+         "From spare-tyre jacks to scissor lift platforms.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:

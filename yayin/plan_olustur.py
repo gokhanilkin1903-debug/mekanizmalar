@@ -57,6 +57,7 @@ ADLAR = {
     "44": ("Rezervuar", "a toilet cistern"),
     "45": ("Kapı mandalı", "a door latch"),
     "46": ("Şemsiye", "an umbrella"),
+    "47": ("Makas kriko", "a scissor jack"),
 }
 
 ORTAK = {
