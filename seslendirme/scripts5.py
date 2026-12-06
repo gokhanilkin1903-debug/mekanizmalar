@@ -675,6 +675,27 @@ T = {
          "Cristofori invented this action around 1700.",
          "In grand and upright pianos, celestas and player pianos.",
          "Follow for more mechanisms!"]},
+"65": {
+  "tr": ["Bisiklet zili nasıl zırr diye çalar?",
+         "Zil kapağı, tetik kolu, pinyon, dönen disk, vurucular ve yay.",
+         "Küçük bir itiş, hızlı bir dönüşe çevrilir.",
+         "Bir: tetiği it; büyük dişli pinyonu hızla çevirir.",
+         "İki: disk hızlanınca vurucular dışarı savrulur.",
+         "Üç: vurucular kapağın içine çarpar ve zil öter.",
+         "Dört: yay tetiği geri iter; disk ters dönüp yine çalar.",
+         "Bisiklet zilini bin sekiz yüz yetmiş yedide John Dedicoat icat etti.",
+         "Bisikletlerde, scooterlarda, tramvaylarda ve kapı zillerinde.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does a bike bell go brrring?",
+         "A dome, a trigger, a pinion, a spinning disc, clappers and a spring.",
+         "A short push becomes a fast spin.",
+         "One: push the trigger; its big gear spins the pinion.",
+         "Two: as the disc speeds up, the clappers swing out.",
+         "Three: they hit the inside of the dome, and it rings.",
+         "Four: the spring snaps the trigger back, ringing again.",
+         "John Dedicoat invented the bicycle bell in 1877.",
+         "On bikes, scooters, trams and doorbells.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:

@@ -75,6 +75,7 @@ ADLAR = {
     "62": ("Arşimet vidası", "an Archimedes screw"),
     "63": ("Silecek mekanizması", "windshield wipers"),
     "64": ("Piyano mekanizması", "a piano action"),
+    "65": ("Bisiklet zili", "a bicycle bell"),
 }
 
 ORTAK = {
