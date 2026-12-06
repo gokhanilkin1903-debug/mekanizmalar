@@ -51,6 +51,8 @@ ADLAR = {
     "38": ("Buhar makinesi", "a steam engine"),
     "39": ("Watt regülatörü", "a centrifugal governor"),
     "40": ("Hidrolik kriko", "a hydraulic jack"),
+    "41": ("Palanga", "a block and tackle"),
+    "42": ("Fermuar", "a zipper"),
 }
 
 ORTAK = {
