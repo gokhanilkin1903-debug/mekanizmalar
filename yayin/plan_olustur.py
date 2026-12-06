@@ -44,6 +44,9 @@ ADLAR = {
     "31": ("Rulman", "a ball bearing"),
     "32": ("4 zamanlı motor", "a four-stroke engine"),
     "33": ("Silindir kilit", "a pin tumbler lock"),
+    "34": ("Disk fren", "a disc brake"),
+    "35": ("Dişli pompa", "a gear pump"),
+    "36": ("Turbo şarj", "a turbocharger"),
 }
 
 ORTAK = {
