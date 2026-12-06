@@ -150,6 +150,27 @@ T = {
          "James Watt added it to his steam engine in seventeen eighty-eight.",
          "The ancestor of automatic control, still used in generators.",
          "Follow for more mechanisms!"]},
+ "40": {
+  "tr": ["Bir tonluk arabayı tek elle nasıl kaldırırsın?",
+         "Pompa kolu, pompa pistonu, iki valf, kaldırma pistonu ve yağ deposu.",
+         "Sır şu: küçük kuvvet, büyük kuvvete dönüşür.",
+         "Bir: kolu kaldırırsın, emme valfi açılır ve pompaya yağ dolar.",
+         "İki: kolu bastırırsın, yağ basma valfinden büyük pistona gider.",
+         "Üç: bilyeler tek yönlüdür, yağ geri kaçamaz.",
+         "Dört: her basışta araba biraz daha yükselir.",
+         "Kol beş kat, hidrolik sekiz kat: toplam kırk kat kuvvet.",
+         "Krikolardan preslere ve forkliftlere kadar.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How do you lift a one-ton car with one hand?",
+         "A pump handle, a pump piston, two valves, a lifting ram and an oil reservoir.",
+         "The trick: a small force becomes a big one.",
+         "One: lift the handle, the inlet valve opens and oil fills the pump.",
+         "Two: push it down, and oil flows through the outlet to the big ram.",
+         "Three: the balls are one-way, so oil can't flow back.",
+         "Four: every push lifts the car a little higher.",
+         "Five times from the lever, eight from hydraulics: forty times the force.",
+         "From car jacks to presses and forklifts.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
