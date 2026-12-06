@@ -276,6 +276,27 @@ T = {
          "Thanks to the slope, the door latches without turning the handle.",
          "From room doors to cabinet catches, it's everywhere.",
          "Follow for more mechanisms!"]},
+ "46": {
+  "tr": ["Bir şemsiye tek hareketle nasıl açılır?",
+         "Teller, destek çubukları, kayar bilezik, yaylı tırnak ve kumaş.",
+         "Sır şu: tek bir bilezik bütün telleri birden açar.",
+         "Bir: bileziği yukarı itersin, mil boyunca kayar.",
+         "İki: her destek çubuğu bir teli dışarı doğru iter.",
+         "Üç: teller açıldıkça kumaş gerilir.",
+         "Dört: bilezik yaylı tırnağın üstüne gelince kilitlenir.",
+         "Sekiz tel, sekiz çubuk: hepsi tek bilezikten hareket alır.",
+         "Şemsiyelerden açılır uzay antenlerine kadar.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does an umbrella open in one move?",
+         "Ribs, stretchers, a runner, a spring catch and the canopy.",
+         "The trick: one runner opens every rib at once.",
+         "One: you push the runner, and it slides up the shaft.",
+         "Two: each stretcher pushes one rib outward.",
+         "Three: as the ribs open, the canopy pulls tight.",
+         "Four: the runner passes the spring catch and locks.",
+         "Eight ribs, eight stretchers, all moved by a single runner.",
+         "From umbrellas to deployable space antennas.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
