@@ -444,6 +444,27 @@ T = {
          "The QWERTY layout spread in eighteen seventy-three.",
          "Today's keyboards still use that layout.",
          "Follow for more mechanisms!"]},
+ "54": {
+  "tr": ["Kanatlı tirbuşon mantarı nasıl bu kadar kolay çıkarır?",
+         "Sap, kanatlar, dişliler, kremayer mil, burgu ve mantar.",
+         "Kanatlar uzun birer kaldıraç; kuvveti katlar.",
+         "Bir: sapı çevirirsin, burgu mantarın içine girer.",
+         "İki: mil inerken kremayer dişlileri döndürür, kanatlar kalkar.",
+         "Üç: kanatlara basınca dişliler mili yukarı iter.",
+         "Dört: pop! Mantar şişeden çıkar.",
+         "Uzun kanatlar, kuvvetini yaklaşık beş kat artırır.",
+         "Aynı kremayer, arabaların direksiyonunda da var.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does a winged corkscrew pull a cork so easily?",
+         "A handle, two wings, pinions, a rack shaft, a worm and the cork.",
+         "The wings are long levers that multiply your force.",
+         "One: twist the handle, and the worm bites into the cork.",
+         "Two: the rack turns the pinions, and the wings rise.",
+         "Three: push the wings down, and the pinions drive the shaft up.",
+         "Four: pop! The cork comes out.",
+         "The long wings multiply your push about five times.",
+         "The same rack and pinion steers your car.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
