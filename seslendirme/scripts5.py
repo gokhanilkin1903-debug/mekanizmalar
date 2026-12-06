@@ -402,6 +402,27 @@ T = {
          "Tin cans came in eighteen ten, openers only in eighteen fifty-eight.",
          "From kitchens to factories.",
          "Follow for more mechanisms!"]},
+ "52": {
+  "tr": ["Vites değiştirince şanzımanın içinde ne olur?",
+         "Giriş dişlisi, ara mil, birinci ve ikinci vites dişlileri, kovan ve çatal.",
+         "Dişliler hep kavrar; sadece biri mile kilitlenir.",
+         "Bir: boştayken dişliler mil üstünde serbestçe döner.",
+         "İki: birinci viteste kovan büyük dişliyi mile kilitler.",
+         "Üç: ikinci viteste kovan diğer dişliye kayar.",
+         "Dört: büyük dişli yavaş döner ama daha güçlüdür.",
+         "Birinci viteste tork iki virgül dört kat artar.",
+         "Otomobillerde, motosikletlerde, kamyonlarda.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["What happens inside a gearbox when you shift?",
+         "An input gear, a countershaft, first and second gears, a collar and a fork.",
+         "All gears stay meshed; only one gets locked to the shaft.",
+         "One: in neutral, the gears spin freely on the shaft.",
+         "Two: in first gear, the collar locks the big gear to the shaft.",
+         "Three: in second, the collar slides to the other gear.",
+         "Four: the big gear turns slower, but it is stronger.",
+         "In first gear, torque rises two point four times.",
+         "In cars, motorcycles and trucks.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
