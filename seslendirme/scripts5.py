@@ -591,6 +591,27 @@ T = {
          "Johann Maelzel patented the metronome in 1815.",
          "In music lessons, piano and drum practice.",
          "Follow for more mechanisms!"]},
+"61": {
+  "tr": ["Şerit metre kendi kendine nasıl geri sarılır?",
+         "Şerit, tambur, spiral yay, kilit düğmesi, fren pabucu ve kanca.",
+         "Tamburun içindeki yay şeridi hep içeri çeker.",
+         "Bir: şeridi çektikçe tambur döner ve yay kurulur.",
+         "İki: kilide basınca pabuç şeridi sıkıştırır.",
+         "Üç: kilidi bırak; yay şeridi hızla geri sarar.",
+         "Dört: kanca kendi kalınlığı kadar kayar; ölçü hep doğru.",
+         "Yaylı şerit metre bin sekiz yüz altmış sekizde patentlendi.",
+         "İnşaatta, marangozlukta, terzilikte ve evde.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does a tape measure rewind by itself?",
+         "A tape, a drum, a spiral spring, a lock, a brake pad and a hook.",
+         "The spring inside the drum always pulls the tape in.",
+         "One: pull the tape; the drum turns and winds the spring.",
+         "Two: press the lock; the pad pinches the tape.",
+         "Three: release it; the spring reels the tape back in.",
+         "Four: the hook slides its own thickness, so readings stay true.",
+         "The spring tape measure was patented in 1868.",
+         "On building sites, in workshops, tailoring and at home.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
