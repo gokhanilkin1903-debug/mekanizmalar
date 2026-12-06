@@ -49,6 +49,7 @@ ADLAR = {
     "36": ("Turbo şarj", "a turbocharger"),
     "37": ("Debriyaj", "a clutch"),
     "38": ("Buhar makinesi", "a steam engine"),
+    "39": ("Watt regülatörü", "a centrifugal governor"),
 }
 
 ORTAK = {

@@ -129,6 +129,27 @@ T = {
          "Being double-acting, it gives two power strokes every turn.",
          "From locomotives to ships, this machine changed the world.",
          "Follow for more mechanisms!"]},
+ "39": {
+  "tr": ["Elektronik yokken makineler hızlarını nasıl ayarladı?",
+         "Uçan toplar, dönen mil, kayar bilezik, kumanda kolu ve vana.",
+         "Sır şu: hız, kendini kendisi düzeltir.",
+         "Bir: yük azalınca motor hızlanır, mil daha hızlı döner.",
+         "İki: merkezkaç kuvveti topları dışarı ve yukarı iter.",
+         "Üç: bilezik yükselir, kol buhar vanasını kısar.",
+         "Dört: daha az buhar, hız normale döner, toplar iner.",
+         "James Watt bunu bin yedi yüz seksen sekizde buhar makinesine ekledi.",
+         "Otomatik kontrolün atası, bugün hâlâ jeneratörlerde.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How did machines control their speed before electronics?",
+         "Flyballs, a spindle, a sliding sleeve, a control lever and a valve.",
+         "The trick: the speed corrects itself.",
+         "One: when the load drops, the engine speeds up.",
+         "Two: centrifugal force swings the balls out and up.",
+         "Three: the sleeve rises, and the lever closes the steam valve.",
+         "Four: less steam, the speed returns to normal, the balls drop.",
+         "James Watt added it to his steam engine in seventeen eighty-eight.",
+         "The ancestor of automatic control, still used in generators.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
