@@ -696,6 +696,27 @@ T = {
          "John Dedicoat invented the bicycle bell in 1877.",
          "On bikes, scooters, trams and doorbells.",
          "Follow for more mechanisms!"]},
+"66": {
+  "tr": ["Çek-bırak oyuncak araba kendi kendine nasıl gider?",
+         "Tekerlekler, aks, pinyon, büyük dişli, yay tamburu ve spiral yay.",
+         "Geri çektiğin mesafe yayda enerji olarak saklanır.",
+         "Bir: arabayı geri çek; tekerlekler yayı kurar.",
+         "İki: bırak; yay büyük dişliyi çevirir.",
+         "Üç: küçük pinyon dört kat hızlı döner, araba fırlar.",
+         "Dört: yay bitince pinyon kayar, araba serbestçe gider.",
+         "Yayın her turu tekerleği dört tur döndürür.",
+         "Oyuncak arabalarda, kurmalı oyuncaklarda ve zamanlayıcılarda.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does a pull-back car drive by itself?",
+         "Wheels, an axle, a pinion, a big gear, a spring drum and a spiral spring.",
+         "The distance you pull is stored in the spring.",
+         "One: pull the car back; the wheels wind the spring.",
+         "Two: let go; the spring turns the big gear.",
+         "Three: the pinion spins four times faster; off it goes.",
+         "Four: when the spring is spent, the pinion slides free.",
+         "Every turn of the spring spins the wheels four times.",
+         "In toy cars, wind-up toys and kitchen timers.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
