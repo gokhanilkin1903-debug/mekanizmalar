@@ -633,6 +633,27 @@ T = {
          "This invention is over two thousand two hundred years old.",
          "In irrigation, wastewater plants and grain augers.",
          "Follow for more mechanisms!"]},
+"63": {
+  "tr": ["Araba silecekleri neden hep birlikte hareket eder?",
+         "Motor, sonsuz vida, karşı dişli, krank, biyel kolları ve silecekler.",
+         "Tek motor, iki sileceği birden sürer.",
+         "Bir: motor sonsuz vidayı hızla döndürür.",
+         "İki: karşı dişli yavaşlar, güçlenir ve krankı çevirir.",
+         "Üç: biyel kolları dönmeyi ileri geri harekete çevirir.",
+         "Dört: iki silecek aynı anda camı süpürür.",
+         "İlk silecek patentini bin dokuz yüz üçte Mary Anderson aldı.",
+         "Otomobillerde, trenlerde, gemilerde ve uçaklarda.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["Why do windshield wipers always move together?",
+         "A motor, a worm, a worm wheel, a crank, linkage rods and wiper arms.",
+         "One motor drives both wipers.",
+         "One: the motor spins the worm fast.",
+         "Two: the worm wheel slows it, adds torque and turns the crank.",
+         "Three: the rods turn rotation into back-and-forth swings.",
+         "Four: both wipers sweep the glass in sync.",
+         "Mary Anderson patented the first wiper in 1903.",
+         "On cars, trains, ships and aircraft.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
