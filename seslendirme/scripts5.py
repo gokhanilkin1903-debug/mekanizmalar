@@ -255,6 +255,27 @@ T = {
          "Modern cisterns use about six litres for a full flush.",
          "From cisterns to carburettors, the same float idea.",
          "Follow for more mechanisms!"]},
+ "45": {
+  "tr": ["Kapıyı itince neden kendiliğinden kilitlenir?",
+         "Kapı kolu, göbek kamı, mandal dili, geri itme yayı ve karşılık sacı.",
+         "Sır şu: dil iki farklı yoldan içeri girebilir.",
+         "Bir: kolu indirince göbekteki kam dili içeri çeker.",
+         "İki: kapı açılır, kolu bırakınca yay dili yine dışarı iter.",
+         "Üç: kapıyı kapatırken karşılık sacı dilin eğimli yüzünü iter.",
+         "Dört: dil yuvanın hizasına gelince yay onu içeri oturtur. Klik!",
+         "Kolu çevirmeden de, eğim sayesinde kapı kendini kilitler.",
+         "Oda kapılarından dolap mandallarına kadar her yerde.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["Why does a door latch itself when you push it shut?",
+         "A handle, a hub cam, a latch bolt, a return spring and a strike plate.",
+         "The trick: the bolt can go in two different ways.",
+         "One: turn the handle, and the cam pulls the bolt in.",
+         "Two: the door opens, and when you let go the spring pushes it out.",
+         "Three: as the door closes, the strike pushes on the sloped face.",
+         "Four: lined up with the hole, the spring snaps it in. Click!",
+         "Thanks to the slope, the door latches without turning the handle.",
+         "From room doors to cabinet catches, it's everywhere.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
