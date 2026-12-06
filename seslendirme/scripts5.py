@@ -654,6 +654,27 @@ T = {
          "Mary Anderson patented the first wiper in 1903.",
          "On cars, trains, ships and aircraft.",
          "Follow for more mechanisms!"]},
+"64": {
+  "tr": ["Piyanoda tuşa basınca içeride ne olur?",
+         "Tuş, kaldırıcı, kaçış dili, çekiç, tel ve susturucu.",
+         "Çekiç teli vurur ve hemen geri çekilir.",
+         "Bir: tuşa basınca arka ucu kalkar, susturucu yükselir.",
+         "İki: kaçış dili kayar; çekiç tele serbestçe uçar.",
+         "Üç: çekiç teli vurup geri düşer; tel özgürce titrer.",
+         "Dört: tuşu bırakınca susturucu teli durdurur.",
+         "Bu mekanizmayı Cristofori bin yedi yüz civarında icat etti.",
+         "Kuyruklu ve dik piyanolarda, çelestada ve pianolada.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["What happens inside a piano when you press a key?",
+         "A key, a wippen, a jack, a hammer, a string and a damper.",
+         "The hammer strikes the string and instantly falls away.",
+         "One: press the key; its back rises and lifts the damper.",
+         "Two: the jack slips out; the hammer flies free.",
+         "Three: it strikes and drops back; the string rings freely.",
+         "Four: release the key, and the damper silences the string.",
+         "Cristofori invented this action around 1700.",
+         "In grand and upright pianos, celestas and player pianos.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
