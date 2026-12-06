@@ -381,6 +381,27 @@ T = {
          "In eighteen fifty-four, Otis had the rope cut in public.",
          "The ancestor of every modern elevator brake.",
          "Follow for more mechanisms!"]},
+ "51": {
+  "tr": ["Konserve açacağı kutuyu nasıl keser?",
+         "Kelebek anahtar, tırtıllı tekerlek, kesici disk, kollar ve kapak.",
+         "İki tekerlek var: biri çeker, diğeri keser.",
+         "Bir: kolları sıkarsın, kesici disk kapağı deler.",
+         "İki: anahtarı çevirince tırtıllı tekerlek kenarı kavrar.",
+         "Üç: kutu döner, disk yuvarlanarak kapağı keser.",
+         "Dört: tam bir turda kapak serbest kalır.",
+         "Konserve bin sekiz yüz onda, açacağı ise elli sekizde çıktı.",
+         "Mutfaktan fabrikalara kadar her yerde.",
+         "Yeni mekanizmalar için takip et!"],
+  "en": ["How does a can opener actually cut a can?",
+         "A butterfly key, a toothed wheel, a cutting disc, handles and the lid.",
+         "There are two wheels: one pulls, the other cuts.",
+         "One: squeeze the handles, and the disc pierces the lid.",
+         "Two: turn the key, and the toothed wheel grips the rim.",
+         "Three: the can turns, and the disc rolls along, cutting.",
+         "Four: after one full turn, the lid comes free.",
+         "Tin cans came in eighteen ten, openers only in eighteen fifty-eight.",
+         "From kitchens to factories.",
+         "Follow for more mechanisms!"]},
 }
 if __name__ == "__main__":
     for ep in sys.argv[1:] or T:
