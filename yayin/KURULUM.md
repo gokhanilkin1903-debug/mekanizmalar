@@ -77,7 +77,23 @@ Google, denetimden geçmemiş API projeleriyle yüklenen videoları **"özel" mo
 
 ## Yayını durdurmak / devam ettirmek
 
-**Settings → Secrets and variables → Actions → Variables** bölümünde `YAYIN_DURDUR` adlı bir değişken oluşturup değerini `evet` yapın; sistem hiçbir şey yüklemez. Devam etmek için değişkeni silin.
+**Settings → Secrets and variables → Actions → Variables** bölümünde `YAYIN_DURDUR` adlı bir değişken oluşturun:
+
+- `evet` → hiçbir kanala yükleme yapılmaz.
+- `tr` → yalnızca Türkçe kanal durur, İngilizce devam eder (`en` için tersi).
+
+Devam etmek için değişkeni silin.
+
+## Video yanlış kanala gidiyorsa
+
+YouTube hangi kanala yükleneceğine **refresh token'a** bakarak karar verir. Token alınırken kanal seçim ekranında yanlış kanal seçildiyse (ya da ekran hiç çıkmadıysa) videolar o kanala gider.
+
+1. **Kanal kimliklerini bulun.** Her kanala YouTube'da geçip <https://www.youtube.com/account_advanced> sayfasını açın. "Kanal kimliği" (`UC...` ile başlar) değerini not edin. İki kanalda **aynı** kimlik çıkıyorsa ikinci kanal aslında ayrı bir kanal değildir; önce YouTube'da ayrı bir kanal (marka hesabı) oluşturun.
+2. **Kimlikleri GitHub'a ekleyin** (bunlar gizli değil): **Settings → Secrets and variables → Actions → Variables** bölümünde `YT_KANAL_TR` ve `YT_KANAL_EN` değişkenlerini oluşturun. Bundan sonra video yanlış kanala düşerse iş kırmızı (hata) olur, sıra ilerlemez.
+3. **Eski izni kaldırın.** <https://myaccount.google.com/permissions> sayfasında kendi uygulamanızı bulup **erişimi kaldırın**. Bu, bir sonraki izinde kanal seçim ekranının yeniden çıkmasını sağlar.
+4. **Türkçe kanal için yeni token alın** (4. adım). Hesabınızı seçtikten sonra çıkan listede **Türkçe kanalı** seçin. Liste çıkmazsa Türkçe kanal başka bir Google hesabındadır: o hesapla giriş yapın.
+5. GitHub'da `YT_REFRESH_TOKEN_TR` değerini yenisiyle **güncelleyin**. 3. adımda erişimi kaldırdığınız için İngilizce token da geçersiz olmuş olabilir; aynı şekilde İngilizce kanalı seçerek `YT_REFRESH_TOKEN_EN`'i de yenileyin.
+6. **Deneme yapın:** Actions → YouTube yayını → Run workflow, `dil: tr`, `gizlilik: private`. İşlem kaydında `Yüklendiği kanal:` satırında Türkçe kanalın adı görünmeli.
 
 ## Değişiklik yapmak
 

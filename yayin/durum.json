@@ -1,12 +1,5 @@
 {
- "tr": [
-  {
-   "bolum": "01",
-   "video_id": "p_6wf6vda04",
-   "gizlilik": "public",
-   "tarih": "2026-12-06T22:46:05+00:00"
-  }
- ],
+ "tr": [],
  "en": [
   {
    "bolum": "01",
@@ -35,6 +28,15 @@
    "video_id": "rDz06NSGG6c",
    "gizlilik": "private",
    "tarih": "2026-12-05T19:42:14+00:00"
+  }
+ ],
+ "tr_yanlis_kanal": [
+  {
+   "bolum": "01",
+   "video_id": "p_6wf6vda04",
+   "gizlilik": "public",
+   "tarih": "2026-12-06T22:46:05+00:00",
+   "kanal": "muhtemelen İngilizce kanal"
   }
  ]
 }

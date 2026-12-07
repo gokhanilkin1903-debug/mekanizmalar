@@ -9,6 +9,11 @@ Gerekli ortam değişkenleri (GitHub'da "Secrets" olarak saklanır):
   YT_CLIENT_ID, YT_CLIENT_SECRET     Google Cloud OAuth istemcisi
   YT_REFRESH_TOKEN_TR                Türkçe kanalın izni
   YT_REFRESH_TOKEN_EN                İngilizce kanalın izni
+
+İsteğe bağlı (GitHub'da "Variables" olarak, gizli değil):
+  YT_KANAL_TR, YT_KANAL_EN           Kanalın kimliği (UC... ile başlar). Tanımlıysa, video
+                                     başka bir kanala düşerse iş hata verir ve sıra ilerlemez.
+  YAYIN_DURDUR                       "evet" = hepsini durdur; "tr" ya da "en" = yalnızca o kanalı durdur
 """
 import argparse
 import datetime
@@ -91,8 +96,9 @@ def main():
     ap.add_argument("--deneme", action="store_true", help="yüklemeden sadece sıradaki videoyu göster")
     a = ap.parse_args()
 
-    if os.environ.get("YAYIN_DURDUR", "").strip().lower() in {"evet", "yes", "true", "1"}:
-        print("Yayın durduruldu (YAYIN_DURDUR). Hiçbir şey yüklenmedi.")
+    durdur = os.environ.get("YAYIN_DURDUR", "").strip().lower()
+    if durdur in {"evet", "yes", "true", "1"} or a.dil in {p.strip() for p in durdur.replace(";", ",").split(",")}:
+        print(f"Yayın durduruldu (YAYIN_DURDUR={durdur}). {a.dil.upper()} için hiçbir şey yüklenmedi.")
         return
 
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
@@ -110,20 +116,33 @@ def main():
     yanit = yukle(yt, oge, a.dil, a.gizlilik)
     vid = yanit["id"]
     sonuc = yanit.get("status", {}).get("privacyStatus", "?")
+    kanal_id = yanit.get("snippet", {}).get("channelId", "?")
+    kanal_adi = yanit.get("snippet", {}).get("channelTitle", "?")
     print(f"Yüklendi: https://youtube.com/shorts/{vid} (durum: {sonuc})")
+    print(f"Yüklendiği kanal: {kanal_adi} ({kanal_id})")
     if a.gizlilik == "public" and sonuc != "public":
         print("UYARI: Video herkese açık istendi ama YouTube onu '" + sonuc + "' olarak kaydetti. "
               "Doğrulanmamış API projelerinin videoları özel moda kilitlenebiliyor; yayin/KURULUM.md'deki 'Videolar özel kalıyorsa' bölümüne bakın.")
 
     # Yalnızca herkese açık yüklemeler sırayı ilerletir; denemeler ayrı tutulur.
     anahtar = a.dil if a.gizlilik == "public" else f"{a.dil}_deneme"
+    beklenen = os.environ.get(f"YT_KANAL_{a.dil.upper()}", "").strip()
+    yanlis = bool(beklenen) and kanal_id != beklenen
+    if yanlis:
+        anahtar = f"{a.dil}_yanlis_kanal"
     durum.setdefault(anahtar, []).append({
         "bolum": oge["bolum"],
         "video_id": vid,
         "gizlilik": sonuc,
+        "kanal": f"{kanal_adi} ({kanal_id})",
         "tarih": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
     })
     durum_yaz(durum)
+    if yanlis:
+        print(f"HATA: Video beklenen kanala ({beklenen}) değil, '{kanal_adi}' ({kanal_id}) kanalına yüklendi. "
+              f"YT_REFRESH_TOKEN_{a.dil.upper()} yanlış kanala bağlı; yayin/KURULUM.md'deki 'Video yanlış kanala gidiyorsa' bölümüne bakın. "
+              "Sıra ilerletilmedi; videoyu o kanaldan silin.")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
