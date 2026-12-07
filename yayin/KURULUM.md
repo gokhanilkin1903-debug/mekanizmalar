@@ -86,6 +86,8 @@ Devam etmek için değişkeni silin.
 
 ## Video yanlış kanala gidiyorsa
 
+Önce işlem kaydındaki `Yüklendiği kanal:` satırına bakın; kanal doğruysa sorun yükleme değil, tarayıcıda hangi kanala geçtiğinizdir.
+
 YouTube hangi kanala yükleneceğine **refresh token'a** bakarak karar verir. Token alınırken kanal seçim ekranında yanlış kanal seçildiyse (ya da ekran hiç çıkmadıysa) videolar o kanala gider.
 
 1. **Kanal kimliklerini bulun.** Her kanala YouTube'da geçip <https://www.youtube.com/account_advanced> sayfasını açın. "Kanal kimliği" (`UC...` ile başlar) değerini not edin. İki kanalda **aynı** kimlik çıkıyorsa ikinci kanal aslında ayrı bir kanal değildir; önce YouTube'da ayrı bir kanal (marka hesabı) oluşturun.
