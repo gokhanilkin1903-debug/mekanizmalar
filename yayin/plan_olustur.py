@@ -81,8 +81,8 @@ ADLAR = {
 }
 
 ORTAK = {
-    "tr": "#mekanizma #mühendislik #makine #nasılçalışır #bilim #eğitim #3danimasyon #shorts",
-    "en": "#mechanism #engineering #mechanical #howitworks #science #education #3danimation #shorts",
+    "tr": "🇬🇧 English: youtube.com/@SecretofMechanisms\n\n#mekanizma #mühendislik #makine #nasılçalışır #bilim #eğitim #3danimasyon #shorts",
+    "en": "🇹🇷 Türkçe: youtube.com/@mekanizmalarinsirri\n\n#mechanism #engineering #mechanical #howitworks #science #education #3danimation #shorts",
 }
 ETIKETLER = {
     "tr": ["mekanizma", "mühendislik", "makine", "nasıl çalışır", "bilim", "eğitim", "3d animasyon", "makine mühendisliği"],
