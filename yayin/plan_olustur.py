@@ -89,6 +89,10 @@ ETIKETLER = {
     "en": ["mechanism", "engineering", "mechanical engineering", "how it works", "science", "education", "3d animation"],
 }
 
+# Kısa sürüm denemesi: bu bölümler 46 yerine ~33 sn ve sonda abone kartıyla yayınlanır.
+# Karşılaştırma: 32-35 (kısa) ile 36-39 (46 sn) izlenme süresi ve abone dönüşümü.
+KISA_DENEME = {"32", "33", "34", "35"}
+
 
 def metinleri_oku():
     """paylasim/*.md içindeki '## NN · Ad' başlıklarının altındaki TR/EN satırlarını okur."""
@@ -113,6 +117,8 @@ def main():
     for no, (ad_tr, ad_en) in ADLAR.items():
         for dil, ad in (("tr", ad_tr), ("en", ad_en)):
             dosya = f"videolar/mekanizma_{no}_{dil}.mp4"
+            if no in KISA_DENEME:  # ~33 sn'lik kısa sürüm + abone kartı denemesi
+                dosya = f"videolar/mekanizma_{no}_kisa_{dil}.mp4"
             if not (KOK / dosya).exists():
                 raise SystemExit(f"Video bulunamadı: {dosya}")
             aciklama = metin.get(no, {}).get(dil)
