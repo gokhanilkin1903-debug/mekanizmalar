@@ -63,9 +63,12 @@ jobs:
           YT_REFRESH_TOKEN_TR: ${{ secrets.YT_REFRESH_TOKEN_TR }}
           YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
           YAYIN_DURDUR: ${{ vars.YAYIN_DURDUR }}
+          YT_KANAL_TR: ${{ vars.YT_KANAL_TR }}
+          YT_KANAL_EN: ${{ vars.YT_KANAL_EN }}
         run: python yayin/yukle.py --dil "${{ steps.sec.outputs.dil }}" --gizlilik "${{ steps.sec.outputs.gizlilik }}"
 
       - name: Yayın kaydını depoya yaz
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
