@@ -2,12 +2,14 @@
 
 Sistem her gün kendiliğinden çalışır:
 
-| Kanal | Saat | Ne yapar |
-|---|---|---|
-| Türkçe | 19:07 (Türkiye) | Sıradaki Türkçe bölümü yükler |
-| İngilizce | 02:07 (Türkiye) ≈ 19:07 (New York) | Sıradaki İngilizce bölümü yükler |
+| Kanal | Yayın saati |
+|---|---|
+| Türkçe | Her gün 19:00 (Türkiye) |
+| İngilizce | Her gün 19:00 (New York) ≈ 03:00 (Türkiye) |
 
-Başlık, açıklama ve etiketler `yayin/plan.json` dosyasından gelir. Yüklenen her video `yayin/durum.json` dosyasına yazılır; sıradaki gün bir sonraki bölüm yüklenir. 31 bölüm bitince sistem durur. GitHub bazen birkaç ile 30 dakika gecikmeyle çalıştırır.
+GitHub, işi günde dört kez çalıştırır. Her çalışmada sıradaki videolar **özel** olarak yüklenir ve YouTube'a "şu saatte herkese aç" denir; en fazla 2 günlük video önceden planlı bekler. Böylece GitHub saatlerce gecikse bile videolar tam yayın saatinde çıkar. Planlı videoları YouTube Studio'da **İçerik** sekmesinde "Planlandı" olarak görürsünüz.
+
+Başlık, açıklama ve etiketler `yayin/plan.json` dosyasından gelir. Yüklenen her video `yayin/durum.json` dosyasına yazılır (`yayin` alanı yayın saatini gösterir). Bütün bölümler bitince sistem durur.
 
 Kurulum tek seferliktir ve yaklaşık 20 dakika sürer.
 
