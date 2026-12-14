@@ -1,6 +1,104 @@
 {
- "tr": [],
- "en": [],
+ "tr": [
+  {
+   "bolum": "01",
+   "video_id": "p_6wf6vda04",
+   "gizlilik": "public",
+   "tarih": "2026-12-06T22:46:05+00:00"
+  },
+  {
+   "bolum": "02",
+   "video_id": "BUI58jlld4s",
+   "gizlilik": "public",
+   "tarih": "2026-12-08T04:58:37+00:00"
+  },
+  {
+   "bolum": "03",
+   "video_id": "cuXfLqks5bU",
+   "gizlilik": "public",
+   "tarih": "2026-12-09T01:49:44+00:00"
+  },
+  {
+   "bolum": "04",
+   "video_id": "7mgjH84qrsQ",
+   "gizlilik": "public",
+   "tarih": "2026-12-10T06:14:55+00:00"
+  },
+  {
+   "bolum": "05",
+   "video_id": "Ssw3Fj9nXU8",
+   "gizlilik": "public",
+   "tarih": "2026-12-11T08:02:48+00:00"
+  },
+  {
+   "bolum": "06",
+   "video_id": "k9QVgX3TzkI",
+   "gizlilik": "public",
+   "tarih": "2026-12-12T08:11:43+00:00"
+  },
+  {
+   "bolum": "07",
+   "video_id": "IoV4OPDpO-o",
+   "gizlilik": "public",
+   "tarih": "2026-12-13T06:23:35+00:00"
+  },
+  {
+   "bolum": "08",
+   "video_id": "nP8E2NBcWpc",
+   "gizlilik": "public",
+   "tarih": "2026-12-14T06:22:50+00:00"
+  }
+ ],
+ "en": [
+  {
+   "bolum": "01",
+   "video_id": "CR4djXcVzd0",
+   "gizlilik": "public",
+   "tarih": "2026-12-06T03:50:04+00:00"
+  },
+  {
+   "bolum": "02",
+   "video_id": "2wFnr05lh7U",
+   "gizlilik": "public",
+   "tarih": "2026-12-07T04:10:25+00:00"
+  },
+  {
+   "bolum": "03",
+   "video_id": "9_hP8rXPrQ8",
+   "gizlilik": "public",
+   "tarih": "2026-12-08T08:07:55+00:00"
+  },
+  {
+   "bolum": "04",
+   "video_id": "663O2qeDCgs",
+   "gizlilik": "public",
+   "tarih": "2026-12-09T07:37:44+00:00"
+  },
+  {
+   "bolum": "05",
+   "video_id": "0Bmu8wwqWGY",
+   "gizlilik": "public",
+   "tarih": "2026-12-10T11:14:00+00:00"
+  },
+  {
+   "bolum": "06",
+   "video_id": "NQijpLeXQBo",
+   "gizlilik": "public",
+   "tarih": "2026-12-11T11:59:16+00:00"
+  },
+  {
+   "bolum": "07",
+   "video_id": "2SwHGTHvONY",
+   "gizlilik": "public",
+   "tarih": "2026-12-12T12:16:45+00:00"
+  },
+  {
+   "bolum": "08",
+   "video_id": "yXEjZ1KUfrQ",
+   "gizlilik": "public",
+   "tarih": "2026-12-13T09:58:03+00:00"
+  }
+ ],
  "tr_deneme": [
   {
    "bolum": "01",
