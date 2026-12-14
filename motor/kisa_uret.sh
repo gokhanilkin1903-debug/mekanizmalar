@@ -7,7 +7,9 @@ for e in $1; do K=${e}k
   for L in tr en; do node render.js overlay $L full/$K/ov_$L 30 all $K > logs/ov_${K}_$L.txt 2>&1 & done
 done; wait
 for e in $1; do K=${e}k; T=$(mktemp -d)
-  node sfx_olaylar.mjs $K 2>/dev/null > $T/olay.json; python3 ../seslendirme/sfx.py $T/olay.json $T/sfx.wav
+  node sfx_olaylar.mjs $K 2>/dev/null > $T/olay.json
+  if grep -q '"events"' $T/olay.json; then python3 ../seslendirme/sfx.py $T/olay.json $T/sfx.wav
+  else echo "UYARI: $e bölümünde sfxEvents yok (32 için sfx32.py çıktısı motor/eps/kisa.js eşlemesiyle elle sıkıştırıldı)"; continue; fi
   for L in tr en; do
     ffmpeg -v error -y -framerate 30 -i full/$K/3d/%05d.jpg -framerate 30 -i full/$K/ov_$L/%05d.png -filter_complex "[0][1]overlay=format=auto,format=yuv420p" -c:v libx264 -preset slow -crf 18 -movflags +faststart $T/v_$L.mp4
     (cd ../seslendirme && python3 mix.py ep${K}_$L $T/v_$L.mp4 $T/n_$L.mp4 33.5)
