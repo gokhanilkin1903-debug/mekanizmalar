@@ -31,6 +31,16 @@ KATEGORI_EGITIM = "27"
 # Her kanalın yayın saati (yerel saat). Video önceden özel yüklenir, YouTube bu saatte yayınlar.
 YAYIN_SAATI = {"tr": ("Europe/Istanbul", 19, 0), "en": ("America/New_York", 19, 0)}
 EN_AZ_ONCE = datetime.timedelta(minutes=45)  # yayın saatine bundan az kaldıysa ertesi güne planla
+# Yorum ve oynatma listesi için ek izin (youtube.force-ssl) gerekir; yoksa bu adım atlanır.
+YORUM = {
+    "tr": "Sıradaki mekanizma ne olsun? 👇 En çok istenenleri yeni videolarda canlandırıyoruz!",
+    "en": "Which mechanism should we animate next? 👇 The most requested ones make it into upcoming videos!",
+}
+LISTE_ADI = {
+    "tr": {"disli": "Dişliler", "araba": "Motorlar ve Araba", "hareket": "Hareket Mekanizmaları", "gundelik": "Gündelik Nesnelerin İçi"},
+    "en": {"disli": "Gears", "araba": "Engines & Cars", "hareket": "Motion Mechanisms", "gundelik": "Inside Everyday Objects"},
+}
+ETKILESIM_SINIRI = 4  # bir çalışmada en fazla bu kadar yorum ve liste ekleme (API kotası)
 TAMPON_GUN = 2  # en fazla bu kadar video önceden planlı bekler (YouTube günlük kotası: ~6 yükleme)
 
 
@@ -89,7 +99,6 @@ def youtube_istemcisi(dil):
         token_uri="https://oauth2.googleapis.com/token",
         client_id=os.environ["YT_CLIENT_ID"],
         client_secret=os.environ["YT_CLIENT_SECRET"],
-        scopes=["https://www.googleapis.com/auth/youtube.upload"],
     )
     return build("youtube", "v3", credentials=kimlik, cache_discovery=False)
 
@@ -121,6 +130,46 @@ def yukle(yt, oge, dil, gizlilik, yayin_zamani=None):
     return yanit
 
 
+def izin_yok(hata):
+    return getattr(getattr(hata, "resp", None), "status", None) == 403 and (
+        "insufficient" in str(hata).lower() or "scope" in str(hata).lower() or "forbidden" in str(hata).lower())
+
+
+def etkilesim(yt, dil, durum, plan, simdi):
+    """Yayına çıkmış videolara soru yorumu yazar, videoları konu listelerine ekler. İzin yoksa sessizce atlar."""
+    from googleapiclient.errors import HttpError
+    listeler = durum.setdefault("listeler", {}).setdefault(dil, {})
+    plan_liste = {o["bolum"]: o.get("liste") for o in plan[dil]}
+    yorum_kaldi = liste_kaldi = ETKILESIM_SINIRI
+    degisti = False
+    try:
+        for k in durum.get(dil, []):
+            yayinda = datetime.datetime.fromisoformat(k.get("yayin") or k["tarih"]) <= simdi
+            if yayinda and not k.get("yorum") and yorum_kaldi > 0:
+                yt.commentThreads().insert(part="snippet", body={"snippet": {"videoId": k["video_id"],
+                    "topLevelComment": {"snippet": {"textOriginal": YORUM[dil]}}}}).execute()
+                k["yorum"] = True; yorum_kaldi -= 1; degisti = True
+                print(f"  yorum yazıldı: bölüm {k['bolum']}")
+            ad = plan_liste.get(k["bolum"])
+            if ad and not k.get("liste") and liste_kaldi > 0:
+                if ad not in listeler:
+                    y = yt.playlists().insert(part="snippet,status", body={
+                        "snippet": {"title": LISTE_ADI[dil][ad], "defaultLanguage": dil},
+                        "status": {"privacyStatus": "public"}}).execute()
+                    listeler[ad] = y["id"]; print(f"  liste açıldı: {LISTE_ADI[dil][ad]}")
+                yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": listeler[ad],
+                    "resourceId": {"kind": "youtube#video", "videoId": k["video_id"]}}}).execute()
+                k["liste"] = True; liste_kaldi -= 1; degisti = True
+                print(f"  listeye eklendi: bölüm {k['bolum']} -> {LISTE_ADI[dil][ad]}")
+    except HttpError as h:
+        if izin_yok(h):
+            print("Bilgi: yorum ve oynatma listesi için ek izin yok; bu adım atlandı. "
+                  "Açmak için yayin/KURULUM.md'deki 'Yorum ve oynatma listeleri' bölümüne bakın.")
+        else:
+            print(f"UYARI: yorum/liste adımı başarısız oldu: {h}")
+    return degisti
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dil", choices=["tr", "en"], required=True)
@@ -139,6 +188,9 @@ def main():
     oge = siradaki(plan, durum, a.dil)
     if oge is None:
         print(f"{a.dil.upper()}: bütün bölümler yüklendi, yüklenecek video kalmadı.")
+        simdi = datetime.datetime.now(datetime.timezone.utc)
+        if not a.deneme and etkilesim(youtube_istemcisi(a.dil), a.dil, durum, plan, simdi):
+            durum_yaz(durum)
         return
 
     simdi = datetime.datetime.now(datetime.timezone.utc)
@@ -147,6 +199,8 @@ def main():
         yayin_zamani = sonraki_yayin(a.dil, durum.get(a.dil, []), simdi)
         if yayin_zamani is None:
             print(f"{a.dil.upper()}: önümüzdeki {TAMPON_GUN} günün videoları zaten planlı, yeni yükleme yapılmadı.")
+            if not a.deneme and etkilesim(youtube_istemcisi(a.dil), a.dil, durum, plan, simdi):
+                durum_yaz(durum)
             return
 
     zaman = f" | yayın: {yayin_zamani.isoformat()}" if yayin_zamani else ""
@@ -185,6 +239,8 @@ def main():
         "tarih": simdi.isoformat(timespec="seconds"),
         **({"yayin": yayin_zamani.isoformat(timespec="seconds")} if yayin_zamani else {}),
     })
+    if not yanlis and anahtar == a.dil:
+        etkilesim(yt, a.dil, durum, plan, simdi)
     durum_yaz(durum)
     if yanlis:
         print(f"HATA: Video beklenen kanala ({beklenen}) değil, '{kanal_adi}' ({kanal_id}) kanalına yüklendi. "

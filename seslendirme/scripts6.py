@@ -2,7 +2,7 @@
 Kullanım: python3 scripts6.py 33k   -> ep33k_tr.json, ep33k_en.json"""
 import json, sys
 SLOTS = [(0.3, 3.9), (4.2, 8.5), (8.7, 10.5), (10.7, 14.0), (14.2, 17.5), (17.7, 21.0), (21.2, 24.4), (24.7, 27.9), (28.1, 30.2), (30.4, 33.4)]
-CTA = {"tr": "Abone ol, her gün yeni bir mekanizma!", "en": "Subscribe for a new mechanism every day!"}
+CTA = {"tr": "Sıradaki ne olsun? Yoruma yaz, abone ol!", "en": "What's next? Comment, and subscribe!"}
 T = {
  "32k": {
   "tr": ["Arabanın motoru tek çevrimde ne yapar?", "Piston, krank, supaplar, kam mili ve buji.", "Dört zaman, iki tur.",

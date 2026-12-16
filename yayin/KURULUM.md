@@ -105,3 +105,19 @@ YouTube hangi kanala yükleneceğine **refresh token'a** bakarak karar verir. To
 - **Yayın saati:** `.github/workflows/youtube-yayin.yml` içindeki `cron` satırlarını değiştirin (saatler UTC; Türkiye = UTC+3).
 - **Bir bölümü yeniden yüklemek:** `yayin/durum.json` içinden o bölümün satırını silin.
 - **Yeni bölümler:** Videoyu `videolar/` klasörüne, metnini `paylasim/` klasörüne ekleyin, adını `plan_olustur.py`'ye yazın ve planı yeniden üretin.
+
+## Yorum ve oynatma listeleri (isteğe bağlı)
+
+Sistem, yayına çıkan her videonun altına bir soru yorumu yazabilir ("Sıradaki mekanizma ne olsun? 👇") ve videoları konu listelerine ekleyebilir: Dişliler, Motorlar ve Araba, Hareket Mekanizmaları, Gündelik Nesnelerin İçi. Bunun için yükleme iznine ek bir izin gerekir. İzin yoksa sistem bu adımı atlar, yüklemeler etkilenmez.
+
+Açmak için **4. adımı** her iki kanal için yeniden yapın, yalnızca Step 1'deki kutuya tek kapsam yerine şu iki satırı birlikte yazın (aralarında boşluk olacak şekilde):
+
+```
+https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl
+```
+
+Çıkan yeni refresh token'ları GitHub'daki `YT_REFRESH_TOKEN_TR` ve `YT_REFRESH_TOKEN_EN` değerlerinin yerine yazın. Hesabı seçerken doğru kanalı seçtiğinizden emin olun.
+
+Notlar:
+- YouTube, yorumların API ile **sabitlenmesine** izin vermez. Sabitlemek isterseniz Studio'da yorumun yanındaki üç noktadan **Sabitle**'yi seçin.
+- Her çalışmada en fazla 4 yorum ve 4 liste ekleme yapılır; eski videolar birkaç çalışmada tamamlanır.

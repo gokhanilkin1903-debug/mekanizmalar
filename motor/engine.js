@@ -101,6 +101,9 @@ canvas{display:block;}
 .endc{position:absolute;left:0;right:0;bottom:250px;display:flex;flex-direction:column;align-items:center;gap:30px;}
 .endc .btn{display:flex;align-items:center;gap:22px;background:#e62117;color:#fff;font-size:64px;font-weight:800;padding:26px 64px;border-radius:999px;box-shadow:0 12px 40px rgba(230,33,23,.45);letter-spacing:1px;}
 .endc .btn svg{width:58px;height:58px;}
+.endc .q{display:flex;align-items:center;gap:24px;background:rgba(10,18,34,.9);border:2px solid #ffcf5c;border-radius:28px;padding:24px 36px;margin:0 60px 14px;font-size:46px;font-weight:700;color:#fff;line-height:1.25;}
+.endc .q svg{width:64px;height:64px;flex:none;}
+.endc .q b{color:#ffcf5c;}
 .endc .s{font-size:50px;font-weight:700;color:#fff;text-align:center;text-shadow:0 4px 20px rgba(0,0,0,.8);}
 .endc .s b{color:#ffcf5c;}
 .pop{position:absolute;font-size:44px;font-weight:900;color:#ffcf5c;text-shadow:0 3px 14px rgba(0,0,0,.8);white-space:nowrap;}
@@ -216,7 +219,7 @@ export async function start(EP) {
     if (EP.counters) O.cnt = el(EP.counters.map((c, i) => `<div style="--c:${c.c}"><small>${c.label[L]}</small><span id="k${i}">0</span></div>`).join(''), 'cnt');
     O.uses = el(`<div class="h">${T.usesH}</div>` + T.uses.map((u, i) => `<div class="use"><i>${i + 1}</i>${u}</div>`).join(''), 'uses');
     O.cta = el(T.cta, 'cta');
-    if (EP.endCard) O.end = el(`<div class="btn"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>${T.endBtn || (L === 'tr' ? 'ABONE OL' : 'SUBSCRIBE')}</div><div class="s">${T.endSub || (L === 'tr' ? 'Her gün <b>yeni bir mekanizma</b>' : 'A <b>new mechanism</b> every day')}</div>`, 'endc');
+    if (EP.endCard) O.end = el(`<div class="q"><svg viewBox="0 0 24 24" fill="#ffcf5c"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2z"/></svg><span>${T.endQ || (L === 'tr' ? 'Sıradaki mekanizma ne olsun?<br><b>Yorumlara yaz</b>' : 'Which mechanism should be next?<br><b>Tell us in the comments</b>')}</span></div><div class="btn"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>${T.endBtn || (L === 'tr' ? 'ABONE OL' : 'SUBSCRIBE')}</div><div class="s">${T.endSub || (L === 'tr' ? 'Her gün <b>yeni bir mekanizma</b>' : 'A <b>new mechanism</b> every day')}</div>`, 'endc');
     O.labels = EP.labels.map((Lb, i) => ({ ...Lb, txt: T.labels[i], a: TL.lab + i * 0.8, div: el(T.labels[i], 'lbl', `--c:${Lb.c}`) }));
     O.extra = el('', '', 'position:absolute;inset:0');
     ctx.el = el; ctx.extraDiv = O.extra;
@@ -234,7 +237,7 @@ export async function start(EP) {
     if (O.end) {
       const e = ss((to - EP.endCard) / 0.35); O.end.style.opacity = e; O.end.style.transform = `scale(${0.8 + 0.2 * ss((to - EP.endCard) / 0.5)})`;
       O.cta.style.opacity = 0; O.uses.style.opacity = Math.min(+O.uses.style.opacity, 1 - e);
-      const bt = to - EP.endCard - 0.9; O.end.firstChild.style.transform = bt > 0 && bt < 0.6 ? `scale(${1 + 0.08 * Math.sin(bt / 0.6 * Math.PI)})` : '';
+      const bt = to - EP.endCard - 0.9; O.end.children[1].style.transform = bt > 0 && bt < 0.6 ? `scale(${1 + 0.08 * Math.sin(bt / 0.6 * Math.PI)})` : '';
     }
     set(O.badge, 1 - fade(t, TL.slow[0] - 0.2, TL.slow[1] + 0.2) * 0);
     let lines = EP.overlay ? EP.overlay(t, k, ctx) || '' : '';

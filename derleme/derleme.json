@@ -1,0 +1,10 @@
+{
+ "tr": {"baslik": "Arabanın içindeki<br>7 mekanizma", "alt": "Motordan frene, gücün yolculuğu",
+        "giris_ses": "Arabanın içinde yedi mekanizma var. Hepsini tek tek açıyoruz.",
+        "bolumler": [{"no": "32", "ad": "Motor"}, {"no": "36", "ad": "Turbo"}, {"no": "37", "ad": "Debriyaj"}, {"no": "52", "ad": "Şanzıman"},
+                     {"no": "12", "ad": "Diferansiyel"}, {"no": "30", "ad": "Direksiyon"}, {"no": "34", "ad": "Fren"}]},
+ "en": {"baslik": "7 mechanisms<br>inside your car", "alt": "From engine to brakes",
+        "giris_ses": "There are seven mechanisms inside your car. Let's open them one by one.",
+        "bolumler": [{"no": "32", "ad": "Engine"}, {"no": "36", "ad": "Turbo"}, {"no": "37", "ad": "Clutch"}, {"no": "52", "ad": "Gearbox"},
+                     {"no": "12", "ad": "Differential"}, {"no": "30", "ad": "Steering"}, {"no": "34", "ad": "Brakes"}]}
+}

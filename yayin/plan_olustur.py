@@ -81,8 +81,8 @@ ADLAR = {
 }
 
 ORTAK = {
-    "tr": "🇬🇧 English: youtube.com/@SecretofMechanisms\n\n#mekanizma #mühendislik #makine #nasılçalışır #bilim #eğitim #3danimasyon #shorts",
-    "en": "🇹🇷 Türkçe: youtube.com/@mekanizmalarinsirri\n\n#mechanism #engineering #mechanical #howitworks #science #education #3danimation #shorts",
+    "tr": "💬 Sıradaki mekanizma ne olsun? Yorumlara yaz!\n🔔 Her gün 19:00'da yeni bir mekanizma için abone ol.\n\n🇬🇧 English: youtube.com/@SecretofMechanisms\n\n#mekanizma #mühendislik #makine #nasılçalışır #bilim #eğitim #3danimasyon #shorts",
+    "en": "💬 Which mechanism should be next? Tell us in the comments!\n🔔 Subscribe for a new mechanism every day.\n\n🇹🇷 Türkçe: youtube.com/@mekanizmalarinsirri\n\n#mechanism #engineering #mechanical #howitworks #science #education #3danimation #shorts",
 }
 ETIKETLER = {
     "tr": ["mekanizma", "mühendislik", "makine", "nasıl çalışır", "bilim", "eğitim", "3d animasyon", "makine mühendisliği"],
@@ -92,6 +92,17 @@ ETIKETLER = {
 # Kısa sürüm denemesi: bu bölümler 46 yerine ~33 sn ve sonda abone kartıyla yayınlanır.
 # Karşılaştırma: 32-35 (kısa) ile 36-39 (46 sn) izlenme süresi ve abone dönüşümü.
 KISA_DENEME = {"32", "33", "34", "35"}
+
+# Oynatma listeleri (yayin/yukle.py videoları otomatik ekler, izin varsa).
+LISTE = {}
+for _l, _nolar in {
+    "disli": "01 02 06 07 09 13 16 19 26 27 31",
+    "araba": "12 14 21 22 24 30 32 34 35 36 37 38 52 63",
+    "hareket": "03 04 05 08 10 11 15 17 18 20 23 25 28 29 39",
+    "gundelik": "33 40 41 42 43 44 45 46 47 48 49 50 51 53 54 55 56 57 58 59 60 61 62 64 65 66 67",
+}.items():
+    for _n in _nolar.split():
+        LISTE[_n] = _l
 
 
 def metinleri_oku():
@@ -131,6 +142,7 @@ def main():
                 "baslik": baslik[:100],
                 "aciklama": f"{aciklama}\n\n{ORTAK[dil]}",
                 "etiketler": ETIKETLER[dil],
+                "liste": LISTE[no],
             })
     hedef = KOK / "yayin" / "plan.json"
     hedef.write_text(json.dumps(plan, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
