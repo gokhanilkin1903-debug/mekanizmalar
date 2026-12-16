@@ -19,5 +19,7 @@ for n in $NOS; do
     -map "[v]" -map "[a]" -r 30 -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k $T/p$((i+1)).mp4
   echo "file '$T/p$((i+1)).mp4'" >> $T/liste.txt; i=$((i+1))
 done
-ffmpeg -v error -y -f concat -safe 0 -i $T/liste.txt -c copy -movflags +faststart $V/derleme_araba_$L.mp4
+ffmpeg -v error -y -f concat -safe 0 -i $T/liste.txt -c copy $T/birlesik.mp4
+# GitHub 100 MB dosya sınırı: sonucu ~2 Mbit/sn'ye sıkıştır
+ffmpeg -v error -y -i $T/birlesik.mp4 -c:v libx264 -preset slow -crf 24 -maxrate 2200k -bufsize 4400k -c:a copy -movflags +faststart $V/derleme_araba_$L.mp4
 rm -rf $T; echo "tamam $V/derleme_araba_$L.mp4 $(ffprobe -v error -show_entries format=duration -of csv=p=0 $V/derleme_araba_$L.mp4)"
