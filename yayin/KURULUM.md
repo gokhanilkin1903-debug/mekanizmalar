@@ -2,12 +2,14 @@
 
 Sistem her gün kendiliğinden çalışır:
 
-| Kanal | Saat | Ne yapar |
-|---|---|---|
-| Türkçe | 19:07 (Türkiye) | Sıradaki Türkçe bölümü yükler |
-| İngilizce | 02:07 (Türkiye) ≈ 19:07 (New York) | Sıradaki İngilizce bölümü yükler |
+| Kanal | Yayın saati |
+|---|---|
+| Türkçe | Her gün 19:00 (Türkiye) |
+| İngilizce | Her gün 19:00 (New York) ≈ 03:00 (Türkiye) |
 
-Başlık, açıklama ve etiketler `yayin/plan.json` dosyasından gelir. Yüklenen her video `yayin/durum.json` dosyasına yazılır; sıradaki gün bir sonraki bölüm yüklenir. 31 bölüm bitince sistem durur. GitHub bazen birkaç ile 30 dakika gecikmeyle çalıştırır.
+GitHub, işi günde dört kez çalıştırır. Her çalışmada sıradaki videolar **özel** olarak yüklenir ve YouTube'a "şu saatte herkese aç" denir; en fazla 2 günlük video önceden planlı bekler. Böylece GitHub saatlerce gecikse bile videolar tam yayın saatinde çıkar. Planlı videoları YouTube Studio'da **İçerik** sekmesinde "Planlandı" olarak görürsünüz.
+
+Başlık, açıklama ve etiketler `yayin/plan.json` dosyasından gelir. Yüklenen her video `yayin/durum.json` dosyasına yazılır (`yayin` alanı yayın saatini gösterir). Bütün bölümler bitince sistem durur.
 
 Kurulum tek seferliktir ve yaklaşık 20 dakika sürer.
 
@@ -77,7 +79,25 @@ Google, denetimden geçmemiş API projeleriyle yüklenen videoları **"özel" mo
 
 ## Yayını durdurmak / devam ettirmek
 
-**Settings → Secrets and variables → Actions → Variables** bölümünde `YAYIN_DURDUR` adlı bir değişken oluşturup değerini `evet` yapın; sistem hiçbir şey yüklemez. Devam etmek için değişkeni silin.
+**Settings → Secrets and variables → Actions → Variables** bölümünde `YAYIN_DURDUR` adlı bir değişken oluşturun:
+
+- `evet` → hiçbir kanala yükleme yapılmaz.
+- `tr` → yalnızca Türkçe kanal durur, İngilizce devam eder (`en` için tersi).
+
+Devam etmek için değişkeni silin.
+
+## Video yanlış kanala gidiyorsa
+
+Önce işlem kaydındaki `Yüklendiği kanal:` satırına bakın; kanal doğruysa sorun yükleme değil, tarayıcıda hangi kanala geçtiğinizdir.
+
+YouTube hangi kanala yükleneceğine **refresh token'a** bakarak karar verir. Token alınırken kanal seçim ekranında yanlış kanal seçildiyse (ya da ekran hiç çıkmadıysa) videolar o kanala gider.
+
+1. **Kanal kimliklerini bulun.** Her kanala YouTube'da geçip <https://www.youtube.com/account_advanced> sayfasını açın. "Kanal kimliği" (`UC...` ile başlar) değerini not edin. İki kanalda **aynı** kimlik çıkıyorsa ikinci kanal aslında ayrı bir kanal değildir; önce YouTube'da ayrı bir kanal (marka hesabı) oluşturun.
+2. **Kimlikleri GitHub'a ekleyin** (bunlar gizli değil): **Settings → Secrets and variables → Actions → Variables** bölümünde `YT_KANAL_TR` ve `YT_KANAL_EN` değişkenlerini oluşturun. Bundan sonra video yanlış kanala düşerse iş kırmızı (hata) olur, sıra ilerlemez.
+3. **Eski izni kaldırın.** <https://myaccount.google.com/permissions> sayfasında kendi uygulamanızı bulup **erişimi kaldırın**. Bu, bir sonraki izinde kanal seçim ekranının yeniden çıkmasını sağlar.
+4. **Türkçe kanal için yeni token alın** (4. adım). Hesabınızı seçtikten sonra çıkan listede **Türkçe kanalı** seçin. Liste çıkmazsa Türkçe kanal başka bir Google hesabındadır: o hesapla giriş yapın.
+5. GitHub'da `YT_REFRESH_TOKEN_TR` değerini yenisiyle **güncelleyin**. 3. adımda erişimi kaldırdığınız için İngilizce token da geçersiz olmuş olabilir; aynı şekilde İngilizce kanalı seçerek `YT_REFRESH_TOKEN_EN`'i de yenileyin.
+6. **Deneme yapın:** Actions → YouTube yayını → Run workflow, `dil: tr`, `gizlilik: private`. İşlem kaydında `Yüklendiği kanal:` satırında Türkçe kanalın adı görünmeli.
 
 ## Değişiklik yapmak
 
@@ -85,3 +105,19 @@ Google, denetimden geçmemiş API projeleriyle yüklenen videoları **"özel" mo
 - **Yayın saati:** `.github/workflows/youtube-yayin.yml` içindeki `cron` satırlarını değiştirin (saatler UTC; Türkiye = UTC+3).
 - **Bir bölümü yeniden yüklemek:** `yayin/durum.json` içinden o bölümün satırını silin.
 - **Yeni bölümler:** Videoyu `videolar/` klasörüne, metnini `paylasim/` klasörüne ekleyin, adını `plan_olustur.py`'ye yazın ve planı yeniden üretin.
+
+## Yorum ve oynatma listeleri (isteğe bağlı)
+
+Sistem, yayına çıkan her videonun altına bir soru yorumu yazabilir ("Sıradaki mekanizma ne olsun? 👇") ve videoları konu listelerine ekleyebilir: Dişliler, Motorlar ve Araba, Hareket Mekanizmaları, Gündelik Nesnelerin İçi. Bunun için yükleme iznine ek bir izin gerekir. İzin yoksa sistem bu adımı atlar, yüklemeler etkilenmez.
+
+Açmak için **4. adımı** her iki kanal için yeniden yapın, yalnızca Step 1'deki kutuya tek kapsam yerine şu iki satırı birlikte yazın (aralarında boşluk olacak şekilde):
+
+```
+https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl
+```
+
+Çıkan yeni refresh token'ları GitHub'daki `YT_REFRESH_TOKEN_TR` ve `YT_REFRESH_TOKEN_EN` değerlerinin yerine yazın. Hesabı seçerken doğru kanalı seçtiğinizden emin olun.
+
+Notlar:
+- YouTube, yorumların API ile **sabitlenmesine** izin vermez. Sabitlemek isterseniz Studio'da yorumun yanındaki üç noktadan **Sabitle**'yi seçin.
+- Her çalışmada en fazla 4 yorum ve 4 liste ekleme yapılır; eski videolar birkaç çalışmada tamamlanır.
