@@ -1,108 +1,518 @@
 {
- "tr": {
-  "baslik": "Arabanın içindeki<br>7 mekanizma",
-  "alt": "Motordan frene, gücün yolculuğu",
-  "giris_ses": "Arabanın içinde yedi mekanizma var. Hepsini tek tek açıyoruz.",
-  "bolumler": [
-   {
-    "no": "32",
-    "ad": "Motor"
-   },
-   {
-    "no": "36",
-    "ad": "Turbo"
-   },
-   {
-    "no": "37",
-    "ad": "Debriyaj"
-   },
-   {
-    "no": "52",
-    "ad": "Şanzıman"
-   },
-   {
-    "no": "12",
-    "ad": "Diferansiyel"
-   },
-   {
-    "no": "30",
-    "ad": "Direksiyon"
-   },
-   {
-    "no": "34",
-    "ad": "Fren"
+ "araba": {
+  "tr": {
+   "baslik": "Arabanın içindeki<br>7 mekanizma",
+   "alt": "Motordan frene, gücün yolculuğu",
+   "giris_ses": "Arabanın içinde yedi mekanizma var. Hepsini tek tek açıyoruz.",
+   "bolumler": [
+    {
+     "no": "32",
+     "ad": "Motor",
+     "bolum_adi": "Motor (4 zamanlı)"
+    },
+    {
+     "no": "36",
+     "ad": "Turbo"
+    },
+    {
+     "no": "37",
+     "ad": "Debriyaj"
+    },
+    {
+     "no": "52",
+     "ad": "Şanzıman"
+    },
+    {
+     "no": "12",
+     "ad": "Diferansiyel"
+    },
+    {
+     "no": "30",
+     "ad": "Direksiyon",
+     "bolum_adi": "Direksiyon (Ackermann)"
+    },
+    {
+     "no": "34",
+     "ad": "Fren"
+    }
+   ],
+   "youtube": {
+    "baslik": "Arabanın içindeki 7 mekanizma: motordan frene 3D animasyon",
+    "aciklama": "Bir arabanın gücü motordan tekerleğe nasıl ulaşır, araba nasıl döner ve durur? Yedi mekanizmayı 3D animasyonla tek tek açıyoruz.\n\n{BOLUMLER}\n\n💬 Sıradaki derleme ne olsun? Yorumlara yaz!\n🔔 Her gün 19:00'da yeni bir mekanizma için abone ol.\n\n🇬🇧 English: youtube.com/@SecretofMechanisms\n\n#mekanizma #araba #motor #mühendislik #nasılçalışır #3danimasyon",
+    "etiketler": [
+     "araba",
+     "motor nasıl çalışır",
+     "şanzıman",
+     "diferansiyel",
+     "debriyaj",
+     "turbo",
+     "fren",
+     "mekanizma",
+     "mühendislik",
+     "3d animasyon"
+    ]
    }
-  ],
-  "youtube": {
-   "dosya": "videolar/derleme_araba_tr.mp4",
-   "kapak": "videolar/derleme_araba_tr_kapak.jpg",
-   "baslik": "Arabanın içindeki 7 mekanizma: motordan frene 3D animasyon",
-   "aciklama": "Bir arabanın gücü motordan tekerleğe nasıl ulaşır, araba nasıl döner ve durur? Yedi mekanizmayı 3D animasyonla tek tek açıyoruz.\n\n0:00 Motor (4 zamanlı)\n0:50 Turbo\n1:36 Debriyaj\n2:22 Şanzıman\n3:08 Diferansiyel\n3:39 Direksiyon (Ackermann)\n4:10 Fren\n\n💬 Sıradaki derleme ne olsun? Yorumlara yaz!\n🔔 Her gün 19:00'da yeni bir mekanizma için abone ol.\n\n🇬🇧 English: youtube.com/@SecretofMechanisms\n\n#mekanizma #araba #motor #mühendislik #nasılçalışır #3danimasyon",
-   "etiketler": [
-    "araba",
-    "motor nasıl çalışır",
-    "şanzıman",
-    "diferansiyel",
-    "debriyaj",
-    "turbo",
-    "fren",
-    "mekanizma",
-    "mühendislik",
-    "3d animasyon"
-   ]
+  },
+  "en": {
+   "baslik": "7 mechanisms<br>inside your car",
+   "alt": "From engine to brakes",
+   "giris_ses": "There are seven mechanisms inside your car. Let's open them one by one.",
+   "bolumler": [
+    {
+     "no": "32",
+     "ad": "Engine",
+     "bolum_adi": "Engine (four-stroke)"
+    },
+    {
+     "no": "36",
+     "ad": "Turbo",
+     "bolum_adi": "Turbocharger"
+    },
+    {
+     "no": "37",
+     "ad": "Clutch"
+    },
+    {
+     "no": "52",
+     "ad": "Gearbox"
+    },
+    {
+     "no": "12",
+     "ad": "Differential"
+    },
+    {
+     "no": "30",
+     "ad": "Steering",
+     "bolum_adi": "Steering (Ackermann)"
+    },
+    {
+     "no": "34",
+     "ad": "Brakes"
+    }
+   ],
+   "youtube": {
+    "baslik": "7 Mechanisms Inside Your Car: From Engine to Brakes in 3D",
+    "aciklama": "How does power get from the engine to the wheels, and how does a car turn and stop? We open up seven mechanisms one by one in 3D animation.\n\n{BOLUMLER}\n\n💬 Which compilation should be next? Tell us in the comments!\n🔔 Subscribe for a new mechanism every day.\n\n🇹🇷 Türkçe: youtube.com/@mekanizmalarinsirri\n\n#mechanism #car #engine #engineering #howitworks #3danimation",
+    "etiketler": [
+     "how a car works",
+     "engine",
+     "gearbox",
+     "differential",
+     "clutch",
+     "turbo",
+     "brakes",
+     "mechanism",
+     "engineering",
+     "3d animation"
+    ]
+   }
+  },
+  "kapak": {
+   "bolum": "32",
+   "t": 15.1
   }
  },
- "en": {
-  "baslik": "7 mechanisms<br>inside your car",
-  "alt": "From engine to brakes",
-  "giris_ses": "There are seven mechanisms inside your car. Let's open them one by one.",
-  "bolumler": [
-   {
-    "no": "32",
-    "ad": "Engine"
-   },
-   {
-    "no": "36",
-    "ad": "Turbo"
-   },
-   {
-    "no": "37",
-    "ad": "Clutch"
-   },
-   {
-    "no": "52",
-    "ad": "Gearbox"
-   },
-   {
-    "no": "12",
-    "ad": "Differential"
-   },
-   {
-    "no": "30",
-    "ad": "Steering"
-   },
-   {
-    "no": "34",
-    "ad": "Brakes"
+ "ev": {
+  "tr": {
+   "baslik": "Evindeki<br>7 gizli mekanizma",
+   "alt": "Her gün dokunduğun nesnelerin içi",
+   "giris_ses": "Her gün dokunduğun yedi nesnenin içinde gizli bir mekanizma var. Hepsini açıyoruz.",
+   "bolumler": [
+    {
+     "no": "42",
+     "ad": "Fermuar"
+    },
+    {
+     "no": "43",
+     "ad": "Tıklamalı kalem"
+    },
+    {
+     "no": "44",
+     "ad": "Rezervuar"
+    },
+    {
+     "no": "45",
+     "ad": "Kapı mandalı"
+    },
+    {
+     "no": "46",
+     "ad": "Şemsiye"
+    },
+    {
+     "no": "51",
+     "ad": "Konserve açacağı"
+    },
+    {
+     "no": "56",
+     "ad": "Zımba"
+    }
+   ],
+   "youtube": {
+    "baslik": "Evindeki 7 gizli mekanizma: her gün kullandığın nesnelerin içi (3D)",
+    "aciklama": "Fermuar nasıl kapanır, tükenmez kalem nasıl tık diye çıkar, rezervuar suyu nerede keser? Her gün kullandığın yedi nesnenin içini 3D animasyonla açıyoruz.\n\n{BOLUMLER}\n\n💬 Sıradaki derleme ne olsun? Yorumlara yaz!\n🔔 Her gün 19:00'da yeni bir mekanizma için abone ol.\n\n🇬🇧 English: youtube.com/@SecretofMechanisms\n\n#mekanizma #mühendislik #nasılçalışır #3danimasyon",
+    "etiketler": [
+     "fermuar nasıl çalışır",
+     "tükenmez kalem",
+     "rezervuar",
+     "kapı kilidi",
+     "şemsiye",
+     "konserve açacağı",
+     "zımba",
+     "mekanizma",
+     "3d animasyon",
+     "nasıl çalışır"
+    ]
    }
-  ],
-  "youtube": {
-   "dosya": "videolar/derleme_araba_en.mp4",
-   "kapak": "videolar/derleme_araba_en_kapak.jpg",
-   "baslik": "7 Mechanisms Inside Your Car: From Engine to Brakes in 3D",
-   "aciklama": "How does power get from the engine to the wheels, and how does a car turn and stop? We open up seven mechanisms one by one in 3D animation.\n\n0:00 Engine (four-stroke)\n0:50 Turbocharger\n1:36 Clutch\n2:22 Gearbox\n3:08 Differential\n3:39 Steering (Ackermann)\n4:10 Brakes\n\n💬 Which compilation should be next? Tell us in the comments!\n🔔 Subscribe for a new mechanism every day.\n\n🇹🇷 Türkçe: youtube.com/@mekanizmalarinsirri\n\n#mechanism #car #engine #engineering #howitworks #3danimation",
-   "etiketler": [
-    "how a car works",
-    "engine",
-    "gearbox",
-    "differential",
-    "clutch",
-    "turbo",
-    "brakes",
-    "mechanism",
-    "engineering",
-    "3d animation"
-   ]
+  },
+  "en": {
+   "baslik": "7 hidden<br>mechanisms at home",
+   "alt": "Inside the things you touch every day",
+   "giris_ses": "Seven things you touch every day hide a clever mechanism. Let's open them all.",
+   "bolumler": [
+    {
+     "no": "42",
+     "ad": "Zipper"
+    },
+    {
+     "no": "43",
+     "ad": "Click pen"
+    },
+    {
+     "no": "44",
+     "ad": "Toilet cistern"
+    },
+    {
+     "no": "45",
+     "ad": "Door latch"
+    },
+    {
+     "no": "46",
+     "ad": "Umbrella"
+    },
+    {
+     "no": "51",
+     "ad": "Can opener"
+    },
+    {
+     "no": "56",
+     "ad": "Stapler"
+    }
+   ],
+   "youtube": {
+    "baslik": "7 Hidden Mechanisms in Your Home: Inside Everyday Objects (3D)",
+    "aciklama": "How does a zipper close, how does a click pen lock, and where does a toilet cistern stop the water? We open up seven everyday objects in 3D animation.\n\n{BOLUMLER}\n\n💬 Which compilation should be next? Tell us in the comments!\n🔔 Subscribe for a new mechanism every day.\n\n🇹🇷 Türkçe: youtube.com/@mekanizmalarinsirri\n\n#mechanism #engineering #howitworks #3danimation",
+    "etiketler": [
+     "how a zipper works",
+     "click pen",
+     "toilet cistern",
+     "door latch",
+     "umbrella",
+     "can opener",
+     "stapler",
+     "mechanism",
+     "3d animation",
+     "how it works"
+    ]
+   }
+  },
+  "kapak": {
+   "bolum": "43",
+   "t": 20.1
+  }
+ },
+ "muzik": {
+  "tr": {
+   "baslik": "Saat, müzik<br>ve ritim",
+   "alt": "Tık tık çalışan 5 mekanizma",
+   "giris_ses": "Saatler, metronomlar, müzik kutuları... Tık tık çalışan beş mekanizmanın içine bakıyoruz.",
+   "bolumler": [
+    {
+     "no": "23",
+     "ad": "Sarkaçlı saat"
+    },
+    {
+     "no": "60",
+     "ad": "Metronom"
+    },
+    {
+     "no": "55",
+     "ad": "Müzik kutusu"
+    },
+    {
+     "no": "64",
+     "ad": "Piyano"
+    },
+    {
+     "no": "49",
+     "ad": "Mekanik sayaç"
+    }
+   ],
+   "youtube": {
+    "baslik": "Saat, müzik ve ritim: tık tık çalışan 5 mekanizma (3D)",
+    "aciklama": "Sarkaçlı saat zamanı nasıl böler, metronom nasıl tıklar, müzik kutusu ve piyano sesi nasıl çıkarır? Beş mekanizmayı 3D animasyonla açıyoruz.\n\n{BOLUMLER}\n\n💬 Sıradaki derleme ne olsun? Yorumlara yaz!\n🔔 Her gün 19:00'da yeni bir mekanizma için abone ol.\n\n🇬🇧 English: youtube.com/@SecretofMechanisms\n\n#mekanizma #mühendislik #nasılçalışır #3danimasyon",
+    "etiketler": [
+     "sarkaçlı saat",
+     "metronom",
+     "müzik kutusu",
+     "piyano nasıl çalışır",
+     "mekanik sayaç",
+     "mekanizma",
+     "3d animasyon"
+    ]
+   }
+  },
+  "en": {
+   "baslik": "Clocks, music<br>and rhythm",
+   "alt": "5 mechanisms that tick",
+   "giris_ses": "Clocks, metronomes, music boxes... Let's look inside five mechanisms that tick.",
+   "bolumler": [
+    {
+     "no": "23",
+     "ad": "Pendulum clock"
+    },
+    {
+     "no": "60",
+     "ad": "Metronome"
+    },
+    {
+     "no": "55",
+     "ad": "Music box"
+    },
+    {
+     "no": "64",
+     "ad": "Piano"
+    },
+    {
+     "no": "49",
+     "ad": "Mechanical counter"
+    }
+   ],
+   "youtube": {
+    "baslik": "Clocks, Music and Rhythm: 5 Mechanisms That Tick (3D)",
+    "aciklama": "How does a pendulum clock divide time, how does a metronome tick, and how do a music box and a piano make sound? Five mechanisms in 3D animation.\n\n{BOLUMLER}\n\n💬 Which compilation should be next? Tell us in the comments!\n🔔 Subscribe for a new mechanism every day.\n\n🇹🇷 Türkçe: youtube.com/@mekanizmalarinsirri\n\n#mechanism #engineering #howitworks #3danimation",
+    "etiketler": [
+     "pendulum clock",
+     "escapement",
+     "metronome",
+     "music box",
+     "piano action",
+     "mechanical counter",
+     "mechanism",
+     "3d animation"
+    ]
+   }
+  },
+  "kapak": {
+   "bolum": "55",
+   "t": 20.1
+  }
+ },
+ "disli": {
+  "tr": {
+   "baslik": "Dişlilerin<br>dünyası",
+   "alt": "8 farklı dişli, 8 farklı hile",
+   "giris_ses": "Dişliler yönü, hızı ve kuvveti değiştirir. Sekiz farklı dişli sistemine bakıyoruz.",
+   "bolumler": [
+    {
+     "no": "01",
+     "ad": "Taç dişli"
+    },
+    {
+     "no": "02",
+     "ad": "Planet dişli"
+    },
+    {
+     "no": "06",
+     "ad": "Sonsuz vida"
+    },
+    {
+     "no": "07",
+     "ad": "Kremayer"
+    },
+    {
+     "no": "13",
+     "ad": "Zincir"
+    },
+    {
+     "no": "16",
+     "ad": "Dişli dizisi"
+    },
+    {
+     "no": "26",
+     "ad": "Sikloid redüktör"
+    },
+    {
+     "no": "27",
+     "ad": "Harmonik redüktör"
+    }
+   ],
+   "youtube": {
+    "baslik": "Dişlilerin dünyası: 8 dişli sistemi tek videoda (3D)",
+    "aciklama": "Planet dişliden harmonik redüktöre, dişliler yönü, hızı ve kuvveti nasıl değiştirir? Sekiz dişli sistemini 3D animasyonla açıyoruz.\n\n{BOLUMLER}\n\n💬 Sıradaki derleme ne olsun? Yorumlara yaz!\n🔔 Her gün 19:00'da yeni bir mekanizma için abone ol.\n\n🇬🇧 English: youtube.com/@SecretofMechanisms\n\n#mekanizma #mühendislik #nasılçalışır #3danimasyon",
+    "etiketler": [
+     "dişli",
+     "planet dişli",
+     "sonsuz vida",
+     "kremayer",
+     "harmonik redüktör",
+     "sikloid redüktör",
+     "makine mühendisliği",
+     "3d animasyon"
+    ]
+   }
+  },
+  "en": {
+   "baslik": "The world<br>of gears",
+   "alt": "8 gears, 8 clever tricks",
+   "giris_ses": "Gears change direction, speed and force. Let's look at eight different gear systems.",
+   "bolumler": [
+    {
+     "no": "01",
+     "ad": "Crown gear"
+    },
+    {
+     "no": "02",
+     "ad": "Planetary gear"
+    },
+    {
+     "no": "06",
+     "ad": "Worm drive"
+    },
+    {
+     "no": "07",
+     "ad": "Rack and pinion"
+    },
+    {
+     "no": "13",
+     "ad": "Chain drive"
+    },
+    {
+     "no": "16",
+     "ad": "Gear train"
+    },
+    {
+     "no": "26",
+     "ad": "Cycloidal drive"
+    },
+    {
+     "no": "27",
+     "ad": "Harmonic drive"
+    }
+   ],
+   "youtube": {
+    "baslik": "The World of Gears: 8 Gear Systems in One Video (3D)",
+    "aciklama": "From planetary gears to harmonic drives, how do gears change direction, speed and force? Eight gear systems in 3D animation.\n\n{BOLUMLER}\n\n💬 Which compilation should be next? Tell us in the comments!\n🔔 Subscribe for a new mechanism every day.\n\n🇹🇷 Türkçe: youtube.com/@mekanizmalarinsirri\n\n#mechanism #engineering #howitworks #3danimation",
+    "etiketler": [
+     "gears",
+     "planetary gear",
+     "worm drive",
+     "rack and pinion",
+     "harmonic drive",
+     "cycloidal drive",
+     "mechanical engineering",
+     "3d animation"
+    ]
+   }
+  },
+  "kapak": {
+   "bolum": "02",
+   "t": 20.1
+  }
+ },
+ "tarih": {
+  "tr": {
+   "baslik": "Tarihi değiştiren<br>6 buluş",
+   "alt": "Antik çağdan sanayi devrimine",
+   "giris_ses": "Antik çağdan sanayi devrimine, tarihi değiştiren altı buluşa bakıyoruz.",
+   "bolumler": [
+    {
+     "no": "62",
+     "ad": "Arşimet vidası"
+    },
+    {
+     "no": "18",
+     "ad": "Tusi çifti"
+    },
+    {
+     "no": "38",
+     "ad": "Buhar makinesi"
+    },
+    {
+     "no": "39",
+     "ad": "Watt regülatörü"
+    },
+    {
+     "no": "22",
+     "ad": "Stirling motoru"
+    },
+    {
+     "no": "25",
+     "ad": "Peaucellier bağlantısı"
+    }
+   ],
+   "youtube": {
+    "baslik": "Tarihi değiştiren 6 mekanik buluş: Arşimet'ten Watt'a (3D)",
+    "aciklama": "Arşimet vidasından buhar makinesine, dünyayı değiştiren altı mekanik buluşu 3D animasyonla açıyoruz.\n\n{BOLUMLER}\n\n💬 Sıradaki derleme ne olsun? Yorumlara yaz!\n🔔 Her gün 19:00'da yeni bir mekanizma için abone ol.\n\n🇬🇧 English: youtube.com/@SecretofMechanisms\n\n#mekanizma #mühendislik #nasılçalışır #3danimasyon",
+    "etiketler": [
+     "arşimet vidası",
+     "tusi çifti",
+     "buhar makinesi",
+     "watt regülatörü",
+     "stirling motoru",
+     "bilim tarihi",
+     "mekanizma",
+     "3d animasyon"
+    ]
+   }
+  },
+  "en": {
+   "baslik": "6 inventions that<br>changed history",
+   "alt": "From antiquity to the Industrial Revolution",
+   "giris_ses": "From antiquity to the Industrial Revolution, let's look at six inventions that changed history.",
+   "bolumler": [
+    {
+     "no": "62",
+     "ad": "Archimedes screw"
+    },
+    {
+     "no": "18",
+     "ad": "Tusi couple"
+    },
+    {
+     "no": "38",
+     "ad": "Steam engine"
+    },
+    {
+     "no": "39",
+     "ad": "Watt governor"
+    },
+    {
+     "no": "22",
+     "ad": "Stirling engine"
+    },
+    {
+     "no": "25",
+     "ad": "Peaucellier linkage"
+    }
+   ],
+   "youtube": {
+    "baslik": "6 Mechanical Inventions That Changed History: Archimedes to Watt (3D)",
+    "aciklama": "From the Archimedes screw to the steam engine, six mechanical inventions that changed the world, in 3D animation.\n\n{BOLUMLER}\n\n💬 Which compilation should be next? Tell us in the comments!\n🔔 Subscribe for a new mechanism every day.\n\n🇹🇷 Türkçe: youtube.com/@mekanizmalarinsirri\n\n#mechanism #engineering #howitworks #3danimation",
+    "etiketler": [
+     "archimedes screw",
+     "tusi couple",
+     "steam engine",
+     "centrifugal governor",
+     "stirling engine",
+     "history of science",
+     "mechanism",
+     "3d animation"
+    ]
+   }
+  },
+  "kapak": {
+   "bolum": "38",
+   "t": 20.1
   }
  }
 }

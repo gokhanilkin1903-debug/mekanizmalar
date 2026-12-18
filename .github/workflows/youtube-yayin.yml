@@ -19,9 +19,10 @@ on:
         options: [planli, private, unlisted, public]
         default: planli
       derleme:
-        description: "Uzun derleme videosunu da yükle (derleme/derleme.json, kanal saatinden 2 saat önce yayınlanır)"
-        type: boolean
-        default: false
+        description: "Uzun derleme videosu yükle (kanal saatinden 2 saat önce yayınlanır; seçilince Shorts atlanır)"
+        type: choice
+        options: [yok, araba, ev, muzik, disli, tarih]
+        default: yok
 
 permissions:
   contents: write
@@ -45,7 +46,7 @@ jobs:
         run: pip install -r yayin/requirements.txt
 
       - name: Videoları yükle ve planla
-        if: ${{ !inputs.derleme }}  # derleme yüklenirken Shorts atlanır (günlük API kotası)
+        if: ${{ !inputs.derleme || inputs.derleme == 'yok' }}  # derleme yüklenirken Shorts atlanır (günlük API kotası)
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -69,16 +70,17 @@ jobs:
           exit $HATA
 
       - name: Derleme videosunu yükle
-        if: ${{ inputs.derleme }}
+        if: ${{ inputs.derleme && inputs.derleme != 'yok' }}
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN_TR: ${{ secrets.YT_REFRESH_TOKEN_TR }}
           YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
           GIRIS_DIL: ${{ inputs.dil }}
+          DERLEME: ${{ inputs.derleme }}
         run: |
           DILLER="tr en"; if [ "$GIRIS_DIL" != "ikisi" ]; then DILLER="$GIRIS_DIL"; fi
-          for D in $DILLER; do python yayin/ozel_yukle.py --dil "$D"; done
+          for D in $DILLER; do python yayin/ozel_yukle.py --ad "$DERLEME" --dil "$D"; done
 
       - name: Yayın kaydını depoya yaz
         if: always()
