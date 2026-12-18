@@ -67,6 +67,7 @@ jobs:
           for D in $DILLER; do
             echo "::group::$D kanalı"
             python yayin/yukle.py --dil "$D" --gizlilik "$GIZLILIK" || HATA=1
+            python yayin/ozel_yukle.py --kapak-dene --dil "$D" || true
             echo "::endgroup::"
           done
           exit $HATA

@@ -12,9 +12,38 @@ import yukle as Y
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--dil", choices=["tr", "en"], required=True)
+ap.add_argument("--kapak-dene", action="store_true", help="yalnızca kapağı eklenememiş derlemelere kapağı yeniden dene")
 ap.add_argument("--gizlilik", choices=["planli", "public", "private"], default="planli")
-ap.add_argument("--ad", required=True, help="derleme/derleme.json'daki derleme adı (araba, ev, muzik, disli, tarih) ya da 'otomatik': SIRA'daki ilk yüklenmemiş derleme")
+ap.add_argument("--ad", default="otomatik", help="derleme/derleme.json'daki derleme adı (araba, ev, muzik, disli, tarih) ya da 'otomatik': SIRA'daki ilk yüklenmemiş derleme")
 a = ap.parse_args()
+
+def kapak_koy(yt, vid, yol):
+    """Özel kapak resmini ayarlar; olmazsa YouTube'un verdiği sebebi yazdırır."""
+    if not yol.exists():
+        print(f"Bilgi: kapak dosyası yok: {yol.name}"); return False
+    from googleapiclient.http import MediaFileUpload
+    try:
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(yol), mimetype="image/jpeg")).execute()
+        print(f"Kapak resmi ayarlandı: {vid}"); return True
+    except Exception as h:  # kapak isteğe bağlı; video zaten kaydedildi
+        icerik = getattr(h, "content", b"")
+        icerik = icerik.decode("utf-8", "ignore") if isinstance(icerik, bytes) else str(h)
+        print(f"Bilgi: kapak resmi ayarlanamadı ({getattr(getattr(h, 'resp', None), 'status', type(h).__name__)}): {icerik[:400]}")
+        return False
+
+
+if a.kapak_dene:
+    durum = Y.durum_oku(); yt = None; degisti = False
+    for k in durum.get("ozel", {}).get(a.dil, []):
+        if k.get("kapak") or k["gizlilik"] == "private":
+            continue
+        ad = k["ad"].removeprefix("derleme_")
+        yt = yt or Y.youtube_istemcisi(a.dil)
+        if kapak_koy(yt, k["video_id"], Y.KOK / "videolar" / f"derleme_{ad}_{a.dil}_kapak.jpg"):
+            k["kapak"] = True; degisti = True
+    if degisti:
+        Y.durum_yaz(durum)
+    sys.exit(0)
 
 SIRA = ["ev", "muzik", "disli", "tarih"]  # haftalık otomatik yükleme sırası
 if a.ad == "otomatik":
@@ -52,10 +81,5 @@ print(f"Yüklendi: https://youtube.com/watch?v={vid} | kanal: {sn.get('channelTi
 kayitlar.append({"ad": a.ad, "video_id": vid, "gizlilik": a.gizlilik, "tarih": simdi.isoformat(timespec="seconds"),
                  **({"yayin": zaman.isoformat(timespec="seconds")} if zaman else {})})
 Y.durum_yaz(durum)
-kapak = Y.KOK / bilgi.get("kapak", "")
-if bilgi.get("kapak") and kapak.exists():
-    from googleapiclient.http import MediaFileUpload
-    try:
-        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(kapak), mimetype="image/jpeg")).execute(); print("Kapak resmi ayarlandı.")
-    except Exception as h:  # kapak isteğe bağlı; video zaten kaydedildi
-        print(f"Bilgi: kapak resmi ayarlanamadı ({getattr(getattr(h, 'resp', None), 'status', type(h).__name__)}). Özel kapak için kanalın telefonla doğrulanmış olması gerekir; Studio'dan elle ekleyebilirsiniz.")
+if kapak_koy(yt, vid, Y.KOK / bilgi["kapak"]):
+    kayitlar[-1]["kapak"] = True; Y.durum_yaz(durum)
