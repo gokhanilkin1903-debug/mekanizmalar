@@ -188,5 +188,25 @@
  "listeler": {
   "tr": {},
   "en": {}
+ },
+ "ozel": {
+  "tr": [
+   {
+    "ad": "derleme_araba",
+    "video_id": "rA-lxVvca1w",
+    "gizlilik": "planli",
+    "tarih": "2026-12-18T12:40:48+00:00",
+    "yayin": "2026-12-18T14:00:00+00:00"
+   }
+  ],
+  "en": [
+   {
+    "ad": "derleme_araba",
+    "video_id": "hnLaLWApHVc",
+    "gizlilik": "planli",
+    "tarih": "2026-12-18T12:40:54+00:00",
+    "yayin": "2026-12-18T22:00:00+00:00"
+   }
+  ]
  }
 }
