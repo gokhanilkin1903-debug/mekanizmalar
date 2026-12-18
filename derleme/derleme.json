@@ -1,10 +1,108 @@
 {
- "tr": {"baslik": "Arabanın içindeki<br>7 mekanizma", "alt": "Motordan frene, gücün yolculuğu",
-        "giris_ses": "Arabanın içinde yedi mekanizma var. Hepsini tek tek açıyoruz.",
-        "bolumler": [{"no": "32", "ad": "Motor"}, {"no": "36", "ad": "Turbo"}, {"no": "37", "ad": "Debriyaj"}, {"no": "52", "ad": "Şanzıman"},
-                     {"no": "12", "ad": "Diferansiyel"}, {"no": "30", "ad": "Direksiyon"}, {"no": "34", "ad": "Fren"}]},
- "en": {"baslik": "7 mechanisms<br>inside your car", "alt": "From engine to brakes",
-        "giris_ses": "There are seven mechanisms inside your car. Let's open them one by one.",
-        "bolumler": [{"no": "32", "ad": "Engine"}, {"no": "36", "ad": "Turbo"}, {"no": "37", "ad": "Clutch"}, {"no": "52", "ad": "Gearbox"},
-                     {"no": "12", "ad": "Differential"}, {"no": "30", "ad": "Steering"}, {"no": "34", "ad": "Brakes"}]}
+ "tr": {
+  "baslik": "Arabanın içindeki<br>7 mekanizma",
+  "alt": "Motordan frene, gücün yolculuğu",
+  "giris_ses": "Arabanın içinde yedi mekanizma var. Hepsini tek tek açıyoruz.",
+  "bolumler": [
+   {
+    "no": "32",
+    "ad": "Motor"
+   },
+   {
+    "no": "36",
+    "ad": "Turbo"
+   },
+   {
+    "no": "37",
+    "ad": "Debriyaj"
+   },
+   {
+    "no": "52",
+    "ad": "Şanzıman"
+   },
+   {
+    "no": "12",
+    "ad": "Diferansiyel"
+   },
+   {
+    "no": "30",
+    "ad": "Direksiyon"
+   },
+   {
+    "no": "34",
+    "ad": "Fren"
+   }
+  ],
+  "youtube": {
+   "dosya": "videolar/derleme_araba_tr.mp4",
+   "kapak": "videolar/derleme_araba_tr_kapak.jpg",
+   "baslik": "Arabanın içindeki 7 mekanizma: motordan frene 3D animasyon",
+   "aciklama": "Bir arabanın gücü motordan tekerleğe nasıl ulaşır, araba nasıl döner ve durur? Yedi mekanizmayı 3D animasyonla tek tek açıyoruz.\n\n0:00 Motor (4 zamanlı)\n0:50 Turbo\n1:36 Debriyaj\n2:22 Şanzıman\n3:08 Diferansiyel\n3:39 Direksiyon (Ackermann)\n4:10 Fren\n\n💬 Sıradaki derleme ne olsun? Yorumlara yaz!\n🔔 Her gün 19:00'da yeni bir mekanizma için abone ol.\n\n🇬🇧 English: youtube.com/@SecretofMechanisms\n\n#mekanizma #araba #motor #mühendislik #nasılçalışır #3danimasyon",
+   "etiketler": [
+    "araba",
+    "motor nasıl çalışır",
+    "şanzıman",
+    "diferansiyel",
+    "debriyaj",
+    "turbo",
+    "fren",
+    "mekanizma",
+    "mühendislik",
+    "3d animasyon"
+   ]
+  }
+ },
+ "en": {
+  "baslik": "7 mechanisms<br>inside your car",
+  "alt": "From engine to brakes",
+  "giris_ses": "There are seven mechanisms inside your car. Let's open them one by one.",
+  "bolumler": [
+   {
+    "no": "32",
+    "ad": "Engine"
+   },
+   {
+    "no": "36",
+    "ad": "Turbo"
+   },
+   {
+    "no": "37",
+    "ad": "Clutch"
+   },
+   {
+    "no": "52",
+    "ad": "Gearbox"
+   },
+   {
+    "no": "12",
+    "ad": "Differential"
+   },
+   {
+    "no": "30",
+    "ad": "Steering"
+   },
+   {
+    "no": "34",
+    "ad": "Brakes"
+   }
+  ],
+  "youtube": {
+   "dosya": "videolar/derleme_araba_en.mp4",
+   "kapak": "videolar/derleme_araba_en_kapak.jpg",
+   "baslik": "7 Mechanisms Inside Your Car: From Engine to Brakes in 3D",
+   "aciklama": "How does power get from the engine to the wheels, and how does a car turn and stop? We open up seven mechanisms one by one in 3D animation.\n\n0:00 Engine (four-stroke)\n0:50 Turbocharger\n1:36 Clutch\n2:22 Gearbox\n3:08 Differential\n3:39 Steering (Ackermann)\n4:10 Brakes\n\n💬 Which compilation should be next? Tell us in the comments!\n🔔 Subscribe for a new mechanism every day.\n\n🇹🇷 Türkçe: youtube.com/@mekanizmalarinsirri\n\n#mechanism #car #engine #engineering #howitworks #3danimation",
+   "etiketler": [
+    "how a car works",
+    "engine",
+    "gearbox",
+    "differential",
+    "clutch",
+    "turbo",
+    "brakes",
+    "mechanism",
+    "engineering",
+    "3d animation"
+   ]
+  }
+ }
 }
