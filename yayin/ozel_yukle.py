@@ -13,9 +13,16 @@ import yukle as Y
 ap = argparse.ArgumentParser()
 ap.add_argument("--dil", choices=["tr", "en"], required=True)
 ap.add_argument("--gizlilik", choices=["planli", "public", "private"], default="planli")
-ap.add_argument("--ad", required=True, help="derleme/derleme.json'daki derleme adı (araba, ev, muzik, disli, tarih)")
+ap.add_argument("--ad", required=True, help="derleme/derleme.json'daki derleme adı (araba, ev, muzik, disli, tarih) ya da 'otomatik': SIRA'daki ilk yüklenmemiş derleme")
 a = ap.parse_args()
 
+SIRA = ["ev", "muzik", "disli", "tarih"]  # haftalık otomatik yükleme sırası
+if a.ad == "otomatik":
+    yuklenen = {k["ad"].removeprefix("derleme_") for k in Y.durum_oku().get("ozel", {}).get(a.dil, []) if k["gizlilik"] != "private"}
+    kalan = [x for x in SIRA if x not in yuklenen]
+    if not kalan:
+        print(f"{a.dil.upper()}: sıradaki bütün derlemeler yüklendi."); sys.exit(0)
+    a.ad = kalan[0]
 bilgi = dict(json.loads((Y.KOK / "derleme" / "derleme.json").read_text(encoding="utf-8"))[a.ad][a.dil]["youtube"])
 bolumler = (Y.KOK / "derleme" / f"bolumler_{a.ad}_{a.dil}.txt").read_text(encoding="utf-8").strip()
 bilgi["aciklama"] = bilgi["aciklama"].replace("{BOLUMLER}", bolumler)
