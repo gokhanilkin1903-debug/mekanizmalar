@@ -71,6 +71,14 @@
    "video_id": "DjS2IpkMX6g",
    "gizlilik": "public",
    "tarih": "2026-12-17T20:31:11+00:00"
+  },
+  {
+   "bolum": "13",
+   "video_id": "hhfYHY79EdE",
+   "gizlilik": "private",
+   "kanal": "Mekanizmaların Sırrı (UCnQlg8V_MSTFhRXfC1udaEQ)",
+   "tarih": "2026-12-18T12:37:04+00:00",
+   "yayin": "2026-12-18T16:00:00+00:00"
   }
  ],
  "en": [
@@ -151,6 +159,14 @@
    "video_id": "SPuyatFDELw",
    "gizlilik": "public",
    "tarih": "2026-12-18T02:05:22+00:00"
+  },
+  {
+   "bolum": "14",
+   "video_id": "0ko_zZlVdNo",
+   "gizlilik": "private",
+   "kanal": "How Mechanisms Work (UCDrmfB022cVWjEa9ITUBNhw)",
+   "tarih": "2026-12-18T12:37:08+00:00",
+   "yayin": "2026-12-19T00:00:00+00:00"
   }
  ],
  "tr_deneme": [
@@ -168,5 +184,9 @@
    "gizlilik": "private",
    "tarih": "2026-12-05T19:42:14+00:00"
   }
- ]
+ ],
+ "listeler": {
+  "tr": {},
+  "en": {}
+ }
 }
