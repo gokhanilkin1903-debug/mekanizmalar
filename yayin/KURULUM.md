@@ -121,3 +121,9 @@ https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/y
 Notlar:
 - YouTube, yorumların API ile **sabitlenmesine** izin vermez. Sabitlemek isterseniz Studio'da yorumun yanındaki üç noktadan **Sabitle**'yi seçin.
 - Her çalışmada en fazla 4 yorum ve 4 liste ekleme yapılır; eski videolar birkaç çalışmada tamamlanır.
+
+## Uzun derlemeler
+
+Her **pazar** sıradaki derleme iki kanala yüklenir ve kanal saatiyle 17:00'da yayınlanır (sıra: ev, müzik, dişli, tarih; `yayin/ozel_yukle.py` içindeki `SIRA`). Pazar günkü bu çalışmada Shorts yüklenmez; günün diğer çalışmaları Shorts'u yükler.
+
+Elle yüklemek için: **Actions → YouTube yayını → Run workflow**, `derleme` alanından derlemeyi seçin. Yeni derleme eklemek için `derleme/derleme.json`'a ekleyip `derleme/derleme.sh <ad> tr` ve `... en` çalıştırın.
