@@ -1,9 +1,8 @@
 // Derleme videosu için giriş kartı ve bölüm rozetleri (1080x1920 PNG).
-// Kullanım: node kart.js <dil> <arka_plan.jpg> <çıktı_klasörü>
+// Kullanım: node kart.js <derleme> <dil> <arka_plan.jpg> <çıktı_klasörü>
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
-const [L, bg, out] = process.argv.slice(2);
-const D = require('./derleme.json');
-const T = D[L];
+const [AD, L, bg, out] = process.argv.slice(2);
+const T = require('./derleme.json')[AD][L];
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });

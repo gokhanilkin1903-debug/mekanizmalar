@@ -1,0 +1,7 @@
+0:00 Motor (4 zamanlı)
+0:50 Turbo
+1:36 Debriyaj
+2:22 Şanzıman
+3:08 Diferansiyel
+3:39 Direksiyon (Ackermann)
+4:10 Fren

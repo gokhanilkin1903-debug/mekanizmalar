@@ -1,0 +1,8 @@
+0:00 Crown gear
+0:41 Planetary gear
+1:12 Worm drive
+1:43 Rack and pinion
+2:14 Chain drive
+2:45 Gear train
+3:16 Cycloidal drive
+3:47 Harmonic drive

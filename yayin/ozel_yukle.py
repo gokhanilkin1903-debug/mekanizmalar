@@ -1,6 +1,7 @@
 """Tek seferlik uzun video (derleme) yükler: derleme/derleme.json'daki 'youtube' bilgileriyle.
 
-Kullanım: python3 yayin/ozel_yukle.py --dil tr [--gizlilik planli|public|private]
+Kullanım: python3 yayin/ozel_yukle.py --ad ev --dil tr [--gizlilik planli|public|private]
+Video: videolar/derleme_<ad>_<dil>.mp4, kapak: ..._kapak.jpg, bölüm zamanları: derleme/bolumler_<ad>_<dil>.txt
 planli: kanalın yayın saatinden 2 saat önce (TR 17:00 İstanbul, EN 17:00 New York) yayınlanır, Shorts ile çakışmaz.
 Aynı derleme bir kanala ikinci kez yüklenmez (yayin/durum.json -> 'ozel').
 """
@@ -12,13 +13,16 @@ import yukle as Y
 ap = argparse.ArgumentParser()
 ap.add_argument("--dil", choices=["tr", "en"], required=True)
 ap.add_argument("--gizlilik", choices=["planli", "public", "private"], default="planli")
-ap.add_argument("--ad", default="derleme_araba")
+ap.add_argument("--ad", required=True, help="derleme/derleme.json'daki derleme adı (araba, ev, muzik, disli, tarih)")
 a = ap.parse_args()
 
-bilgi = json.loads((Y.KOK / "derleme" / "derleme.json").read_text(encoding="utf-8"))[a.dil]["youtube"]
+bilgi = dict(json.loads((Y.KOK / "derleme" / "derleme.json").read_text(encoding="utf-8"))[a.ad][a.dil]["youtube"])
+bolumler = (Y.KOK / "derleme" / f"bolumler_{a.ad}_{a.dil}.txt").read_text(encoding="utf-8").strip()
+bilgi["aciklama"] = bilgi["aciklama"].replace("{BOLUMLER}", bolumler)
+bilgi["dosya"] = f"videolar/derleme_{a.ad}_{a.dil}.mp4"; bilgi["kapak"] = f"videolar/derleme_{a.ad}_{a.dil}_kapak.jpg"
 durum = Y.durum_oku()
 kayitlar = durum.setdefault("ozel", {}).setdefault(a.dil, [])
-if any(k["ad"] == a.ad and k["gizlilik"] != "private" for k in kayitlar) and a.gizlilik != "private":
+if any(k["ad"] in (a.ad, f"derleme_{a.ad}") and k["gizlilik"] != "private" for k in kayitlar) and a.gizlilik != "private":
     print(f"{a.dil.upper()}: '{a.ad}' zaten yüklenmiş, atlandı."); sys.exit(0)
 
 simdi = datetime.datetime.now(datetime.timezone.utc)

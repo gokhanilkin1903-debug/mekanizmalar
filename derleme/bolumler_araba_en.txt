@@ -1,0 +1,7 @@
+0:00 Engine (four-stroke)
+0:50 Turbocharger
+1:36 Clutch
+2:22 Gearbox
+3:08 Differential
+3:39 Steering (Ackermann)
+4:10 Brakes
