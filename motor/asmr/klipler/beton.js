@@ -29,7 +29,7 @@ export default {
   .card .v b{color:#ffd166}
   .big{left:40px;right:40px;top:230px;text-align:center;color:#fff}
   .big .a{font-size:64px;font-weight:700;color:#cfd8e3}
-  .big .b{font-size:150px;font-weight:900;letter-spacing:-3px;color:#ffd166;line-height:1.05;text-shadow:0 10px 50px rgba(255,209,102,.35)}
+  .big .b{font-size:118px;white-space:nowrap;font-weight:900;letter-spacing:-3px;color:#ffd166;line-height:1.05;text-shadow:0 10px 50px rgba(255,209,102,.35)}
   .big .c{font-size:48px;font-weight:600;margin-top:22px;color:#fff}
   .tag{transform:translate(-50%,-50%);font-size:38px;font-weight:800;color:#0b0d12;background:#ffd166;border-radius:16px;padding:6px 16px}`,
   text: {
@@ -39,7 +39,7 @@ export default {
   cam(t) {
     const x = camX(t), rv = ss((t - 11.8) / 3.2);
     const p0 = [x + 2.2, Y0 + 0.6, 30], tg0 = [x + 0.4, Y0 - 0.3, 1.5];
-    const p1 = [XA(K) + 6.5, 9.5, 19], tg1 = [XA(K) - 7.5, 3.0, 1.2];
+    const p1 = [XA(K) + 10, 12.5, 25], tg1 = [XA(K) - 4.8, 6.2, 1.2];
     const pos = p0.map((v, i) => lerp(v, p1[i], rv)), target = tg0.map((v, i) => lerp(v, tg1[i], rv));
     return { pos, target, focus: lerp(28.5, 30, rv), fov: lerp(30, 34, rv) };
   },
