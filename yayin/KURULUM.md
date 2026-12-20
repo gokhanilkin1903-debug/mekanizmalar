@@ -127,3 +127,11 @@ Notlar:
 Her **pazar** sıradaki derleme iki kanala yüklenir ve kanal saatiyle 17:00'da yayınlanır (sıra: ev, müzik, dişli, tarih; `yayin/ozel_yukle.py` içindeki `SIRA`). Pazar günkü bu çalışmada Shorts yüklenmez; günün diğer çalışmaları Shorts'u yükler.
 
 Elle yüklemek için: **Actions → YouTube yayını → Run workflow**, `derleme` alanından derlemeyi seçin. Yeni derleme eklemek için `derleme/derleme.json`'a ekleyip `derleme/derleme.sh <ad> tr` ve `... en` çalıştırın.
+
+## ASMR deneme serisi
+
+`yayin/asmr_plan.json` içindeki 6 kısa video (Cenevre döngüsü, planet montajı, röntgen kilit, tahmin oyunu,
+betondaki dişli, zincirleme reaksiyon) 21 Aralık'tan itibaren her gün bir tane, kanalın yerel saatiyle
+**13:00**'te yayınlanır; normal bölümler 19:00'da devam eder. Yükleme `yayin/asmr_yukle.py` ile, normal
+yüklemenin hemen ardından yapılır ve `yayin/durum.json` → `asmr` altına kaydedilir. Durdurmak için aynı
+`YAYIN_DURDUR` değişkeni kullanılır. Sırayı ya da başlangıç gününü değiştirmek için plan dosyasını düzenleyin.
