@@ -1,0 +1,51 @@
+{
+ "_not": "ASMR / satisfying deneme serisi. Her gün bir tane, kanal saatinde 13:00 (TR İstanbul, EN New York). Normal bölümler 19:00'da devam eder.",
+ "baslangic": "2026-12-21",
+ "saat": 13,
+ "sira": [
+  {"ad": "cenevre", "tur": "sonsuz döngü",
+   "dosya": {"tr": "videolar/asmr/asmr_cenevre.mp4", "en": "videolar/asmr/asmr_cenevre.mp4"},
+   "tr": {"baslik": "Sonsuza kadar izleyebilirsin… ⚙️ Cenevre mekanizması #shorts",
+          "aciklama": "Dönen tek bir pim, her turda tekerleği tam 60° ilerletir ve kilitler. Eski sinema projektörlerinden saatlere kadar kullanılan Cenevre mekanizması. 🔁 Döngüde izle, sesi aç 🔊"},
+   "en": {"baslik": "You could watch this forever… ⚙️ Geneva drive #shorts",
+          "aciklama": "A single spinning pin moves the wheel exactly 60° per turn, then locks it. The Geneva drive, used from film projectors to watches. 🔁 Watch it loop, sound on 🔊"}},
+  {"ad": "planet", "tur": "montaj",
+   "dosya": {"tr": "videolar/asmr/asmr_planet.mp4", "en": "videolar/asmr/asmr_planet.mp4"},
+   "tr": {"baslik": "Parçalar tek tek yerine oturuyor… sonra 😮 Planet dişli #shorts",
+          "aciklama": "Halka, güneş, üç planet ve taşıyıcı: her parça \"tık\" diye yerine oturuyor, sonra bütün sistem dönmeye başlıyor. Otomatik şanzımanların kalbi. 🔊 Sesi aç"},
+   "en": {"baslik": "Every part clicks into place… then 😮 Planetary gears #shorts",
+          "aciklama": "Ring, sun, three planets and the carrier: every part clicks into place, then the whole system comes alive. The heart of automatic gearboxes. 🔊 Sound on"}},
+  {"ad": "kilit", "tur": "röntgen",
+   "dosya": {"tr": "videolar/asmr/asmr_kilit.mp4", "en": "videolar/asmr/asmr_kilit.mp4"},
+   "tr": {"baslik": "Anahtarı soktuğunda kilidin içinde olan bu 🔑 Röntgen görünümü #shorts",
+          "aciklama": "Anahtarın dişleri her pimi tam kesme çizgisine kaldırır; hepsi hizalanınca kilit döner. Yanlış anahtarda tek bir pim bile her şeyi kilitler. 🔊 Sesi aç"},
+   "en": {"baslik": "What really happens inside a lock when you insert the key 🔑 X-ray view #shorts",
+          "aciklama": "The key's cuts lift every pin exactly to the shear line; once they all line up, the lock turns. With the wrong key, a single pin blocks everything. 🔊 Sound on"}},
+  {"ad": "tahmin", "tur": "tahmin oyunu",
+   "dosya": {"tr": "videolar/asmr/asmr_tahmin_tr.mp4", "en": "videolar/asmr/asmr_tahmin_en.mp4"},
+   "tr": {"baslik": "Bu 3 dişli dönebilir mi? 🤔 Tahminini yaz! #shorts",
+          "aciklama": "Videoyu durdurmadan önce tahminini yorumlara yaz! Cevap ve sebebi videonun sonunda. ⚙️"},
+   "en": {"baslik": "Can these 3 gears turn? 🤔 Comment your guess! #shorts",
+          "aciklama": "Drop your guess in the comments before the answer! The answer and why are at the end. ⚙️"}},
+  {"ad": "beton", "tur": "imkansız sayı",
+   "dosya": {"tr": "videolar/asmr/asmr_beton_tr.mp4", "en": "videolar/asmr/asmr_beton_en.mp4"},
+   "tr": {"baslik": "Bu dişli 9.500 yılda bir tur atar ⏳ #shorts",
+          "aciklama": "Motor dakikada 200 tur atıyor, her kademe 10 kat yavaşlatıyor. 12 kademe sonra son dişli öyle yavaş ki betona gömülü olması hiç fark etmiyor. ⚙️"},
+   "en": {"baslik": "This gear turns once every 9,500 years ⏳ #shorts",
+          "aciklama": "The motor spins at 200 RPM and every stage slows it down 10×. After 12 stages the last gear is so slow that being set in concrete doesn't matter at all. ⚙️"}},
+  {"ad": "zincir", "tur": "zincirleme reaksiyon",
+   "dosya": {"tr": "videolar/asmr/asmr_zincir.mp4", "en": "videolar/asmr/asmr_zincir.mp4"},
+   "tr": {"baslik": "Tek bir bilye her şeyi başlatıyor ⚙️🔔 Zincirleme reaksiyon #shorts",
+          "aciklama": "Bilye → kaldıraç → mandal → kremayer → dişliler → salyangoz kam → çekiç → zil. Kaç mekanizma saydın? 🔊 Sesi aç"},
+   "en": {"baslik": "One ball starts it all ⚙️🔔 Chain reaction #shorts",
+          "aciklama": "Ball → lever → latch → rack → gears → snail cam → hammer → bell. How many mechanisms did you count? 🔊 Sound on"}}
+ ],
+ "ek": {
+  "tr": "💬 Hangisi daha tatmin edici? Yorumlara yaz!\n🔔 Her gün yeni bir mekanizma için abone ol.\n\n🇬🇧 English: youtube.com/@SecretofMechanisms\n\n#asmr #satisfying #mekanizma #dişli #mühendislik #3danimasyon #shorts",
+  "en": "💬 Which one is the most satisfying? Tell us in the comments!\n🔔 Subscribe for a new mechanism every day.\n\n🇹🇷 Türkçe: youtube.com/@mekanizmalarinsirri\n\n#asmr #satisfying #oddlysatisfying #mechanism #gears #engineering #3danimation #shorts"
+ },
+ "etiketler": {
+  "tr": ["asmr", "satisfying", "tatmin edici", "mekanizma", "dişli", "mühendislik", "3d animasyon", "makine"],
+  "en": ["asmr", "satisfying", "oddly satisfying", "mechanism", "gears", "engineering", "3d animation", "mechanical"]
+ }
+}
