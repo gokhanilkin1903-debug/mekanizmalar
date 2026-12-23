@@ -2,6 +2,8 @@
 # kullanım: asmr/birlestir.sh <klip> [lang|-]   ('-' = yazısız klip; klipteki 'tekrar' kadar döngü eklenir)
 cd "$(dirname "$0")/.."
 C=$1; L=${2:--}; D=asmr/cikti/$C; OUT=../videolar/asmr; mkdir -p $OUT
+B=$(python3 -c "import json;print(round(json.load(open('$D/sfx_$C.json'))['dur']*30))"); N=$(ls $D/3d_tr | wc -l)
+[ "$B" = "$N" ] || { echo "EKSIK KARE $C $N/$B"; exit 1; }  # yarım render birleştirilmesin
 python3 asmr/ses.py $D/sfx_$C.json $D/ses.wav || exit 1
 R=$(python3 -c "import json;print(json.load(open('$D/sfx_$C.json')).get('tekrar',1)-1)")
 ENC="-c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -af loudnorm=I=-15:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart"
