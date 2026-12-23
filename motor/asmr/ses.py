@@ -86,6 +86,35 @@ def ev_sound(e):
         y = np.sin(2 * np.pi * np.cumsum(fr) / SR) * 0.3 + np.sin(2 * np.pi * np.cumsum(fr * 2.71) / SR) * 0.15
         y *= np.sin(np.linspace(0, np.pi, n)) ** 0.6 * (0.6 + 0.4 * bandnoise(n, 2, 18))
         return y * 0.5
+    if k == "marimba":   # yumuşak tahta tuş notası (f=1 → do5)
+        b = 523.25 * f
+        return modal([b, b * 3.93, b * 9.2], [0.6, 0.18, 0.05], [0.38, 0.09, 0.03], 1.2, noise=0.05, ntau=0.002)
+    if k == "cam":       # ksilofon / metal çubuk notası
+        b = 1046.5 * f
+        return modal([b, b * 2.76, b * 5.4], [0.6, 0.2, 0.08], [0.8, 0.25, 0.08], 1.8, noise=0.12, ntau=0.0015)
+    if k == "puf":       # silindir ateşlemesi: boğuk pat
+        n = int(0.4 * SR); t = np.arange(n) / SR
+        return (np.sin(2 * np.pi * (70 * f * t + 1.3 * (1 - np.exp(-t / 0.02)))) * np.exp(-t / 0.07) * 0.8 + bandnoise(n, 120, 900) * np.exp(-t / 0.05) * 0.5)
+    if k == "kesis":     # ince metal yaprakların birbirine sürtünmesi
+        n = int(d * SR); w = np.sin(np.linspace(0, np.pi, n)) ** 1.3
+        return (bandnoise(n, 2600 * f, 8500 * f) * 0.10 + bandnoise(n, 700 * f, 2200 * f) * 0.06) * w * (0.75 + 0.25 * np.sin(np.linspace(0, 60, n)))
+    if k == "domino":    # tahta/taş domino tıkı
+        return modal([1250 * f, 2380 * f, 3900 * f, 520 * f], [0.55, 0.35, 0.15, 0.3], [0.014, 0.009, 0.005, 0.025], 0.12, noise=0.35, ntau=0.0015, jitter=0.03)
+    if k == "tus":       # mekanik klavye: basış klik + dip vuruşu
+        a = modal([3600 * f, 5900 * f, 2200 * f], [0.5, 0.35, 0.25], [0.008, 0.005, 0.012], 0.25, noise=0.5, ntau=0.0012)
+        b = modal([420 * f, 910 * f, 1700 * f], [0.7, 0.4, 0.2], [0.03, 0.018, 0.01], 0.2, noise=0.3, ntau=0.002)
+        s = int(0.035 * SR); a[s:s + len(b)] += b[: len(a) - s]; return a
+    if k == "tusy":      # tuşun geri dönüşü
+        return modal([1900 * f, 3400 * f, 700 * f], [0.4, 0.3, 0.3], [0.012, 0.008, 0.02], 0.12, noise=0.3, ntau=0.0015) * 0.6
+    if k == "balon":     # balon patlaması
+        n = int(0.35 * SR); t = np.arange(n) / SR
+        return rng.standard_normal(n) * np.exp(-t / 0.012) * 0.9 + np.sin(2 * np.pi * 140 * t) * np.exp(-t / 0.05) * 0.7
+    if k == "yay":       # yay titreşimi: boing
+        n = int(0.7 * SR); t = np.arange(n) / SR; fr = 190 * f * (1 + 0.25 * np.exp(-t / 0.12) * np.sin(2 * np.pi * 17 * t))
+        return (np.sin(2 * np.pi * np.cumsum(fr) / SR) + 0.5 * np.sin(6.2 * np.pi * np.cumsum(fr) / SR)) * np.exp(-t / 0.2) * 0.35
+    if k == "alev":      # ampul yanışı / elektrik "vınn"
+        n = int(0.6 * SR); t = np.arange(n) / SR
+        return (np.sin(2 * np.pi * 100 * t) * 0.3 + np.sin(2 * np.pi * 400 * t) * 0.1) * np.exp(-t / 0.2) + modal([5200, 7900], [0.3, 0.2], [0.03, 0.02], 0.6, noise=0.3, ntau=0.001)
     raise ValueError(k)
 
 
@@ -98,6 +127,9 @@ def bed(kind, n, e):
         f0 = e.get("f", 50)
         y = 0.06 * np.sin(2 * np.pi * f0 * t) + 0.03 * np.sin(2 * np.pi * f0 * 2 * t) + 0.02 * np.sin(2 * np.pi * f0 * 7.3 * t)
         return y + bandnoise(n, 400, 3000) * 0.015
+    if kind == "ruzgar":  # dönen kanatların hava sesi
+        f0 = e.get("f", 6); y = bandnoise(n, 150, 1400) * 0.11 + bandnoise(n, 1400, 5000) * 0.02
+        return y * (0.65 + 0.35 * np.sin(2 * np.pi * f0 * t))
     if kind == "room":
         return bandnoise(n, 40, 600) * 0.012
     return np.zeros(n)

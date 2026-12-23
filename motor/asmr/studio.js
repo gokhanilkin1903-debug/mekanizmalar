@@ -137,15 +137,17 @@ export function roundBox(w, h, d, r = 0.08, seg = 4) {
 export function boltGeo(r = 0.12, h = 0.08) { const g = new THREE.CylinderGeometry(r, r, h, 6); g.rotateY(Math.PI / 6); return g; }
 
 // ---------------- stüdyo ortamı ----------------
-function studioEnv(renderer, warm = 1) {
+function studioEnv(renderer, warm = 1, arka = 0, on = 0) {
   const s = new THREE.Scene();
-  const room = new THREE.Mesh(new THREE.BoxGeometry(40, 20, 40), new THREE.MeshBasicMaterial({ color: 0x1c1c20, side: THREE.BackSide })); room.position.y = 6; s.add(room);
+  const room = new THREE.Mesh(new THREE.BoxGeometry(40, 20, 40), new THREE.MeshBasicMaterial({ color: arka ? 0x55555c : 0x1c1c20, side: THREE.BackSide })); room.position.y = 6; s.add(room);
   const panel = (w, h, c, I, pos, look) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(I), side: THREE.DoubleSide })); m.position.set(...pos); m.lookAt(...look); s.add(m); };
   panel(16, 10, 0xffffff, 6.0, [0, 15.5, 0], [0, 0, 0]);          // tepe softbox
   panel(5, 14, 0xfff1de, 5.0 * warm, [-17, 6, 6], [0, 2, 0]);      // sol şerit (sıcak)
   panel(4, 12, 0xdbe8ff, 4.0, [17, 6, -4], [0, 2, 0]);            // sağ şerit (soğuk)
   panel(12, 4, 0xffffff, 3.0, [0, 3, -19], [0, 2, 0]);            // arka şerit
   panel(10, 6, 0xfff4e6, 2.2, [5, 4, 18], [0, 2, 0]);              // ön dolgu
+  if (on) panel(24, 13, 0xffffff, on, [-3, 7, 19], [0, 1, 0]); // öne bakan metal yüzeyler için ön panel
+  if (arka) { panel(26, 15, 0xffffff, arka, [0, 14.6, -12.5], [0, 0, 0]); panel(9, 1.2, 0xffffff, arka * 3, [-4, 12.5, -12.5], [0, 0, 0]); } // yatık metal yüzeylere yansıyan üst-arka panel
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ color: 0x2a2724 })); fl.rotation.x = -Math.PI / 2; fl.position.y = -3.9; s.add(fl);
   const pm = new THREE.PMREMGenerator(renderer); const tex = pm.fromScene(s, 0.02).texture; pm.dispose(); return tex;
 }
@@ -169,7 +171,7 @@ body.overlay{background:transparent} canvas{display:block;position:absolute;left
 export async function start(C) {
   const Q = new URLSearchParams(location.search);
   const L = Q.get('lang') || 'tr', MODE = Q.get('mode') || '3d';
-  const PR = +(Q.get('pr') || C.pixelRatio || 1.5), MB = +(Q.get('mb') ?? (C.motionBlur ?? 4)), SHUTTER = C.shutter ?? 0.5;
+  const PR = +(Q.get('pr') || C.pixelRatio || 1.25), MB = +(Q.get('mb') ?? (C.motionBlur ?? 4)), SHUTTER = C.shutter ?? 0.5;
   const FPS = C.fps || 30;
   const st = document.createElement('style'); st.textContent = CSS + (C.css || ''); document.head.appendChild(st);
   document.body.className = MODE === '3d' ? 'm3d' : 'overlay';
@@ -195,10 +197,10 @@ export async function start(C) {
     const bc = document.createElement('canvas'); bc.width = 540; bc.height = 960; const g = bc.getContext('2d');
     const gr = g.createRadialGradient(270, 560, 40, 270, 520, 760); gr.addColorStop(0, bg[0]); gr.addColorStop(0.5, bg[1]); gr.addColorStop(1, bg[2]); g.fillStyle = gr; g.fillRect(0, 0, 540, 960);
     const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace; scene.background = bt;
-    scene.environment = studioEnv(renderer, C.warm ?? 1); scene.environmentIntensity = C.envI ?? 1.0;
+    scene.environment = studioEnv(renderer, C.warm ?? 1, C.arka ?? 0, C.on ?? 0); scene.environmentIntensity = C.envI ?? 1.0;
     const Lc = C.light || {};
     const key = new THREE.DirectionalLight(0xfff3e6, Lc.key ?? 2.4); const kp = Lc.keyPos || [5, 12, 6];
-    key.position.set(...kp); key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
+    key.position.set(...kp); key.castShadow = true; key.shadow.mapSize.set(C.golge ?? 3072, C.golge ?? 3072);
     const sr = Lc.shadowR || 8; Object.assign(key.shadow.camera, { left: -sr, right: sr, top: sr, bottom: -sr, near: 0.5, far: 60 }); key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02; key.shadow.radius = 3;
     const kt = Lc.target || [0, 0, 0]; key.target.position.set(...kt); key.position.set(kt[0] + kp[0], kt[1] + kp[1], kt[2] + kp[2]); scene.add(key, key.target);
     const rim = new THREE.DirectionalLight(0xbcd4ff, Lc.rim ?? 1.6); rim.position.set(-6, 5, -9); scene.add(rim);
@@ -222,14 +224,19 @@ export async function start(C) {
     composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W * PR, H * PR, { type: THREE.HalfFloatType, samples: 4 }));
     composer.setPixelRatio(PR); composer.setSize(W, H);
     if (FAST) {
-      rtSub = new THREE.WebGLRenderTarget(W * PR, H * PR, { type: THREE.HalfFloatType, samples: MB > 2 ? 2 : 4 });
+      rtSub = new THREE.WebGLRenderTarget(W * PR, H * PR, { type: THREE.HalfFloatType, samples: MB > 2 ? +(Q.get('ms') ?? 0) : 4 });
+      rtSub.depthTexture = new THREE.DepthTexture(W * PR, H * PR, THREE.UnsignedIntType);
       rtAcc = new THREE.WebGLRenderTarget(W * PR, H * PR, { type: THREE.HalfFloatType });
-      quad = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: { tDiffuse: { value: rtSub.texture }, opacity: { value: 1 } }, transparent: true, depthTest: false, depthWrite: false,
+      quad = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: { tDiffuse: { value: rtSub.texture }, opacity: { value: 1 }, tavan: { value: C.tavan ?? 60 } }, transparent: true, depthTest: false, depthWrite: false,
         vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-        fragmentShader: 'uniform sampler2D tDiffuse; uniform float opacity; varying vec2 vUv; void main(){ gl_FragColor = vec4(texture2D(tDiffuse, vUv).rgb, opacity); }' }));
+        fragmentShader: 'uniform sampler2D tDiffuse; uniform float opacity, tavan; varying vec2 vUv; void main(){ gl_FragColor = vec4(min(texture2D(tDiffuse, vUv).rgb, vec3(tavan)), opacity); }' }));
       composer.addPass(new TexturePass(rtAcc.texture));
     } else composer.addPass(new RenderPass(scene, camera));
-    if (C.dof) { bokeh = new BokehPass(scene, camera, { focus: C.dof.focus ?? 20, aperture: C.dof.aperture ?? 0.0006, maxblur: C.dof.maxblur ?? 0.006 }); composer.addPass(bokeh); }
+    if (C.dof) { bokeh = new BokehPass(scene, camera, { focus: C.dof.focus ?? 20, aperture: C.dof.aperture ?? 0.0006, maxblur: C.dof.maxblur ?? 0.006 }); composer.addPass(bokeh);
+      if (FAST) { // derinliği alt kare hedefinden al: sahneyi bir kez daha çizmeye gerek kalmaz
+        const bm = bokeh.materialBokeh; bm.defines.DEPTH_PACKING = 0; bm.uniforms.tDepth.value = rtSub.depthTexture; bm.needsUpdate = true;
+        bokeh.render = (rn, wb, rb) => { bm.uniforms.tColor.value = rb.texture; bm.uniforms.nearClip.value = camera.near; bm.uniforms.farClip.value = camera.far; rn.setRenderTarget(bokeh.renderToScreen ? null : wb); rn.clear(); bokeh.fsQuad.render(rn); };
+      } }
     if (C.bloom !== false) composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), C.bloom?.strength ?? 0.22, C.bloom?.radius ?? 0.5, C.bloom?.threshold ?? 0.92));
     composer.addPass(new OutputPass());
     fin = new ShaderPass(FINAL); fin.uniforms.vig.value = C.vignette ?? 0.85; fin.uniforms.grain.value = C.grain ?? 0.03; composer.addPass(fin);
@@ -251,14 +258,17 @@ export async function start(C) {
       const tw = ts => C.wrap ? mod(ts, C.dur) : Math.max(0, ts);
       if (FAST) {
         for (let i = 0; i < n; i++) {
-          const ts = n === 1 ? t : t + (i / (n - 1) - 0.5) * SHUTTER / FPS;
+          // önce orta an (gölge haritası burada bir kez güncellenir), sonra diğer alt kareler
+          const q = i === 0 ? (n - 1) / 2 : i <= (n - 1) / 2 + (n % 2 ? 0 : 0.5) ? i - 1 : i, ts = n === 1 ? t : t + (n % 2 ? q / (n - 1) - 0.5 : (i + 0.5) / n - 0.5) * SHUTTER / FPS;
           placeCam(tw(ts)); C.update(tw(ts), ctx);
-          renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = (i === Math.floor(n / 2) || i === 0);
+          renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = i === 0;
+          // alt kare başına piksel altı kaydırma: birikimde kenar yumuşatma (MSAA yerine)
+          if (n > 2) { const h2 = (k, b) => { let f = 1, o = 0; while (k > 0) { f /= b; o += f * (k % b); k = Math.floor(k / b); } return o; }; camera.setViewOffset(W * PR, H * PR, h2(i + 1, 2) - 0.5, h2(i + 1, 3) - 0.5, W * PR, H * PR); }
           renderer.setRenderTarget(rtSub); renderer.clear(); renderer.render(scene, camera);
           renderer.setRenderTarget(rtAcc); if (i === 0) renderer.clear();
           quad.material.uniforms.opacity.value = 1 / (i + 1); renderer.autoClear = false; quad.render(renderer); renderer.autoClear = true;
         }
-        renderer.setRenderTarget(null); renderer.shadowMap.needsUpdate = false;
+        camera.clearViewOffset(); renderer.setRenderTarget(null); renderer.shadowMap.needsUpdate = false;
         const c = placeCam(tw(t)); C.update(tw(t), ctx); if (bokeh && c.focus) bokeh.uniforms.focus.value = c.focus;
         composer.render(); return true;
       }
@@ -272,6 +282,6 @@ export async function start(C) {
     } else { placeCam(t); C.overlay && C.overlay(t, ctx); }
     return true;
   };
-  window.DUR = C.dur; window.FPS = FPS; window.SFX = C.sfx ? C.sfx(ctx) : [];
+  window.DBG = { renderer, scene, camera, composer, rtSub, rtAcc, quad }; window.DUR = C.dur; window.FPS = FPS; window.SFX = { ...(C.sfx ? C.sfx(ctx) : { dur: C.dur, ev: [] }), tekrar: C.tekrar || 1 };
   window.READY = true;
 }
