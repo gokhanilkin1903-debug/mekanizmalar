@@ -1,0 +1,47 @@
+// Zincir 4 — Looping + bowling: bilye rampadan iner, çemberde takla atar, on lobutu devirir.
+import { THREE, TAU, chamferCyl, roundBox, clamp, lerp, ss } from '../studio.js';
+import { TEMA, orb, renk, top3, V3, torna, cift, supur } from '../parca.js';
+import { dunya, kutu } from '../fizik.js';
+const RB = 0.42, RL = 2.0, G = 30, DUR = 10, H0 = 7.4, ZR = 7.2, ZL = 2.6, OF = 1.05, S = {}, T0 = 0.8;
+// ray eğrisi (bilye merkezi): rampa → düz → looping (x'te OF kadar kayar) → düz
+const P = []; { const e = (x, y, z) => P.push([x, y + RB, z]); for (let i = 0; i <= 160; i++) { const u = i / 160, z = lerp(ZR + 4.4, ZR - 1.2, u); e(-OF / 2, H0 * (0.5 + 0.5 * Math.cos(Math.PI * u)) , z); } for (let i = 1; i <= 40; i++) e(-OF / 2, 0, lerp(ZR - 1.2, ZL, i / 40)); for (let i = 1; i <= 300; i++) { const a = i / 300 * TAU, r = RL; e(-OF / 2 + OF * ss(i / 300), r - r * Math.cos(a), ZL - r * Math.sin(a) * 0.98); } for (let i = 1; i <= 30; i++) e(OF / 2, 0, lerp(ZL, 0.6, i / 30)); }
+const C = [0]; for (let i = 1; i < P.length; i++) C.push(C[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1], P[i][2] - P[i - 1][2])); const LEN = C[C.length - 1];
+const at = s => { s = clamp(s, 0, LEN - 1e-6); let lo = 0, hi = C.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; C[m] <= s ? lo = m : hi = m; } const u = (s - C[lo]) / (C[hi] - C[lo]); return [0, 1, 2].map(k => lerp(P[lo][k], P[hi][k], u)); };
+const hiz = s => Math.sqrt(Math.max(0.02, 2 * G * 5 / 7 * (P[0][1] + 0.02 - at(s)[1]) * 0.94));
+const RO = +(globalThis.process?.env?.RO ?? 6), VX = +(globalThis.process?.env?.VX ?? 0.1); const LB = [], ZP = -5.6, SP = 0.98; for (let r = 0; r < 4; r++) for (let k = 0; k <= r; k++) LB.push([OF / 2 + (k - r / 2) * SP, ZP - r * SP * 0.866]);
+const PR = [[0.0, 0], [0.17, 0], [0.2, 0.05], [0.265, 0.35], [0.28, 0.55], [0.25, 0.8], [0.15, 1.08], [0.125, 1.2], [0.155, 1.38], [0.165, 1.48], [0.13, 1.6], [0, 1.66]];
+export default {
+  dur: DUR, fps: 30, fov: 28, motionBlur: 4, floorY: -0.35, floorSize: 60, ...TEMA.mor, arka: 0.5, exposure: 0.95,
+  light: { key: 2.6, keyPos: [6, 13, 8], target: [0, 1, 0], shadowR: 13 }, dof: { aperture: 0.00025, maxblur: 0.004 },
+  fizik: { g: -G, dur: DUR, sim(D) {
+    D.ekle({ tip: 's', p: [OF / 2, -0.15, -4], sekil: [kutu(4.6, 0.3, 12)], sur: 0.35, sek: 0.1, ses: 'knock', sg: 0.4 }); D.ekle({ tip: 's', p: [OF / 2, 1, -10.0], sekil: [kutu(5, 3, 0.4)], ses: 'thud', sg: 0.6, sur: 0.8, sek: 0.05 }); for (const q of [-1, 1]) D.ekle({ tip: 's', p: [OF / 2 + q * 2.35, 0.3, -4], sekil: [kutu(0.15, 0.9, 12)], ses: 'knock', sg: 0.5 });
+    LB.forEach(([x, z], i) => D.ekle({ ad: 'l' + i, tip: 'd', p: [x, 0, z], sekil: [{ k: 'dis', pts: PR.slice(1, 7).flatMap(([r, y]) => [...Array(12).keys()].map(q => [r * Math.cos(q * TAU / 12), y, r * Math.sin(q * TAU / 12)])) }, { k: 'dis', pts: PR.slice(6, 11).flatMap(([r, y]) => [...Array(10).keys()].map(q => [r * Math.cos(q * TAU / 10), y, r * Math.sin(q * TAU / 10)])) }], ro: 1, sur: 0.4, sek: 0.35, ses: 'domino', f: 0.62 + 0.03 * i, sg: 1.0, onc: 2, uyku: true }));
+    D.top = D.ekle({ ad: 'top', tip: 'k', p: P[0], sekil: [{ k: 'top', r: RB }], ro: RO, sur: 0.2, sek: 0.1, ses: 'clack', f: 0.7, onc: 1, ccd: true, grup: undefined });
+    let s = 0.05; D.bekle(T0, () => { D.ses('tick', { f: 0.6 }); D.ses('roll', { d: 2.4, g: 1.0 }); }); D.rs = [];
+    D.her = (t) => { if (D.olay.bir) return; if (t > T0) { s += hiz(s) / 240; } D.rs.push(s); const p = at(s); D.top.b.setNextKinematicTranslation({ x: p[0], y: p[1], z: p[2] }); if (!D.olay.loop && s > C[201]) { D.olay.loop = t; D.ses('whoosh', { d: 1.1, g: 0.9 }); } if (s >= LEN - 0.05) { D.olay.bir = t; const v = hiz(s); D.top.b.setBodyType(D.R.RigidBodyType.Dynamic, true); D.top.b.setTranslation({ x: p[0], y: p[1], z: p[2] }, true); D.top.b.setLinvel({ x: VX, y: 0, z: -v }, true); D.top.b.setAngvel({ x: -v / RB, y: 0, z: 0 }, true); D.olay.v = v; } };
+    D.temas = (a, b, dv, D) => { if ((a.ad === 'top' && b.ad?.[0] === 'l') || (b.ad === 'top' && a.ad?.[0] === 'l')) if (!D.olay.carp) { D.olay.carp = D.t; D.ses('knock', { g: 1.2, f: 0.8 }); D.ses('clack', { g: 0.8, f: 0.8 }); } };
+  } },
+  rapor(D) { console.log(JSON.stringify(D.olay), 'LEN', LEN.toFixed(1), 'devrilen', LB.filter((_, i) => dev(D, i) < DUR).length, 'son', son(D)); },
+  cam(t) { const o = S.D.olay, k = o.carp; return orb({ tg: [[0, [-0.4, 6.8, 10.6]], [T0 + 0.35, [-0.4, 6.2, 9.8]], [o.loop, [0, 2.2, 2.6]], [o.bir, [0.3, 1.4, 0.5]], [k + 0.3, [0.7, 1.1, -6.6]], [k + 2, [0.4, 1.7, -4.8]], [DUR, [0.4, 1.9, -4.5]]], az: [[0, 0.95], [o.loop, 1.05], [k, 0.62], [DUR, 0.28]], el: [[0, 0.22], [o.loop, 0.14], [k, 0.34], [DUR, 0.4]], d: [[0, 18], [o.loop, 23], [k, 22], [k + 2.5, 30], [DUR, 33]] }, t); },
+  async build(ctx) {
+    const { mesh, group, M } = ctx, D = S.D = await dunya(this.fizik); S.rs = D.rs;
+    // çift ray + traversler
+    const V = P.map(p => V3(...p)); const fr = (i, o, yk) => { const p = V[i], q = V[Math.min(V.length - 1, i + 1)], r = V[Math.max(0, i - 1)], t = q.clone().sub(r).normalize(), n = V3(1, 0, 0), b = V3().crossVectors(t, n).normalize(); if (i < 201 && b.y < 0) b.negate(); return { t, n, b }; };
+    const yukari = i => { const tt = V[Math.min(V.length - 1, i + 1)].clone().sub(V[Math.max(0, i - 1)]).normalize(), n = V3(1, 0, 0); return V3().crossVectors(n, tt).normalize(); }; // looping boyunca merkeze bakan yön
+    const dn = [...Array(12).keys()].map(k => [0.07 * Math.cos(k * TAU / 12), 0.07 * Math.sin(k * TAU / 12)]), sgn = Math.sign(yukari(180).y) || 1;
+    for (const o of [-1, 1]) mesh(supur(dn, V.length - 1, s => { const i = Math.round(s * (V.length - 1)), u = yukari(i).multiplyScalar(sgn); return { p: V[i].clone().addScaledVector(u, -RB * 0.86).add(V3(o * 0.27, 0, 0)), u: V3(1, 0, 0), v: u }; }, { yumusak: true }), M.chrome);
+    for (let i = 4; i < V.length; i += 13) { const u = yukari(i).multiplyScalar(sgn), m = mesh(roundBox(0.62, 0.05, 0.12, 0.02), i > 200 && i < 501 ? M.anoRed : M.gold); m.position.copy(V[i]).addScaledVector(u, -RB * 0.86 - 0.08); m.quaternion.setFromUnitVectors(V3(0, 1, 0), u); }
+    for (const i of [4, 43, 82, 108]) { const h = V[i].y - RB - 0.05; mesh(chamferCyl(0.1, h, 0.02, 24), M.gunmetal).position.set(V[i].x, h / 2 - 0.05, V[i].z); } mesh(roundBox(3.2, 0.3, 14.4, 0.1), M.blackSteel).position.set(0, -0.2, 7.2); for (const q of [-1, 1]) { const h = 2 * RL + 0.9; mesh(roundBox(0.16, h, 0.3, 0.05), M.gunmetal).position.set(q * 1.35, h / 2 - 0.1, ZL); } mesh(chamferCyl(0.1, 2.9, 0.02, 24, 'x'), M.gunmetal).position.set(0, 2 * RL + 0.68, ZL);
+    // pist
+    const ah = M.wood.clone(); ah.color.set(0xb98a62); ah.map = ah.map.clone(); ah.map.repeat.set(0.18, 0.4); mesh(roundBox(4.6, 0.3, 10.8, 0.04), ah).position.set(OF / 2, -0.15, -5.2 + 0.6); for (const q of [-1, 1]) mesh(roundBox(0.2, 0.75, 10.8, 0.06), M.anoPurple).position.set(OF / 2 + q * 2.4, 0.1, -4.6); mesh(roundBox(5.0, 3.2, 0.4, 0.15), M.plBlack).position.set(OF / 2, 1.25, -10.1);
+    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 300; const g = cv.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 300); g.font = '900 190px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText('STRIKE!', 512, 160); const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+    S.tb = mesh(new THREE.PlaneGeometry(4.4, 1.3), new THREE.MeshStandardMaterial({ color: 0x050505, emissive: 0xff7a2a, emissiveMap: tx, emissiveIntensity: 0, roughness: 0.4 })); S.tb.position.set(OF / 2, 3.9, -9.85); mesh(roundBox(4.9, 1.75, 0.3, 0.2), M.blackSteel).position.set(OF / 2, 3.9, -10.05); for (const q of [-1, 1]) mesh(chamferCyl(0.1, 1.2, 0.02, 20), M.gunmetal).position.set(OF / 2 + q * 1.6, 2.9, -10.1);
+    const lg = torna(PR, 56, false), bn = [torna([[0.158, 1.13], [0.139, 1.17], [0.135, 1.19], [0.136, 1.22]].map(([r, y]) => [r + 0.006, y]), 48, false), torna([[0.139, 1.27], [0.15, 1.31], [0.153, 1.34]].map(([r, y]) => [r + 0.006, y]), 48, false)];
+    LB.forEach((_, i) => { const p = group(); mesh(lg, M.plWhite, p); bn.forEach(b => mesh(b, cift(M.plRed), p)); D.ad['l' + i].g = p; });
+    const tp = S.top = group(); mesh(top3(RB, 72), renk(M.plWhite, 0x1f5fd0), tp); for (const [a, b] of [[0.0, 0.35], [0.38, 0.5], [-0.32, 0.55]]) mesh(chamferCyl(0.055, 0.05, 0.01, 20, 'z'), M.plBlack, tp).position.set(RB * 0.96 * Math.sin(a), RB * 0.96 * Math.sin(b) * Math.cos(a), RB * 0.96 * Math.cos(b) * Math.cos(a)); D.top.g = tp; S.st = son(D);
+  },
+  update(t) { const D = S.D; D.oyna(t); if (t < D.olay.bir) { const x = Math.min(D.rs.length - 1, t * 240), i = Math.floor(x), s = D.rs[i] + ((D.rs[i + 1] ?? D.rs[i]) - D.rs[i]) * (x - i); S.top.quaternion.setFromAxisAngle(V3(1, 0, 0), -s / RB); } const x = t - S.st; S.tb.material.emissiveIntensity = x > 0 ? (x < 0.5 ? (Math.floor(x * 14) % 2 ? 2.2 : 0.2) : 2.0) : 0.02; },
+  sfx() { const st = S.st; return { dur: DUR, ev: [...S.D.sesler(80), { t: st, type: 'alev', g: 0.7 }, { t: st + 0.1, type: 'chime', g: 0.9 }], beds: [{ kind: 'room', a: 0, b: DUR }] }; },
+};
+function dev(D, i) { const k = D.ad['l' + i].kay; for (let n = 0; n < k.length / 7; n++) { const x = k[n * 7 + 3], z = k[n * 7 + 5]; if (1 - 2 * (x * x + z * z) < 0.6) return n / 120; } return DUR; }
+function son(D) { return Math.min(DUR - 2.2, Math.max(...LB.map((_, i) => dev(D, i)).filter(x => x < DUR)) + 0.35); }

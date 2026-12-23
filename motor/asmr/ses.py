@@ -41,6 +41,8 @@ def ev_sound(e):
         return modal([2400 * f, 4100 * f, 6600 * f, 980 * f], [0.5, 0.35, 0.2, 0.35], [0.02, 0.012, 0.007, 0.05], 0.25, noise=0.5, ntau=0.0018, jitter=0.02)
     if k == "thud":      # ağır parça tabana oturuyor
         return modal([95 * f, 160 * f, 420 * f], [0.9, 0.5, 0.2], [0.12, 0.08, 0.03], 0.6, noise=0.3, ntau=0.006)
+    if k == "boom":      # dev topun duvara gömülmesi: derin, kısa kuyruklu gümbürtü
+        return modal([48 * f, 74 * f, 118 * f, 240 * f], [1.0, 0.7, 0.45, 0.2], [0.34, 0.24, 0.14, 0.05], 1.4, noise=0.5, ntau=0.02)
     if k == "slide":     # pim yuvada kayıyor: kısa sürtünme
         n = int(d * SR); y = bandnoise(n, 1800, 7000) * np.sin(np.linspace(0, np.pi, n)) ** 2; return y * 0.12
     if k == "whoosh":
