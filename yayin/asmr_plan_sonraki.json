@@ -720,6 +720,150 @@
     "baslik": "Inside a coffee grinder ☕ What's in the drawer?",
     "aciklama": "Body, burr, hopper and crank drop into place. The beans pour in, the crank turns and the drawer fills with coffee. 🔊 Sound on"
    }
+  },
+  {
+   "ad": "pul",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_pul.mp4",
+    "en": "videolar/asmr/asmr_pul.mp4"
+   },
+   "tr": {
+    "baslik": "805 disk tek dokunuşla resim çiziyor 🤩",
+    "aciklama": "Bilye düğmeye çarpınca dalga başlıyor ve diskler sırayla dönüyor. Üç dalga, üç resim. Sondakini bekle. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "805 discs draw a picture with one tap 🤩",
+    "aciklama": "A marble hits the button, a wave starts and the discs flip one after another. Three waves, three pictures. Wait for the last one. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "kurecark",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_kurecark.mp4",
+    "en": "videolar/asmr/asmr_kurecark.mp4"
+   },
+   "tr": {
+    "baslik": "14 dişli tek bir kürenin üstünde nasıl döner? 🤯",
+    "aciklama": "Altı büyük, sekiz küçük dişli birbirine geçiyor ve hiçbiri takılmıyor. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "How can 14 gears turn on a single sphere? 🤯",
+    "aciklama": "Six big gears and eight small ones mesh together and none of them ever jams. 🔁 Watch it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "kumsaati",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_kumsaati.mp4",
+    "en": "videolar/asmr/asmr_kumsaati.mp4"
+   },
+   "tr": {
+    "baslik": "Kum saati kuruluyor ⏳ Çevrildiği anı bekle",
+    "aciklama": "Taban, sütunlar, cam ve tavan yerine oturuyor. Sonra ters dönüyor ve kum akmaya başlıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "Building an hourglass ⏳ Wait for the flip",
+    "aciklama": "Base, columns, glass and top drop into place. Then it turns over and the sand starts to flow. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "kibrit",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_kibrit.mp4",
+    "en": "videolar/asmr/asmr_kibrit.mp4"
+   },
+   "tr": {
+    "baslik": "72 kibrit bir kalp çiziyor 🔥",
+    "aciklama": "Alev iki koldan ilerliyor ve kalbin tepesinde buluşuyor. Bu bir animasyondur, evde deneme. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "72 matches draw a heart 🔥",
+    "aciklama": "The flame spreads both ways and meets at the top of the heart. This is an animation, don't try it at home. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "yalpa",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_yalpa.mp4",
+    "en": "videolar/asmr/asmr_yalpa.mp4"
+   },
+   "tr": {
+    "baslik": "Eğik bir plaka 8 pistonu dalga gibi oynatıyor 🌊",
+    "aciklama": "Plaka dönerken pistonlar sırayla yükselip alçalıyor. Hidrolik pompalarda da aynı fikir kullanılıyor. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "A tilted plate moves 8 pistons like a wave 🌊",
+    "aciklama": "As the plate spins, the pistons rise and fall in turn. Hydraulic pumps use the same idea. 🔁 Watch it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "helikopter",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_helikopter.mp4",
+    "en": "videolar/asmr/asmr_helikopter.mp4"
+   },
+   "tr": {
+    "baslik": "Helikopter parça parça kuruluyor 🚁 Kalkışı bekle",
+    "aciklama": "Kızaklar, gövde, cam, kuyruk ve pervaneler yerine oturuyor. Sonra motor çalışıyor ve havalanıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "Building a helicopter piece by piece 🚁 Wait for takeoff",
+    "aciklama": "Skids, body, canopy, tail and rotors snap into place. Then the engine starts and it lifts off. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "davul",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_davul.mp4",
+    "en": "videolar/asmr/asmr_davul.mp4"
+   },
+   "tr": {
+    "baslik": "Bir bilye 18 davulda melodi çalıyor 🥁",
+    "aciklama": "Her sekişte bir davul yanıyor ve bir nota çalıyor. En büyüğü en sonda. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "One marble plays a melody on 18 drums 🥁",
+    "aciklama": "Every bounce lights up a drum and plays a note. The biggest one comes last. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "gerotor",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_gerotor.mp4",
+    "en": "videolar/asmr/asmr_gerotor.mp4"
+   },
+   "tr": {
+    "baslik": "Bu yıldız yağı nasıl pompalıyor? ⚙️",
+    "aciklama": "İçteki altı loblu yıldız, yedi yuvalı halkayı döndürüyor. Aradaki boşluklar büyürken yağı emiyor, küçülürken itiyor. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "How does this star pump oil? ⚙️",
+    "aciklama": "The six-lobed star turns a ring with seven pockets. The gaps suck oil in as they grow and push it out as they shrink. 🔁 Watch it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "kalemtras",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_kalemtras.mp4",
+    "en": "videolar/asmr/asmr_kalemtras.mp4"
+   },
+   "tr": {
+    "baslik": "Kollu kalemtıraşın içinde ne oluyor? ✏️",
+    "aciklama": "İki helisel bıçak kalemin etrafında dönüyor, talaşlar hazneye dökülüyor. Kalem küt girip sivri çıkıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "What happens inside a crank pencil sharpener? ✏️",
+    "aciklama": "Two spiral cutters circle the pencil while the shavings drop into the bin. It goes in blunt and comes out sharp. 🔊 Sound on"
+   }
   }
  ]
 }

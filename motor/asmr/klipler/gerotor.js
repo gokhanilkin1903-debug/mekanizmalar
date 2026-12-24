@@ -1,0 +1,21 @@
+// Döngü 28 — Gerotor pompa: altı loblu iç rotor yedi yuvalı dış rotoru döndürür; aradaki odacıklar büyüyüp küçülür.
+import { THREE, TAU, chamferCyl, roundBox, extrudeShape, mod } from '../studio.js';
+import { TEMA, orb, renk, V2, delik, disk, cift, tikler } from '../parca.js';
+const NP = 7, NI = 6, R = 3.3, RR = 0.86, E = 0.42, S = {}, RG = R - RR + 2 * E + 0.03;
+const ic = () => { const p = []; for (let i = 0; i < 720; i++) { const f = i / 720 * TAU, q = (1 - NP) * f, ps = Math.atan2(Math.sin(q), R / (E * NP) - Math.cos(q)), rr = RR + 0.015; p.push(V2(R * Math.cos(f) - rr * Math.cos(f + ps) - E * Math.cos(NP * f), -(-R * Math.sin(f) + rr * Math.sin(f + ps) + E * Math.sin(NP * f)))); } const s = new THREE.Shape(p); s.holes.push(delik(0, 0, 0.5)); for (let i = 0; i < NI; i++) { const a = (i + 0.5) * TAU / NI; s.holes.push(delik(1.3 * Math.cos(a), 1.3 * Math.sin(a), 0.2)); } return s; };
+const dis = () => { const s = disk(4.35), p = []; for (let i = 0; i < 1400; i++) { const f = i / 1400 * TAU, d = mod(f + Math.PI / NP, TAU / NP) - Math.PI / NP, q = RR * RR - (R * Math.sin(d)) ** 2; let r = RG; if (q > 0) r = Math.min(r, R * Math.cos(d) - Math.sqrt(q)); p.push(V2(r * Math.cos(f), r * Math.sin(f))); } s.holes.push(new THREE.Path(p.reverse())); return s; };
+export default {
+  dur: 6, tekrar: 2, fps: 30, wrap: true, fov: 26, motionBlur: 4, floorY: -7, ...TEMA.komur, arka: 0.75, exposure: 1.0,
+  light: { key: 2.3, keyPos: [-7, 9, 12], shadowR: 9 }, dof: { aperture: 0.0002, maxblur: 0.003 }, bloom: { strength: 0.3, radius: 0.6, threshold: 0.9 },
+  cam(t) { const u = t / 6 * TAU; return orb({ tg: [0, 0, 0], az: -0.3 + 0.14 * Math.sin(u), el: 0.22 + 0.06 * Math.cos(u), d: 42 }, t); },
+  build(ctx) {
+    const { mesh, group, M } = ctx, A = group(); A.rotation.z = Math.PI / 2; // merkez hattı düşey: solda emme, sağda basma
+    const gv = extrudeShape(disk(5.1, [[0, 0, 4.4]]), 1.3, { bevel: 0.08 }); mesh(gv, M.gunmetal, A).position.z = -0.35; for (let i = 0; i < 10; i++) { const a = (i + 0.5) * TAU / 10; mesh(chamferCyl(0.17, 0.2, 0.04, 6, 'z'), M.chrome, A).position.set(4.75 * Math.cos(a), 4.75 * Math.sin(a), 0.38); }
+    const yari = (s, c) => { const h = new THREE.Shape(); h.absarc(0, 0, 3.3, s * 0.12 + (s < 0 ? -Math.PI + 0.24 : 0), s * 0.12 + (s < 0 ? 0 : Math.PI - 0.24), false); const m = new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 1.6, roughness: 0.4 }); mesh(new THREE.ShapeGeometry(h, 60), m, A).position.z = -0.5; }; yari(1, 0x1e7be0); yari(-1, 0xf0482c); mesh(chamferCyl(4.35, 0.2, 0.05, 128, 'z'), M.blackSteel, A).position.z = -0.8;
+    S.o = group(A); mesh(extrudeShape(dis(), 0.9, { bevel: 0.035, seg: 2 }), renk(M.plWhite, 0x2c62a8, { roughness: 0.45, clearcoat: 0.3 }), S.o).position.z = -0.1; for (let i = 0; i < NP; i++) { const a = i * TAU / NP; mesh(chamferCyl(0.2, 0.1, 0.03, 32, 'z'), M.gold, S.o).position.set(3.65 * Math.cos(a), 3.65 * Math.sin(a), 0.42); }
+    S.i = group(A); S.i.position.set(E, 0, 0); mesh(extrudeShape(ic(), 0.9, { bevel: 0.035, seg: 2 }), renk(M.plWhite, 0xe9a51e, { roughness: 0.4, clearcoat: 0.4 }), S.i).position.z = -0.1; mesh(chamferCyl(0.48, 1.8, 0.08, 6, 'z'), M.chrome, S.i).position.z = 0.1; mesh(new THREE.TorusGeometry(0.72, 0.05, 12, 64), M.blackSteel, S.i).position.z = 0.4;
+    const p = mesh(roundBox(3.4, 1.0, 1.6, 0.12), M.gunmetal); p.position.set(0, -5.6, -0.35); mesh(roundBox(6.4, 0.4, 3.2, 0.12), M.blackSteel).position.set(0, -6.3, -0.35); for (const s of [-1, 1]) { mesh(chamferCyl(0.75, 1.3, 0.06, 64, 'x'), renk(M.anoBlue, s < 0 ? 0x2a7fe0 : 0xe04a30)).position.set(s * 5.5, 0, -0.35); mesh(chamferCyl(0.95, 0.3, 0.06, 64, 'x'), M.gold).position.set(s * 6.05, 0, -0.35); }
+  },
+  update(t) { const a = TAU * t / 3; S.o.rotation.z = -a; S.i.rotation.z = -a * NP / NI; },
+  sfx() { const ev = [], P = [1, 1.125, 1.25, 1.5, 1.667, 1.5, 1.25]; for (let k = 0; k < 14; k++) { const t = k * 6 / 14, s = k % 2 ? 0.3 : -0.3; ev.push({ t, type: 'thud', g: 0.6, f: 1.2, p: s }, { t, type: 'marimba', g: 0.4, f: P[k % 7] * 0.75, p: s }, { t: t + 0.06, type: 'puf', d: 0.3, g: 0.4, p: -s }, { t: t + 0.21, type: 'tick', g: 0.45, f: 1, p: -s }, { t: t + 0.03, type: 'slide', d: 0.35, g: 0.4 }); } return { dur: 6, loop: true, bed: 'whir', ev }; },
+};
