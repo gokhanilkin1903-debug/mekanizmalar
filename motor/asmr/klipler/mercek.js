@@ -1,0 +1,30 @@
+// Montaj 13 — Kamera merceği: bayonet, cam elemanlar, ara halkalar, iris, gövde, netlik halkası… sonra iris açılıp kapanır.
+import { THREE, TAU, chamferCyl, roundBox, boltGeo, extrudeShape, ss, clamp, cyl } from '../studio.js';
+import { TEMA, orb, torna, cift, renk, disk, cokgen, V2, V3, Montaj, tikler } from '../parca.js';
+const DUR = 14, S = { c: [], w: [] }, mo = new Montaj(), RUN = 9.7, NW = 9, RW = 1.62;
+const netlik = t => t < RUN ? 0 : 0.95 * Math.sin(clamp((t - RUN) / 3.6) * TAU) * 1.0;
+const aciklik = t => t < RUN ? 0.15 : 0.15 + 0.85 * (0.5 - 0.5 * Math.cos(clamp((t - RUN) / 3.6) * TAU * 2));
+export default {
+  dur: DUR, fps: 30, fov: 25, motionBlur: 3, floorY: -0.9, ...TEMA.mor, exposure: 1.05,
+  light: { key: 2.7, keyPos: [5, 13, 5], shadowR: 8 }, dof: { aperture: 0.0003, maxblur: 0.004 },
+  cam: t => orb({ tg: [[0, [0, 0.6, 0]], [5, [0, 1.5, 0]], [RUN, [0, 2.2, 0]], [DUR, [0, 2.3, 0]]], az: [[0, 0.6], [DUR, -0.7]], el: [[0, 0.55], [5, 0.7], [RUN, 0.98], [DUR, 1.02]], d: [[0, 32], [5, 33], [RUN, 34], [DUR, 33]] }, t),
+  build(ctx) {
+    const { mesh, group, M } = ctx, hal = (ri, ro, h, mt, g, y = 0, c = 0.05) => { const k = mesh(torna([[ri, -h / 2], [ro - c, -h / 2], [ro, -h / 2 + c], [ro, h / 2 - c], [ro - c, h / 2], [ri + c, h / 2], [ri, h / 2 - c], [ri, -h / 2]], 128), cift(mt), g); k.position.y = y; return k; };
+    const camM = (c, o) => new THREE.MeshPhysicalMaterial({ color: c, transparent: true, opacity: o, roughness: 0.02, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.6, side: THREE.FrontSide, depthWrite: false });
+    const mercek = (r, b1, b2, h) => { const o = []; for (let i = 0; i <= 18; i++) { const u = i / 18; o.push([r * u, -h / 2 - b1 * (1 - u * u)]); } for (let i = 18; i >= 0; i--) { const u = i / 18; o.push([r * u, h / 2 + b2 * (1 - u * u)]); } return torna(o, 96, false); };
+    mesh(chamferCyl(3.7, 0.3, 0.1, 128), M.blackSteel).position.y = -0.74;
+    S.by = group(); hal(1.75, 2.7, 0.36, M.chrome, S.by, -0.3); hal(1.8, 2.45, 0.3, M.brushed, S.by, 0.0); for (let i = 0; i < 3; i++) { const b = mesh(extrudeShape((() => { const s = new THREE.Shape(); s.absarc(0, 0, 2.95, 0, 0.7, false); s.absarc(0, 0, 2.6, 0.7, 0, true); return s; })(), 0.16, { bevel: 0.03 }), M.chrome, S.by); b.rotation.set(-Math.PI / 2, 0, i * TAU / 3); b.position.y = -0.4; }
+    const kat = [[0.55, 0x9fd6ff, 0.12, 0.3, M.gold], [1.25, 0xc7a6ff, 0.28, 0.2, M.anoRed], [2.95, 0xffc79a, 0.2, 0.3, M.anoTeal], [3.65, 0x8f7bff, 0.1, 0.45, M.gold]];
+    kat.forEach(([y, c, b1, b2, mt], i) => { const g = group(); g.position.y = y; hal(1.78, 2.38, 0.42, mt, g); const q = mesh(mercek(1.8, b1, b2, 0.12), camM(c, 0.03), g); q.castShadow = false; S.c.push(g); });
+    // iris birimi
+    S.ir = group(); S.ir.position.y = 2.1; hal(1.78, 2.4, 0.62, M.blackSteel, S.ir); const ws = new THREE.Shape(), RA = 1.02; ws.absarc(RA, 0, RA + 0.33, Math.PI * 1.04, Math.PI * 0.02, true); ws.absarc(RA, 0, RA - 0.33, Math.PI * 0.02, Math.PI * 1.04, false); const wg = extrudeShape(ws, 0.02, { bevel: 0 }); for (let i = 0; i < NW; i++) { const a = i * TAU / NW, h = group(S.ir), k = group(h); h.rotation.x = -Math.PI / 2; k.position.set(RW * Math.cos(a), RW * Math.sin(a), i * 0.006); k.userData.a = a; const q = mesh(wg, i % 2 ? renk(M.gunmetal, 0xf0c060, { metalness: 0.5, roughness: 0.4 }) : renk(M.gunmetal, 0xc8902f, { metalness: 0.5, roughness: 0.4 }), k); S.w.push(k); }
+    // gövde kovanı: yukarıdan geçer
+    S.gv = group(); S.gv.position.y = 2.1; mesh(torna([[2.44, -2.05], [2.95, -2.05], [3.0, -2.0], [3.0, -0.95], [2.8, -0.85], [2.8, 1.35], [2.95, 1.45], [2.95, 2.0], [2.9, 2.05], [2.44, 2.05], [2.44, -2.05]], 160), cift(renk(M.blackSteel, 0x23262c)), S.gv); for (let i = 0; i < 11; i++) { const a = -0.9 + i * 0.18; mesh(roundBox(0.035, i % 5 === 0 ? 0.4 : 0.22, 0.03, 0.01), i % 5 === 0 ? M.plYellow : M.plWhite, S.gv).position.set(3.0 * Math.sin(a), -1.45, 3.0 * Math.cos(a)); S.gv.children[S.gv.children.length - 1].rotation.y = a; }
+    S.nh = group(); S.nh.position.y = 2.36; hal(2.82, 3.12, 2.0, renk(M.rubber, 0x2a2d33), S.nh); for (let i = 0; i < 60; i++) { const a = i * TAU / 60, k = mesh(roundBox(0.17, 1.6, 0.14, 0.05, 2), M.rubber, S.nh); k.position.set(3.13 * Math.sin(a), 0, 3.13 * Math.cos(a)); k.rotation.y = a; } hal(2.82, 3.16, 0.12, M.anoRed, S.nh, -0.98, 0.03); mesh(roundBox(0.09, 0.5, 0.06, 0.02), M.plWhite, S.nh).position.set(0, -0.6, 3.22);
+    S.on = group(); S.on.position.y = 4.35; hal(1.95, 2.95, 0.4, renk(M.blackSteel, 0x2b2f36), S.on); hal(1.95, 2.1, 0.44, M.gold, S.on, 0.02, 0.03); const oc = mesh(mercek(2.0, 0.05, 0.5, 0.1), camM(0x7a5cff, 0.07), S.on); oc.castShadow = false; oc.position.y = -0.05;
+    mo.ekle(S.by, 0.3, 1.0, [0, 6, 0], { sp: 1.5, ses: 'agir', f: 1.2 }); mo.ekle(S.c[0], 1.4, 2.1, [0, 5.5, 0], { ses: 'cit', f: 1.1 }); mo.ekle(S.c[1], 2.4, 3.1, [0, 5.5, 0], { ses: 'cit', f: 1.2 }); mo.ekle(S.ir, 3.4, 4.1, [0, 5.5, 0], { sp: 2, ses: 'klak' }); mo.ekle(S.c[2], 4.4, 5.05, [0, 5.5, 0], { ses: 'cit', f: 1.3 }); mo.ekle(S.c[3], 5.3, 5.95, [0, 5.5, 0], { ses: 'cit', f: 1.4 });
+    mo.ekle(S.gv, 6.2, 7.2, [0, 7, 0], { ses: 'agir', f: 1.0 }); mo.ekle(S.nh, 7.4, 8.15, [0, 5.5, 0], { sp: 2, ses: 'plastik', f: 0.8 }); mo.ekle(S.on, 8.3, 9.4, [0, 5, 0], { sp: -9, vida: 0.5, ses: 'klak', f: 1.2 });
+  },
+  update(t) { mo.guncelle(t); const k = aciklik(t); S.w.forEach(w => { w.rotation.z = w.userData.a + Math.PI * 0.5 + 0.62 + (1.02 - 1.5 * k) - 0.35; }); if (t > 8.2) S.nh.rotation.y = netlik(t); },
+  sfx() { return { dur: DUR, ev: [...mo.sesler(), { t: 8.75, type: 'turn', d: 0.6, g: 0.7 }, ...tikler(t => { let s = 0; const n = 40; if (t < RUN) return 0; for (let i = 0; i < n; i++) s += Math.abs(netlik(RUN + (t - RUN) * (i + 1) / n) - netlik(RUN + (t - RUN) * i / n)); return s; }, RUN, DUR, TAU / 36, t => ({ t, type: 'tick', g: 0.5, f: 1.3 })), ...[0, 0.9, 1.8, 2.7].map((x, i) => ({ t: RUN + x + 0.1, type: i % 2 ? 'kesis' : 'slide', d: 0.8, g: i % 2 ? 0.4 : 0.8, f: 1.2 })), { t: RUN + 3.6, type: 'snap', g: 0.8 }, { t: RUN + 3.65, type: 'chime', g: 0.4 }], beds: [{ kind: 'room', a: 0, b: DUR }] }; },
+};

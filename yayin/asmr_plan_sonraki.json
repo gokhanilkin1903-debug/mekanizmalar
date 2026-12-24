@@ -1,0 +1,149 @@
+{
+ "_not": "25 Ocak 2027'den sonrası için hazırlanan ASMR videoları. HENÜZ TAKVİMDE DEĞİL: yayınlamak için 'sira' içeriği asmr_plan.json'daki 'sira' sonuna eklenir.",
+ "sira": [
+  {
+   "ad": "resim",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_resim.mp4",
+    "en": "videolar/asmr/asmr_resim.mp4"
+   },
+   "tr": {
+    "baslik": "300 domino devrilince gizli resim çıkıyor 😮",
+    "aciklama": "Hepsi bembeyaz görünüyor, çünkü renkler arkalarında saklı. Tek bir bilye 300 dominoyu deviriyor. Gerçek fizik simülasyonu. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "300 dominoes hide a secret picture 😮",
+    "aciklama": "They all look white because the colors are hidden on the back. One marble knocks down all 300. Real physics simulation. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "kare",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_kare.mp4",
+    "en": "videolar/asmr/asmr_kare.mp4"
+   },
+   "tr": {
+    "baslik": "Bu üçgen kare delik açabiliyor 🤯",
+    "aciklama": "Reuleaux üçgeninin genişliği her yönde aynı. Bu yüzden karenin içinde dönerken dört kenara da hep değiyor; kare delik açan matkapların sırrı bu. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "This triangle can drill a square hole 🤯",
+    "aciklama": "A Reuleaux triangle has the same width in every direction, so it always touches all four sides as it turns. That's the secret of square-hole drill bits. 🔁 Let it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "gorunmez",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_gorunmez.mp4",
+    "en": "videolar/asmr/asmr_gorunmez.mp4"
+   },
+   "tr": {
+    "baslik": "Dikiş çizgisi nerede? 😳 Hassas metal işçiliği",
+    "aciklama": "Beş parça yuvasına süzülüyor ve kenarları kayboluyor. Gerçekte bu, tel erozyonla milimetrenin binde birkaçı hassasiyetle kesilerek yapılır. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "Where did the seam go? 😳 Precision metal",
+    "aciklama": "Five parts glide into place and their edges disappear. In real life this is done with wire EDM, cut to within a few thousandths of a millimeter. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "cubuk",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_cubuk.mp4",
+    "en": "videolar/asmr/asmr_cubuk.mp4"
+   },
+   "tr": {
+    "baslik": "120 tahta çubuk, tek dokunuş 💥",
+    "aciklama": "Çubuklar birbirine geçirilip gerdiriliyor. Ucu bırakılınca gerginlik dalga gibi ilerliyor ve hepsi havalanıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "120 wooden sticks, one touch 💥",
+    "aciklama": "The sticks are woven together under tension. Release one end, and the energy races down the line and launches them all. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "duzdaire",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_duzdaire.mp4",
+    "en": "videolar/asmr/asmr_duzdaire.mp4"
+   },
+   "tr": {
+    "baslik": "Bu bilyeler daire çizmiyor! 👀 Dikkatli bak",
+    "aciklama": "Tek bir bilyeyi takip et: yalnızca düz gidip geliyor. Sekizi birlikte dönen bir çember gibi görünüyor. 800 yıllık Tûsî çifti. 🔁 Döngüde izle"
+   },
+   "en": {
+    "baslik": "These marbles are NOT moving in a circle 👀",
+    "aciklama": "Follow just one marble: it only moves in a straight line. Together, all eight look like a rolling circle. This is the 800-year-old Tusi couple. 🔁 Let it loop"
+   }
+  },
+  {
+   "ad": "kasa",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_kasa.mp4",
+    "en": "videolar/asmr/asmr_kasa.mp4"
+   },
+   "tr": {
+    "baslik": "Kasa kapısı nasıl kilitlenir? 🔐 Sesi aç",
+    "aciklama": "Çerçeve, kapak, 8 sürgü, 8 pinyon, büyük çark ve dümen. Dümen dönünce 8 sürgü aynı anda dışarı çıkıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "How does a vault door lock? 🔐 Sound on",
+    "aciklama": "Frame, door, 8 bolts, 8 pinions, one big gear and the wheel. Turn the wheel, and all 8 bolts shoot out at once. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "miknatis",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_miknatis.mp4",
+    "en": "videolar/asmr/asmr_miknatis.mp4"
+   },
+   "tr": {
+    "baslik": "Her mıknatısta daha hızlı ⚡ Sonunda ne oluyor?",
+    "aciklama": "Mıknatıs bilyeyi çekiyor, çarpma karşıya geçiyor ve uçtaki bilye daha hızlı fırlıyor. Altı duraktan sonra kutu kulesi bekliyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "Faster at every magnet ⚡ Wait for the end",
+    "aciklama": "The magnet pulls the ball in, the impact passes through, and the last ball leaves even faster. After six stages, a tower of cans is waiting. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "schmidt",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_schmidt.mp4",
+    "en": "videolar/asmr/asmr_schmidt.mp4"
+   },
+   "tr": {
+    "baslik": "Mil kayıyor ama dönüş hiç bozulmuyor 😵‍💫",
+    "aciklama": "Üç disk ve on iki kol: çıkış mili yukarı aşağı gezerken bile giriş mili ile aynı hızda dönüyor. Adı Schmidt kavraması. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "The shaft moves, but the spin never breaks 😵‍💫",
+    "aciklama": "Three discs and twelve links: even while the output shaft slides up and down, it spins at exactly the same speed. It's called a Schmidt coupling. 🔁 Let it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "mercek",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_mercek.mp4",
+    "en": "videolar/asmr/asmr_mercek.mp4"
+   },
+   "tr": {
+    "baslik": "Kamera merceğinin içinde neler var? 📷",
+    "aciklama": "Bayonet, dört cam eleman, iris, gövde, netlik halkası ve ön cam. Son parça vidalanınca iris açılıp kapanıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "What's inside a camera lens? 📷",
+    "aciklama": "Mount, four glass elements, iris, barrel, focus ring and front glass. Once the last part screws in, the iris opens and closes. 🔊 Sound on"
+   }
+  }
+ ]
+}

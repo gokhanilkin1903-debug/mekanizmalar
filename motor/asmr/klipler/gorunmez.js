@@ -1,0 +1,20 @@
+// Montaj 11 — Görünmez ek yeri: hassas kesilmiş metal parçalar yuvasına süzülür ve dikiş çizgisi kaybolur.
+import { THREE, TAU, chamferCyl, extrudeShape, gearShape, ss, s5, clamp, lerp } from '../studio.js';
+import { TEMA, orb, yatik, cokgen, yildizS, renk, V2 } from '../parca.js';
+const DUR = 14, W = 3.5, H = 5.0, KAL = 1.9, S = { p: [] };
+const kalp = () => { const p = []; for (let i = 0; i < 90; i++) { const t = i / 90 * TAU; p.push([0.078 * 16 * Math.sin(t) ** 3, 0.078 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) + 0.15]); } return p.reverse(); };
+const alti = r => [...Array(6).keys()].map(i => [r * Math.cos(i * TAU / 6 + TAU / 12), r * Math.sin(i * TAU / 6 + TAU / 12)]);
+const PR = [{ x: -1.6, y: 2.75, n: () => gearShape(12, 0.2, { hole: 0 }).getPoints(1).map(v => [v.x, v.y]), ad: 'gear' }, { x: 1.6, y: 2.75, n: () => yildizS(1.4, 0.48).getPoints(1).map(v => [v.x, v.y]) }, { x: -1.6, y: -0.1, n: () => alti(1.25) }, { x: 1.6, y: -0.1, n: kalp }, { x: 0, y: -3.05, n: () => gearShape(20, 0.17, { hole: 0 }).getPoints(1).map(v => [v.x, v.y]) }];
+const BAS = i => 0.5 + i * 1.75, IN = 0.75, SUZ = 1.35, POP = 11.0;
+export default {
+  dur: DUR, fps: 30, fov: 26, motionBlur: 2, floorY: -1.7, ...TEMA.lacivert, arka: 0.55, on: 0.9, exposure: 0.95,
+  light: { key: 2.2, keyPos: [7, 9, 5], shadowR: 9 }, dof: { aperture: 0.0002, maxblur: 0.004 },
+  cam: t => orb({ tg: [[0, [-0.3, 0.6, -1.4]], [4, [0, 0.4, -0.8]], [8.6, [0, 0.2, 0.3]], [DUR, [0, 0.1, 0]]], az: [[0, 0.5], [8.6, -0.2], [DUR, -0.55]], el: [[0, 0.78], [8.6, 0.95], [DUR, 0.8]], d: [[0, 36], [8.6, 40], [DUR, 45]] }, t),
+  build(ctx) {
+    const { mesh, group, M } = ctx, g = yatik(ctx), s = new THREE.Shape([V2(-W, -H), V2(W, -H), V2(W, H), V2(-W, H)]), met = M.brushed.clone(); met.color.set(0xa3acb8); met.roughness = 0.42;
+    PR.forEach((q, i) => { const pt = q.n().map(([a, b]) => [a + q.x, b + q.y]), saat = THREE.ShapeUtils.area(pt.map(p => V2(...p))) < 0 ? pt : [...pt].reverse(); s.holes.push(new THREE.Path(saat.map(p => V2(...p)))); const k = group(g), m = mesh(extrudeShape(cokgen([...saat].reverse()), KAL, { bevel: 0 }), [met, renk(M.plWhite, 0xff8a1f, { clearcoat: 0.2, roughness: 0.6 })], k); S.p.push(k); });
+    mesh(extrudeShape(s, KAL, { bevel: 0 }), [met, renk(M.gunmetal, 0x6b7480, { metalness: 0.6, roughness: 0.5 })], g); const al = mesh(extrudeShape(new THREE.Shape([V2(-W - 0.35, -H - 0.35), V2(W + 0.35, -H - 0.35), V2(W + 0.35, H + 0.35), V2(-W - 0.35, H + 0.35)]), 0.3, { bevel: 0.08 }), M.blackSteel, g); al.position.z = -KAL / 2 - 0.4; for (const a of [-1, 1]) for (const b of [-1, 1]) mesh(chamferCyl(0.28, 0.3, 0.05, 32, 'z'), M.gold, g).position.set(a * (W - 0.4), b * (H - 0.4), -KAL / 2 - 0.12);
+  },
+  update(t) { S.p.forEach((k, i) => { const b = BAS(i), u = clamp((t - b) / IN), v = clamp((t - b - IN) / SUZ), e = (1 - s5(u)); k.visible = t > b - 0.03; let z = KAL * 0.93 + 5 * e; const hav = v < 1 ? KAL * 0.93 * (1 - (0.12 * v + 0.88 * ss(v) ** 1.25)) : 0; z = u < 1 ? z : hav; const po = t - POP - i * 0.12; if (po > 0) z = 1.15 * (ss(po / 0.8) - ss((po - 1.25) / 0.85)); k.children[0].castShadow = z > 0.03; k.position.set((1 - s5(u)) * (PR[i].x < 0 ? -1.5 : 1.5), 0, z); }); },
+  sfx() { const ev = [], P = [1, 1.125, 1.25, 1.5, 1.667]; PR.forEach((q, i) => { const b = BAS(i), p = q.x / 4; ev.push({ t: b, type: 'whoosh', d: IN, g: 0.45, p }, { t: b + IN, type: 'tick', g: 0.9, f: 0.8, p }, { t: b + IN, type: 'clack', g: 0.35, f: 1.4, p }, { t: b + IN + 0.05, type: 'slide', d: SUZ, g: 1.3, p }, { t: b + IN + SUZ * 0.97, type: 'thud', g: 0.9, f: 1.1, p }, { t: b + IN + SUZ * 0.97, type: 'cam', g: 0.3, f: P[i] * 0.75, p }, { t: POP + i * 0.12, type: 'puf', g: 0.4, p }, { t: POP + i * 0.12, type: 'slide', d: 0.8, g: 0.8, p }, { t: POP + 1.25 + i * 0.12, type: 'slide', d: 0.8, g: 0.8, p }, { t: POP + 2.08 + i * 0.12, type: 'clack', g: 0.6, f: 0.9 + 0.08 * i, p }, { t: POP + 2.08 + i * 0.12, type: 'cam', g: 0.25, f: P[i] * 0.75, p }); }); return { dur: DUR, ev, beds: [{ kind: 'room', a: 0, b: DUR }], wet: 0.28 }; },
+};
