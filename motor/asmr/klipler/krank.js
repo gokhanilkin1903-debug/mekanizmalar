@@ -1,0 +1,26 @@
+// Döngü 21 — Altı silindirli motor: tek krank mili, altı piston; ateşleme sırası 1-5-3-6-2-4.
+import { THREE, TAU, chamferCyl, roundBox, extrudeShape, boltGeo, mod } from '../studio.js';
+import { TEMA, orb, torna, renk, kolShape, cift } from '../parca.js';
+const NC = 6, AR = 1.42, RK = 0.72, LB = 2.5, PER = 1.5, FZ = [0, 2, 1, 1, 2, 0].map(k => k * TAU / 3), SIRA = [0, 4, 2, 5, 1, 3], S = { p: [], b: [], a: [] }, X = i => (i - 2.5) * AR;
+export default {
+  dur: 6, tekrar: 2, fps: 30, wrap: true, fov: 26, motionBlur: 4, floorY: -2.5, ...TEMA.komur, arka: 0.9, exposure: 1.0,
+  light: { key: 2.6, keyPos: [-5, 12, 11], target: [0, 1, 0], shadowR: 9 }, dof: { aperture: 0.0002, maxblur: 0.004 }, bloom: { strength: 0.32, radius: 0.6, threshold: 0.9 },
+  cam(t) { const u = t / 6 * TAU; return orb({ tg: [0, 0.9, 0], az: 0.62 + 0.12 * Math.sin(u), el: 0.28 + 0.05 * Math.cos(u), d: 44 }, t); },
+  build(ctx) {
+    const { mesh, group, M } = ctx, zy = (q, s = 80) => { const g = torna(q, s); g.rotateZ(-Math.PI / 2); return g; };
+    S.k = group(); for (let i = 0; i <= NC; i++) mesh(chamferCyl(0.36, 0.42, 0.04, 56, 'x'), M.chrome, S.k).position.x = (i - 3) * AR; mesh(chamferCyl(0.3, 1.2, 0.04, 48, 'x'), M.chrome, S.k).position.x = -3 * AR - 0.7; mesh(chamferCyl(0.3, 1.0, 0.04, 48, 'x'), M.chrome, S.k).position.x = 3 * AR + 0.6;
+    for (let i = 0; i < NC; i++) { const g = group(S.k); g.position.x = X(i); g.rotation.x = FZ[i]; mesh(chamferCyl(0.33, 0.62, 0.03, 48, 'x'), M.chrome, g).position.y = RK; for (const s of [-1, 1]) { const sh = new THREE.Shape(); sh.absarc(0, RK, 0.45, 0, Math.PI, false); sh.lineTo(-0.55, 0); sh.absarc(0, -0.1, 1.05, Math.PI * 1.12, Math.PI * 1.88, false); sh.lineTo(0.55, 0); sh.closePath(); const w = mesh(extrudeShape(sh, 0.18, { bevel: 0.03, curve: 30 }), M.gunmetal, g); w.rotation.y = Math.PI / 2; w.position.x = s * 0.4; } }
+    S.v = group(S.k); S.v.position.x = 3 * AR + 0.85; mesh(chamferCyl(1.7, 0.4, 0.06, 128, 'x'), M.brushed, S.v); for (let i = 0; i < 8; i++) { const a = i * TAU / 8; mesh(chamferCyl(0.13, 0.44, 0.02, 24, 'x'), i ? M.gold : M.emissiveRed, S.v).position.set(0, 1.2 * Math.cos(a), 1.2 * Math.sin(a)); } for (let i = 0; i < 60; i++) { const a = i * TAU / 60, d = mesh(roundBox(0.3, 0.12, 0.1, 0.02), M.brushed, S.v); d.rotation.x = a; d.position.set(0, 1.73 * Math.cos(a), 1.73 * Math.sin(a)); }
+    const pi = torna([[0, 0.42], [0.5, 0.42], [0.55, 0.37], [0.55, 0.3], [0.52, 0.29], [0.52, 0.24], [0.55, 0.23], [0.55, 0.15], [0.52, 0.14], [0.52, 0.09], [0.55, 0.08], [0.55, -0.45], [0.46, -0.45], [0.46, 0.1], [0, 0.1]], 72), bi = extrudeShape(kolShape(LB, 0.5, 0.28, 0.335, 0.13, 0.55), 0.3, { bevel: 0.04, curve: 30 });
+    for (let i = 0; i < NC; i++) { const p = group(); p.position.x = X(i); mesh(pi, cift(M.brushed), p); mesh(chamferCyl(0.12, 0.98, 0.02, 24, 'x'), M.chrome, p); const e = new THREE.MeshStandardMaterial({ color: 0x3a3d44, emissive: 0xff7a1c, emissiveIntensity: 0, roughness: 0.5, metalness: 0.6 }); mesh(chamferCyl(0.44, 0.05, 0.01, 56), e, p).position.y = 0.43; S.p.push(p); S.a.push(e); const b = group(); const k = mesh(bi, i % 2 ? M.anoBlue : M.anoRed, b); k.rotation.set(0, Math.PI / 2, 0); k.rotation.order = 'YXZ'; b.position.x = X(i); S.b.push(b);
+      // yarım kesit gömlek
+      const c = new THREE.LatheGeometry([[0.58, 0], [0.68, 0], [0.68, 2.5], [0.58, 2.5], [0.58, 0]].map(q => new THREE.Vector2(...q)), 60, Math.PI * 0.5, Math.PI); const m = mesh(c, cift(renk(M.anoTeal, 0x3fb8c4))); m.position.set(X(i), 1.4, 0); mesh(chamferCyl(0.09, 0.7, 0.02, 24), M.plWhite).position.set(X(i), 4.45, 0); mesh(chamferCyl(0.14, 0.2, 0.03, 6), M.chrome).position.set(X(i), 4.2, 0); }
+    mesh(roundBox(NC * AR + 0.3, 0.3, 1.9, 0.08), M.gunmetal).position.set(0, 4.05, 0); mesh(roundBox(NC * AR + 0.3, 2.6, 0.35, 0.08), M.gunmetal).position.set(0, 2.65, -0.95); mesh(roundBox(NC * AR + 2.4, 0.35, 3.4, 0.14), renk(M.concrete, 0x5b606b)).position.y = -2.3; for (const x of [-3, 3]) { mesh(roundBox(0.36, 2.0, 0.9, 0.08), M.gunmetal).position.set(x * AR, -1.25, 0); mesh(zy([[0.37, -0.2], [0.62, -0.2], [0.62, 0.2], [0.37, 0.2], [0.37, -0.2]]), M.gold).position.set(x * AR, 0, 0); mesh(roundBox(0.36, 6.0, 0.35, 0.06), M.gunmetal).position.set(x * AR, 0.85, -1.1); }
+  },
+  update(t) {
+    const th = t / PER * TAU; S.k.rotation.x = th; for (let i = 0; i < NC; i++) { const a = th + FZ[i], y = RK * Math.cos(a), z = RK * Math.sin(a), py = y + Math.sqrt(LB * LB - z * z); S.p[i].position.y = py; const b = S.b[i]; b.position.set(X(i), y, z); b.children[0].position.set(0, 0, 0); const f = Math.atan2(-z, py - y); b.rotation.x = f; b.children[0].rotation.set(0, Math.PI / 2, Math.PI / 2);
+      const k = SIRA.indexOf(i), u = mod(t - k * PER / 3 - OF, 2 * PER); S.a[i].emissiveIntensity = 5 * Math.exp(-u / 0.1); }
+  },
+  sfx() { const ev = []; for (let j = 0; j < 12; j++) { const t = mod(j * PER / 3 + OF, 6), i = SIRA[j % 6], p = (i - 2.5) * 0.2; ev.push({ t, type: 'knock', g: 0.8, f: 0.6 + 0.03 * i, p }, { t, type: 'thud', g: 0.6, f: 1 + 0.05 * i, p }, { t: mod(t + 0.12, 6), type: 'tick', g: 0.35, f: 0.9, p }, { t: mod(t + 0.05, 6), type: 'puf', g: 0.12, p }); } return { dur: 6, loop: true, bed: 'whir', ev }; },
+};
+const OF = 0; // 1. silindir t=0'da üst ölü noktada

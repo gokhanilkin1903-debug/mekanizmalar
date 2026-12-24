@@ -432,6 +432,150 @@
     "baslik": "Why do car wheels spin at different speeds? 🚗",
     "aciklama": "In a turn, the outer wheel travels farther. The differential allows for that: at the end one wheel stops, and the other spins twice as fast. 🔊 Sound on"
    }
+  },
+  {
+   "ad": "zikzak",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_zikzak.mp4",
+    "en": "videolar/asmr/asmr_zikzak.mp4"
+   },
+   "tr": {
+    "baslik": "12 bilye gökkuşağı gibi dizilecek mi? 🌈",
+    "aciklama": "Bilyeler altı rampadan zikzak çizerek iniyor. Her duvara çarpış bir nota çalıyor. Gerçek fizik simülasyonu. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "Will 12 marbles line up like a rainbow? 🌈",
+    "aciklama": "The marbles zigzag down six ramps and every wall they hit plays a note. Real physics simulation. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "sekiz",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_sekiz.mp4",
+    "en": "videolar/asmr/asmr_sekiz.mp4"
+   },
+   "tr": {
+    "baslik": "17 bilye aynı kavşaktan geçiyor, hiç çarpışmıyor 😮",
+    "aciklama": "Bilyeler sekiz çizen bir yolda akıyor ve kavşakta sırayla birbirinin arasından geçiyor. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "17 balls, one crossing, zero crashes 😮",
+    "aciklama": "The balls flow around a figure eight and slip between each other at the crossing. 🔁 Watch it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "fener",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_fener.mp4",
+    "en": "videolar/asmr/asmr_fener.mp4"
+   },
+   "tr": {
+    "baslik": "El fenerinin içinde ne var? 🔦 Işığı bekle",
+    "aciklama": "Yay, üç pil, LED, reflektör, mercek ve başlık sırayla yerine oturuyor. Sonra düğmeye basılıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "What's inside a flashlight? 🔦 Wait for the light",
+    "aciklama": "Spring, three batteries, LED, reflector, lens and head drop into place one by one. Then comes the click. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "kitaplik",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_kitaplik.mp4",
+    "en": "videolar/asmr/asmr_kitaplik.mp4"
+   },
+   "tr": {
+    "baslik": "45 kitap raf raf devriliyor 📚 Zili bekle",
+    "aciklama": "Her rafın sonundaki bilye bir alt rafa yuvarlanıp devrilmeyi sürdürüyor. Gerçek fizik simülasyonu. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "45 books fall shelf by shelf 📚 Wait for the bell",
+    "aciklama": "The ball at the end of each shelf rolls down and keeps the chain going. Real physics simulation. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "krank",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_krank.mp4",
+    "en": "videolar/asmr/asmr_krank.mp4"
+   },
+   "tr": {
+    "baslik": "Altı silindirli motorun kalbi böyle atıyor ❤️‍🔥",
+    "aciklama": "Pistonlar yukarı aşağı gidiyor, krank mili bunu dönüşe çeviriyor. Pistonlar ikişer ikişer birlikte hareket ediyor. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "The heartbeat of a six-cylinder engine ❤️‍🔥",
+    "aciklama": "The pistons go up and down and the crankshaft turns that into rotation. They move in matching pairs. 🔁 Watch it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "robot",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_robot.mp4",
+    "en": "videolar/asmr/asmr_robot.mp4"
+   },
+   "tr": {
+    "baslik": "Bu robot kurulunca ne yapacak? 🤖",
+    "aciklama": "Ayaklar, gövde, çarklar, kollar, kafa ve anten yerine oturuyor. Anahtar çevrilince gözleri yanıyor ve yürümeye başlıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "What will this robot do when you wind it up? 🤖",
+    "aciklama": "Feet, body, gears, arms, head and antenna snap into place. Turn the key and its eyes light up as it starts walking. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "lazer",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_lazer.mp4",
+    "en": "videolar/asmr/asmr_lazer.mp4"
+   },
+   "tr": {
+    "baslik": "Tek lazer, 8 ayna, 7 renk 🌈 Sonu bekle",
+    "aciklama": "Işın değdiği aynayı çeviriyor ve bir sonrakine sıçrıyor. Sonda prizmadan yedi renk çıkıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "One laser, 8 mirrors, 7 colors 🌈 Wait for the end",
+    "aciklama": "The beam turns each mirror it hits and jumps to the next one. At the end, seven colors come out of the prism. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "kremayer",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_kremayer.mp4",
+    "en": "videolar/asmr/asmr_kremayer.mp4"
+   },
+   "tr": {
+    "baslik": "Yarım dişli çark ne işe yarar? 🤔",
+    "aciklama": "Çark hep aynı yöne dönüyor ama çerçeve bir yukarı bir aşağı gidiyor. Sırrı, dişlerin yalnızca bir yarıda olması. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "Why would a gear have only half its teeth? 🤔",
+    "aciklama": "The gear always turns the same way, yet the frame goes up and down. The trick is having teeth on one side only. 🔁 Watch it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "hoparlor",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_hoparlor.mp4",
+    "en": "videolar/asmr/asmr_hoparlor.mp4"
+   },
+   "tr": {
+    "baslik": "Hoparlörün içi 🔊 Ritim başlayınca ne olacak?",
+    "aciklama": "Mıknatıs, ses bobini, koni ve toz kapağı sırayla yerine oturuyor. Sonra ritim başlıyor ve bilyeler zıplıyor. 🎧 Sesi aç"
+   },
+   "en": {
+    "baslik": "Inside a speaker 🔊 What happens when the beat drops?",
+    "aciklama": "Magnet, voice coil, cone and dust cap drop into place one by one. Then the beat starts and the marbles jump. 🎧 Sound on"
+   }
   }
  ]
 }
