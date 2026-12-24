@@ -576,6 +576,150 @@
     "baslik": "Inside a speaker 🔊 What happens when the beat drops?",
     "aciklama": "Magnet, voice coil, cone and dust cap drop into place one by one. Then the beat starts and the marbles jump. 🎧 Sound on"
    }
+  },
+  {
+   "ad": "fitil",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_fitil.mp4",
+    "en": "videolar/asmr/asmr_fitil.mp4"
+   },
+   "tr": {
+    "baslik": "Tek kıvılcım 9 roketi ateşlerse 🎆",
+    "aciklama": "Kıvılcım fitilde ilerliyor, roketleri sırayla ateşliyor. En büyüğü en sonda. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "One spark, one fuse, 9 rockets 🎆",
+    "aciklama": "The spark runs along the fuse and lights the rockets one by one. The biggest one comes last. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "nautilus",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_nautilus.mp4",
+    "en": "videolar/asmr/asmr_nautilus.mp4"
+   },
+   "tr": {
+    "baslik": "Deniz kabuğu şeklinde dişli olur mu? 🐚",
+    "aciklama": "Üç spiral dişli hiç kopmadan dönüyor. Ortadaki sabit hızda, diğer ikisi bir hızlanıp bir yavaşlıyor. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "Gears shaped like seashells? 🐚",
+    "aciklama": "Three spiral gears turn without ever losing contact. The middle one keeps a steady speed while the other two speed up and slow down. 🔁 Watch it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "muzikkutusu",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_muzikkutusu.mp4",
+    "en": "videolar/asmr/asmr_muzikkutusu.mp4"
+   },
+   "tr": {
+    "baslik": "Müzik kutusu melodiyi nasıl çalar? 🎶",
+    "aciklama": "Silindirdeki her pim çelik tarağın bir dişini kaldırıp bırakıyor. Kol dönünce tanıdık bir melodi başlıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "How does a music box play a tune? 🎶",
+    "aciklama": "Every pin on the cylinder lifts and releases one tooth of the steel comb. Turn the crank and you'll know the tune. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "kovalar",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_kovalar.mp4",
+    "en": "videolar/asmr/asmr_kovalar.mp4"
+   },
+   "tr": {
+    "baslik": "90 bilye beş kovadan geçerse 🪣 Kaçı vazoya düşer?",
+    "aciklama": "Dolan kova devriliyor ve altındakini dolduruyor. Gerçek fizik simülasyonu, birkaçı kaçıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "90 marbles through five buckets 🪣 How many make it?",
+    "aciklama": "Each full bucket tips over and fills the one below. Real physics simulation, so a few escape. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "iskoc",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_iskoc.mp4",
+    "en": "videolar/asmr/asmr_iskoc.mp4"
+   },
+   "tr": {
+    "baslik": "Tek pim dört pistonu birden nasıl sürer? 🤯",
+    "aciklama": "Dönen pim iki yarıklı kızağı ileri geri itiyor. Adı İskoç kızağı. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "How does one pin drive four pistons? 🤯",
+    "aciklama": "The spinning pin pushes two slotted sliders back and forth. It's called a Scotch yoke. 🔁 Watch it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "tren",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_tren.mp4",
+    "en": "videolar/asmr/asmr_tren.mp4"
+   },
+   "tr": {
+    "baslik": "Lokomotif parça parça kuruluyor 🚂 Düdüğü bekle",
+    "aciklama": "Şasi, tekerler, kazan, kabin, baca ve biyel kolu yerine oturuyor. Sonra düdük çalıyor ve tren yola çıkıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "Building a locomotive piece by piece 🚂 Wait for it",
+    "aciklama": "Frame, wheels, boiler, cab, chimney and side rods snap into place. Then the whistle blows and off it goes. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "tahterevalli",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_tahterevalli.mp4",
+    "en": "videolar/asmr/asmr_tahterevalli.mp4"
+   },
+   "tr": {
+    "baslik": "Bir bilye 11 tahterevalliyi sırayla ateşliyor 🤩",
+    "aciklama": "Her bilye düştüğü tahterevallinin öbür ucundakini havaya fırlatıyor. Sarmal boyunca aşağıya kadar sürüyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "One marble sets off 11 seesaws in a row 🤩",
+    "aciklama": "Each marble lands on a seesaw and launches the next one, all the way down the spiral. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "arsimet",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_arsimet.mp4",
+    "en": "videolar/asmr/asmr_arsimet.mp4"
+   },
+   "tr": {
+    "baslik": "Bilyeler dönen vidayla yokuş yukarı çıkıyor 🌀",
+    "aciklama": "Arşimet vidası dönerken bilyeleri kat kat yukarı taşıyor. Tepeden düşen bilye raydan başa dönüyor. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "A spinning screw carries marbles uphill 🌀",
+    "aciklama": "As the Archimedes screw turns, the marbles climb step by step. At the top they roll back down the rail. 🔁 Watch it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "degirmen",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_degirmen.mp4",
+    "en": "videolar/asmr/asmr_degirmen.mp4"
+   },
+   "tr": {
+    "baslik": "Kahve değirmeninin içi ☕ Çekmecede ne var?",
+    "aciklama": "Gövde, bıçak, hazne ve kol yerine oturuyor. Çekirdekler dökülüyor, kol dönüyor, çekmece kahveyle doluyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "Inside a coffee grinder ☕ What's in the drawer?",
+    "aciklama": "Body, burr, hopper and crank drop into place. The beans pour in, the crank turns and the drawer fills with coffee. 🔊 Sound on"
+   }
   }
  ]
 }
