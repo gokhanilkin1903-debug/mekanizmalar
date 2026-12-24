@@ -288,6 +288,150 @@
     "baslik": "The secret inside CNC machines: the ball screw 🔩",
     "aciklama": "There are 30 small balls between the screw and the nut. With so little friction, the table moves with extreme precision. 🔊 Sound on"
    }
+  },
+  {
+   "ad": "cicek",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_cicek.mp4",
+    "en": "videolar/asmr/asmr_cicek.mp4"
+   },
+   "tr": {
+    "baslik": "Tek bilye, 180 domino ve bir çiçek 🌸",
+    "aciklama": "Ortaya düşen bilye beyaz dominoları dışa doğru deviriyor ve arkalarındaki renkler açılıyor. Gerçek fizik simülasyonu. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "One marble, 180 dominoes and a flower 🌸",
+    "aciklama": "A marble drops in the center and pushes the white dominoes outward, revealing the colors on their backs. Real physics simulation. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "burgu",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_burgu.mp4",
+    "en": "videolar/asmr/asmr_burgu.mp4"
+   },
+   "tr": {
+    "baslik": "Dişler hiç durmadan yukarı tırmanıyor gibi 😵‍💫",
+    "aciklama": "Aslında hiçbir şey yükselmiyor. Dört helis dişli yalnızca dönüyor, gerisi göz yanılması. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "These gears look like they climb forever 😵‍💫",
+    "aciklama": "Nothing is actually moving up. Four helical gears are just spinning, and your eyes do the rest. 🔁 Let it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "kup",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_kup.mp4",
+    "en": "videolar/asmr/asmr_kup.mp4"
+   },
+   "tr": {
+    "baslik": "Son parça girince… 😌 Renkli küp bulmacası",
+    "aciklama": "Her parça boşluk bırakmadan tam yerine düşüyor. Sonunda 4×4×4 küp tamamlanıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "When the last piece drops in… 😌 Color cube puzzle",
+    "aciklama": "Every piece falls into place without leaving a gap, until the 4×4×4 cube is complete. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "balonlar",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_balonlar.mp4",
+    "en": "videolar/asmr/asmr_balonlar.mp4"
+   },
+   "tr": {
+    "baslik": "Tek ok, 11 balon 🎈 Melodiyi duydun mu?",
+    "aciklama": "Ok balonları sırayla patlatıyor. İçlerindeki bilyeler metal çubuklara düşüp melodi çalıyor. Dev altın balonu bekle. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "One arrow, 11 balloons 🎈 Did you hear the melody?",
+    "aciklama": "The arrow pops the balloons one by one. The marbles inside fall onto metal bars and play a tune. Wait for the giant golden balloon. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "kardan",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_kardan.mp4",
+    "en": "videolar/asmr/asmr_kardan.mp4"
+   },
+   "tr": {
+    "baslik": "Dönüş 180° bükülüyor ama hiç durmuyor 🤯",
+    "aciklama": "Altı kardan mafsalı dönüşü bir kemer boyunca taşıyor. Bir uçtaki disk ile öbür uçtaki disk aynı hızda dönüyor. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "Rotation bent by 180° without stopping 🤯",
+    "aciklama": "Six universal joints carry the spin along an arch. The discs at both ends turn at the same speed. 🔁 Let it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "sifreli",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_sifreli.mp4",
+    "en": "videolar/asmr/asmr_sifreli.mp4"
+   },
+   "tr": {
+    "baslik": "Şifreli kilidin içi 🔢 Şifre ne?",
+    "aciklama": "Gövde, mil, dört numaralı tambur, kapak ve halka. Dört rakam da doğru yere gelince kilit açılıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "Inside a combination lock 🔢 What's the code?",
+    "aciklama": "Body, shaft, four number wheels, cover and shackle. When all four digits line up, the lock pops open. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "cekicler",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_cekicler.mp4",
+    "en": "videolar/asmr/asmr_cekicler.mp4"
+   },
+   "tr": {
+    "baslik": "Küçücük bir çekiç en büyüğünü düşürürse 🔨",
+    "aciklama": "Her çekiç kendisinden %24 büyük olanı serbest bırakıyor. Dokuzuncusu diski kulenin tepesindeki zile kadar fırlatıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "A tiny hammer sets off the biggest one 🔨",
+    "aciklama": "Each hammer releases the next one, which is 24% bigger. The ninth launches the puck all the way up to the bell. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "oldham",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_oldham.mp4",
+    "en": "videolar/asmr/asmr_oldham.mp4"
+   },
+   "tr": {
+    "baslik": "İki mil aynı hizada değil ama birlikte dönüyor 👀",
+    "aciklama": "Ortadaki kırmızı disk iki kanalda birden kayıyor ve farkı kapatıyor. Adı Oldham kavraması. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "Two shafts out of line, spinning as one 👀",
+    "aciklama": "The red disc in the middle slides in two slots at once and makes up the difference. It's called an Oldham coupling. 🔁 Let it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "diferansiyel",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_diferansiyel.mp4",
+    "en": "videolar/asmr/asmr_diferansiyel.mp4"
+   },
+   "tr": {
+    "baslik": "Arabanın tekerlekleri neden farklı hızda döner? 🚗",
+    "aciklama": "Virajda dıştaki tekerlek daha uzun yol gider. Diferansiyel bu farkı ayarlar: sonda bir tekerlek duruyor, öbürü iki kat hızlanıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "Why do car wheels spin at different speeds? 🚗",
+    "aciklama": "In a turn, the outer wheel travels farther. The differential allows for that: at the end one wheel stops, and the other spins twice as fast. 🔊 Sound on"
+   }
   }
  ]
 }
