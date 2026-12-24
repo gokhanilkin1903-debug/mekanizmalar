@@ -120,6 +120,7 @@ https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/y
 
 Notlar:
 - YouTube, yorumların API ile **sabitlenmesine** izin vermez. Sabitlemek isterseniz Studio'da yorumun yanındaki üç noktadan **Sabitle**'yi seçin.
+- Aynı izin, daha önce yüklenmiş videoların hashtag'lerini de otomatik olarak 3'e indirir (`yayin/hashtag.py`, çalışma başına 2 video). Yeni yüklenenler zaten 3 hashtag ile çıkar.
 - Her çalışmada en fazla 4 yorum ve 4 liste ekleme yapılır; eski videolar birkaç çalışmada tamamlanır.
 
 ## Uzun derlemeler
@@ -128,10 +129,10 @@ Her **pazar** sıradaki derleme iki kanala yüklenir ve kanal saatiyle 17:00'da 
 
 Elle yüklemek için: **Actions → YouTube yayını → Run workflow**, `derleme` alanından derlemeyi seçin. Yeni derleme eklemek için `derleme/derleme.json`'a ekleyip `derleme/derleme.sh <ad> tr` ve `... en` çalıştırın.
 
-## ASMR deneme serisi
+## ASMR serisi
 
-`yayin/asmr_plan.json` içindeki 6 kısa video (Cenevre döngüsü, planet montajı, röntgen kilit, tahmin oyunu,
-betondaki dişli, zincirleme reaksiyon) 21 Aralık'tan itibaren her gün bir tane, kanalın yerel saatiyle
+`yayin/asmr_plan.json` içindeki 36 kısa video (6 deneme + 10 sonsuz döngü, 10 montaj, 10 zincirleme reaksiyon)
+21 Aralık 2026'dan 25 Ocak 2027'ye kadar her gün bir tane, kanalın yerel saatiyle
 **13:00**'te yayınlanır; normal bölümler 19:00'da devam eder. Yükleme `yayin/asmr_yukle.py` ile, normal
 yüklemenin hemen ardından yapılır ve `yayin/durum.json` → `asmr` altına kaydedilir. Durdurmak için aynı
 `YAYIN_DURDUR` değişkeni kullanılır. Sırayı ya da başlangıç gününü değiştirmek için plan dosyasını düzenleyin.

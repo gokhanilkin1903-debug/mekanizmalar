@@ -5,7 +5,7 @@ on:
     # Günde dört kez çalışır; her seferinde iki kanal için önümüzdeki günlerin videolarını
     # özel olarak yükleyip YouTube'un zamanlayıcısına bırakır. Yayın saatleri yayin/yukle.py'de:
     # Türkçe 19:00 (Türkiye), İngilizce 19:00 (New York). GitHub'ın gecikmeleri saati etkilemez.
-    # ASMR deneme serisi (yayin/asmr_plan.json): her gün 13:00'te bir video, yayin/asmr_yukle.py.
+    # ASMR serisi (yayin/asmr_plan.json): her gün 13:00'te bir video, yayin/asmr_yukle.py.
     - cron: "17 2,8,14,20 * * *"
     # Pazar: sıradaki uzun derleme (yayin/ozel_yukle.py SIRA), 17:00'da yayınlanır
     - cron: "37 7 * * 0"
@@ -70,6 +70,7 @@ jobs:
             python yayin/yukle.py --dil "$D" --gizlilik "$GIZLILIK" || HATA=1
             if [ "$GIZLILIK" = "planli" ]; then python yayin/asmr_yukle.py --dil "$D" || HATA=1; fi
             python yayin/ozel_yukle.py --kapak-dene --dil "$D" || true
+            python yayin/hashtag.py --dil "$D" || true  # eski videoların hashtag'lerini sadeleştir (ek izin varsa)
             echo "::endgroup::"
           done
           exit $HATA

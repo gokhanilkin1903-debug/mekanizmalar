@@ -7,6 +7,8 @@ import json
 import re
 from pathlib import Path
 
+import hashtag
+
 KOK = Path(__file__).resolve().parent.parent
 
 # Bölüm numarası -> (Türkçe ad, İngilizce başlıkta kullanılacak ifade)
@@ -81,8 +83,8 @@ ADLAR = {
 }
 
 ORTAK = {
-    "tr": "💬 Sıradaki mekanizma ne olsun? Yorumlara yaz!\n🔔 Her gün 19:00'da yeni bir mekanizma için abone ol.\n\n🇬🇧 English: youtube.com/@SecretofMechanisms\n\n#mekanizma #mühendislik #makine #nasılçalışır #bilim #eğitim #3danimasyon #shorts",
-    "en": "💬 Which mechanism should be next? Tell us in the comments!\n🔔 Subscribe for a new mechanism every day.\n\n🇹🇷 Türkçe: youtube.com/@mekanizmalarinsirri\n\n#mechanism #engineering #mechanical #howitworks #science #education #3danimation #shorts",
+    "tr": "💬 Sıradaki mekanizma ne olsun? Yorumlara yaz!\n🔔 Her gün 19:00'da yeni bir mekanizma için abone ol.\n\n🇬🇧 English: youtube.com/@SecretofMechanisms",
+    "en": "💬 Which mechanism should be next? Tell us in the comments!\n🔔 Subscribe for a new mechanism every day.\n\n🇹🇷 Türkçe: youtube.com/@mekanizmalarinsirri",
 }
 ETIKETLER = {
     "tr": ["mekanizma", "mühendislik", "makine", "nasıl çalışır", "bilim", "eğitim", "3d animasyon", "makine mühendisliği"],
@@ -140,7 +142,7 @@ def main():
                 "bolum": no,
                 "dosya": dosya,
                 "baslik": baslik[:100],
-                "aciklama": f"{aciklama}\n\n{ORTAK[dil]}",
+                "aciklama": hashtag.sade(f"{aciklama}\n\n{ORTAK[dil]}", dil, "bolum"),
                 "etiketler": ETIKETLER[dil],
                 "liste": LISTE[no],
             })
