@@ -1008,6 +1008,118 @@
     "baslik": "Building a bicycle from scratch 🚲 Watch the chain",
     "aciklama": "Frame, fork, wheels and crank go on. The chain wraps around link by link, then the pedals start to turn. 🔊 Sound on"
    }
+  },
+  {
+   "ad": "slinky",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_slinky.mp4",
+    "en": "videolar/asmr/asmr_slinky.mp4"
+   },
+   "tr": {
+    "baslik": "Gökkuşağı yay merdiveni kendi kendine iniyor 🌈",
+    "aciklama": "Her basamakta kendini devirip bir sonrakine atlıyor, her inişte bir nota çalıyor. Son basamağı bekle. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "A rainbow spring walks down the stairs by itself 🌈",
+    "aciklama": "It flips over itself from step to step and plays a note on every landing. Wait for the last step. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "hortum",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_hortum.mp4",
+    "en": "videolar/asmr/asmr_hortum.mp4"
+   },
+   "tr": {
+    "baslik": "Bu pompa sıvıya hiç dokunmuyor 🤔",
+    "aciklama": "Üç makara hortumu dışarıdan sıkıyor ve sıvıyı önüne katıp ilerletiyor. Hastanelerde de bu tür pompalar kullanılıyor. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "This pump never touches the liquid 🤔",
+    "aciklama": "Three rollers squeeze the hose from outside and push the liquid along. Hospitals use pumps like this too. 🔁 Watch it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "fotograf",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_fotograf.mp4",
+    "en": "videolar/asmr/asmr_fotograf.mp4"
+   },
+   "tr": {
+    "baslik": "Fotoğraf makinesi kuruluyor 📸 Flaşı bekle",
+    "aciklama": "Gövde, diyafram, objektif ve flaş yerine oturuyor. Sonra deklanşöre basılıyor ve fotoğraf çıkıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "Building a camera 📸 Wait for the flash",
+    "aciklama": "Body, aperture, lens and flash snap into place. Then the shutter clicks and the photo slides out. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "semsiye",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_semsiye.mp4",
+    "en": "videolar/asmr/asmr_semsiye.mp4"
+   },
+   "tr": {
+    "baslik": "37 şemsiye sırayla açılınca ne oluyor? ☂️",
+    "aciklama": "Ortadaki açılıyor, sonra halka halka hepsi. Kamera yükselince dev bir çiçek görünüyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "What happens when 37 umbrellas open in order? ☂️",
+    "aciklama": "The middle one opens first, then ring after ring. As the camera rises, a giant flower appears. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "eskalator",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_eskalator.mp4",
+    "en": "videolar/asmr/asmr_eskalator.mp4"
+   },
+   "tr": {
+    "baslik": "Yürüyen merdivenin basamakları nereye gidiyor? 🤔",
+    "aciklama": "Yukarıda düzleşip dönüyor ve alttan geri geliyorlar. Altı bilye de sonsuza kadar tur atıyor. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "Where do escalator steps go? 🤔",
+    "aciklama": "At the top they flatten, turn around and travel back underneath. Six marbles ride along forever. 🔁 Watch it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "atlikarinca",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_atlikarinca.mp4",
+    "en": "videolar/asmr/asmr_atlikarinca.mp4"
+   },
+   "tr": {
+    "baslik": "Atlıkarınca kuruluyor 🎠 Işıkları bekle",
+    "aciklama": "Tabla, direk, sekiz at ve çizgili çatı yerine oturuyor. Işıklar yanınca müzik başlıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "Building a carousel 🎠 Wait for the lights",
+    "aciklama": "Platform, column, eight horses and a striped roof fall into place. The lights come on and the music starts. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "bardakkule",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_bardakkule.mp4",
+    "en": "videolar/asmr/asmr_bardakkule.mp4"
+   },
+   "tr": {
+    "baslik": "20 kadeh tek musluktan doluyor 🥂",
+    "aciklama": "En üstteki dolup taşıyor, her kat bir sonrakini dolduruyor ve renk değişiyor. Son katı bekle. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "20 glasses filled from a single tap 🥂",
+    "aciklama": "The top one overflows, each layer fills the next and the color changes. Wait for the last layer. 🔊 Sound on"
+   }
   }
  ]
 }
