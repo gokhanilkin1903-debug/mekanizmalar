@@ -144,6 +144,150 @@
     "baslik": "What's inside a camera lens? 📷",
     "aciklama": "Mount, four glass elements, iris, barrel, focus ring and front glass. Once the last part screws in, the iris opens and closes. 🔊 Sound on"
    }
+  },
+  {
+   "ad": "camlar",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_camlar.mp4",
+    "en": "videolar/asmr/asmr_camlar.mp4"
+   },
+   "tr": {
+    "baslik": "7 cam, 1 çelik bilye 💥 Her kırılış bir nota",
+    "aciklama": "Ağır çelik bilye renkli camları birer birer kırıyor. Parçaların hepsi fizik simülasyonuyla düşüyor. Sonda dev bir gong var. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "7 glass panes, 1 steel ball 💥 Every break is a note",
+    "aciklama": "A heavy steel ball smashes through colored glass, one pane at a time. Every shard falls with simulated physics. A giant gong waits at the end. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "jiroskop",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_jiroskop.mp4",
+    "en": "videolar/asmr/asmr_jiroskop.mp4"
+   },
+   "tr": {
+    "baslik": "7 halka dönüyor, ortadaki küre kıpırdamıyor 😌",
+    "aciklama": "Her halka bir öncekinin içinde, başka bir eksende dönüyor. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "7 rings spin, but the core never moves 😌",
+    "aciklama": "Each ring turns inside the last one, on a different axis. 🔁 Let it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "ahsap",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_ahsap.mp4",
+    "en": "videolar/asmr/asmr_ahsap.mp4"
+   },
+   "tr": {
+    "baslik": "Çivi yok, vida yok: ahşap kutu 🪵",
+    "aciklama": "Parmak geçmeler ve yarım bindirme bölmeler tek tek yerine oturuyor. Kapak o kadar sıkı ki havanın üstünde süzülerek iniyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "No nails, no screws: a wooden box 🪵",
+    "aciklama": "Finger joints and half-lap dividers slide together one by one. The lid fits so tightly that it floats down on a cushion of air. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "girdap",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_girdap.mp4",
+    "en": "videolar/asmr/asmr_girdap.mp4"
+   },
+   "tr": {
+    "baslik": "24 bilye girdaba girerse… 🌀 Sonunu bekle",
+    "aciklama": "Bilyeler cam huninin içinde döne döne iniyor. Dönen oluk her birini kendi yuvasına bırakıyor ve her yuva bir nota çalıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "24 marbles in a vortex 🌀 Wait for the end",
+    "aciklama": "The marbles spiral down a glass funnel. A spinning chute drops each one into its own cup, and every cup plays a note. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "yuruyen",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_yuruyen.mp4",
+    "en": "videolar/asmr/asmr_yuruyen.mp4"
+   },
+   "tr": {
+    "baslik": "Tek krank, 12 bacak: yürüyen makine 🦿",
+    "aciklama": "Theo Jansen'in bacak mekanizması: krank dönüyor, ayak ise yerde neredeyse dümdüz gidiyor. Gövde bu yüzden sallanmıyor. 🔁 Döngüde izle"
+   },
+   "en": {
+    "baslik": "One crank, 12 legs: a walking machine 🦿",
+    "aciklama": "This is Theo Jansen's leg mechanism: the crank spins, but each foot moves along the ground in an almost straight line. That's why the body stays level. 🔁 Let it loop"
+   }
+  },
+  {
+   "ad": "matruska",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_matruska.mp4",
+    "en": "videolar/asmr/asmr_matruska.mp4"
+   },
+   "tr": {
+    "baslik": "Küre içinde küre içinde küre… 🔮 Sesi aç",
+    "aciklama": "Parlayan çekirdeğin üstüne beş çift yarım küre kapanıyor. Sonra hepsi aynı anda açılıyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "A sphere in a sphere in a sphere… 🔮 Sound on",
+    "aciklama": "Five pairs of half-spheres close around a glowing core. Then they all open at once. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "helezon",
+   "tur": "zincirleme reaksiyon",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_helezon.mp4",
+    "en": "videolar/asmr/asmr_helezon.mp4"
+   },
+   "tr": {
+    "baslik": "Dominolar kuleye tırmanıyor 😮 En tepede ne var?",
+    "aciklama": "78 domino sarmal basamaklarda yukarı doğru devriliyor. Tepedeki son taş altın bilyeyi cam borudan aşağı bırakıyor. Gerçek fizik simülasyonu. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "Dominoes climbing a tower 😮 What's at the top?",
+    "aciklama": "78 dominoes fall upward along a spiral staircase. The last one drops a golden ball down the glass tube. Real physics simulation. 🔊 Sound on"
+   }
+  },
+  {
+   "ad": "basamak",
+   "tur": "sonsuz döngü",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_basamak.mp4",
+    "en": "videolar/asmr/asmr_basamak.mp4"
+   },
+   "tr": {
+    "baslik": "Bilyeler merdiveni kendi kendine çıkıyor 🤯",
+    "aciklama": "Basamaklar sırayla kalkıp iniyor. İki basamak aynı hizaya gelince bilye bir üsttekine geçiyor. 🔁 Döngüde izle, sesi aç 🔊"
+   },
+   "en": {
+    "baslik": "These marbles climb stairs by themselves 🤯",
+    "aciklama": "The steps take turns rising and falling. When two of them line up, the marble rolls onto the next one. 🔁 Let it loop, sound on 🔊"
+   }
+  },
+  {
+   "ad": "bilyevida",
+   "tur": "montaj",
+   "dosya": {
+    "tr": "videolar/asmr/asmr_bilyevida.mp4",
+    "en": "videolar/asmr/asmr_bilyevida.mp4"
+   },
+   "tr": {
+    "baslik": "CNC makinelerinin sırrı: bilyeli vida 🔩",
+    "aciklama": "Vida ile somunun arasında 30 küçük bilye var. Sürtünme çok azaldığı için tabla son derece hassas hareket ediyor. 🔊 Sesi aç"
+   },
+   "en": {
+    "baslik": "The secret inside CNC machines: the ball screw 🔩",
+    "aciklama": "There are 30 small balls between the screw and the nut. With so little friction, the table moves with extreme precision. 🔊 Sound on"
+   }
   }
  ]
 }
